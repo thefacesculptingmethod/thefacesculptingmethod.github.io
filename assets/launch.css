@@ -1,0 +1,37 @@
+/* Shared launch pieces: phase blocks, countdown, price steps */
+[data-phases]:not(.phase-on){display:none!important}
+
+.countdown{display:flex;gap:8px}
+.cd-box{min-width:60px;background:#fff;border:1px solid #EADFD8;border-radius:12px;padding:8px 6px;text-align:center}
+.cd-box b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.cd-box small{display:block;margin-top:4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6F6567}
+
+.price-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:860px;margin:36px auto 0;text-align:center;position:relative}
+.pstep{position:relative;padding:22px 14px 20px;background:#fff;border:1px solid #EADFD8;margin-left:-1px}
+.pstep:first-child{border-radius:16px 0 0 16px;margin-left:0}
+.pstep:last-child{border-radius:0 16px 16px 0}
+.pstep::before{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px;background:#F6EFED;color:#6F6567}
+.pstep.next::before{content:"Coming"}
+.pstep.past::before{content:"Closed"}
+.pstep.now::before{content:"Now";background:#E8A3AF;color:#211B1C}
+.pstep .when{display:block;font-size:13px;color:#6F6567}
+.pstep .what{display:block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#B8475F;margin-top:2px}
+.pstep .amt{display:block;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:30px;line-height:1.1;margin-top:8px}
+.pstep .amt small{font-family:"DM Sans",system-ui,sans-serif;font-weight:500;font-size:14px;color:#6F6567}
+.pstep .yr{display:block;font-size:13px;color:#6F6567;margin-top:2px}
+.pstep.now{background:#211B1C;border-color:#211B1C;color:#fff;transform:scale(1.04);z-index:2;border-radius:16px;box-shadow:0 24px 48px -26px rgba(33,27,28,.6)}
+.pstep.now .when,.pstep.now .yr,.pstep.now .amt small{color:#D9CFCF}
+.pstep.now .what{color:#E8A3AF}
+.pstep.past{opacity:.55}
+.pstep.past .amt{text-decoration:line-through;text-decoration-thickness:2px}
+.pstep .lock{font-size:22px}
+.steps-note{margin-top:22px;font-size:15px;color:#B8475F;text-align:center}
+.steps-cd{display:flex;justify-content:center;margin-top:14px}
+
+@media (max-width:600px){
+  .price-steps{grid-template-columns:1fr;gap:10px}
+  .pstep,.pstep:first-child,.pstep:last-child{border-radius:14px;margin-left:0}
+  .pstep.now{transform:none}
+  .cd-box{min-width:0;flex:1}
+  .cd-box b{font-size:22px}
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Waitlist · The Face Sculpting Method</title>
+<meta name="description" content="Join the waitlist for The Face Sculpting Method. 5 to 10 minutes a day, just your hands. The founding members price is only for people on the waitlist.">
+<link rel="preconnect" href="https://the-face-sculpting-method.circle.so">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --warm-white:#FFF8F1;
+    --blush:#E8A3AF;
+    --rose:#B8475F;
+    --beige:#F2E9E1;
+    --cream:#F7F2EC;
+    --blush-page:#F6EFED;
+    --ink:#211B1C;
+    --grey:#6F6567;
+    --line:#EADFD8;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, sans-serif;
+    --radius:14px;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+  /* Type system from the brand kit */
+  .kicker{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(40px,6vw,68px)}
+  h2{font-size:clamp(32px,4.4vw,48px)}
+  h3{font-size:22px;font-weight:700;line-height:1.2}
+  .pink{font-style:italic;font-weight:700;color:var(--rose);position:relative;white-space:nowrap}
+  .swoosh{position:relative;display:inline-block}
+  .swoosh svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.28em;overflow:visible}
+  .rule{width:52px;height:4px;border-radius:4px;background:var(--blush);margin:22px 0}
+  .lead{font-size:19px;color:var(--grey);max-width:34em}
+  .quote{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blush);font-size:clamp(22px,2.6vw,28px);line-height:1.3}
+
+  /* Announcement bar */
+  .bar{background:var(--cream);text-align:center;padding:10px 16px;font-size:14px;color:var(--rose)}
+  .bar strong{font-weight:600}
+
+  /* Header */
+  header{padding:22px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header .kicker{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blush);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:16px;text-decoration:none;padding:15px 32px;border-radius:999px;transition:transform .15s ease, background .15s ease}
+  .btn:hover{background:#E294A2;transform:translateY(-1px)}
+  .btn.small{padding:10px 20px;font-size:14px}
+
+  /* Hero */
+  .hero{padding:24px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .hero h1{margin-top:18px}
+  .hero .lead{margin-top:22px}
+  .price-note{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--blush-page);border-radius:var(--radius);padding:18px 20px}
+  .price-note .dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-family:var(--serif);font-weight:900;color:var(--white);font-size:16px;margin-top:2px}
+  .price-note p{margin:0;font-size:16px}
+  .price-note b{color:var(--rose);font-weight:600}
+  .form-card{scroll-margin-top:24px;margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 18px 40px -28px rgba(33,27,28,.35)}
+  .form-card .motivation{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--rose);font-size:20px;line-height:1.3;margin:0 0 6px}
+  .form-fallback{padding:8px 0 4px}
+  .form-fallback p{margin:0 0 14px;font-size:15px;color:var(--grey)}
+  .form-card .small-print{margin:12px 0 0;font-size:13px;color:var(--grey)}
+  .hero-photo{position:sticky;top:24px;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--warm-white)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .hero-photo .tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:12px;padding:14px 16px;font-size:14px}
+  .hero-photo .tag b{font-family:var(--serif);font-weight:700;font-size:17px;display:block}
+
+  /* Benefit strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:26px;padding-bottom:26px;text-align:center}
+  .strip b{display:block;font-family:var(--serif);font-weight:900;font-size:24px}
+  .strip span{font-size:14px;color:var(--grey)}
+
+  section{padding:96px 0}
+  .center{text-align:center}
+  .center .rule{margin-left:auto;margin-right:auto}
+  .center .lead{margin-left:auto;margin-right:auto}
+
+  /* Inside the membership */
+  .inside-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .item{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .num{width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--white);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:17px;margin-bottom:16px}
+  .item p{margin:8px 0 0;color:var(--grey);font-size:16px}
+
+  /* Story */
+  .story{background:var(--warm-white)}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .story img{border-radius:var(--radius);width:100%}
+  .story p{margin:0 0 16px}
+  .story .quote{margin-top:28px;padding-top:22px;position:relative}
+  .story .quote::before{content:"";position:absolute;top:0;left:0;width:52px;height:3px;border-radius:3px;background:var(--blush)}
+
+  /* Founding perks */
+  .perks{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+  .perk{border-radius:var(--radius);padding:28px;background:var(--blush-page)}
+  .perk h3{margin-top:4px}
+  .perk p{margin:10px 0 0;color:var(--grey);font-size:16px}
+  .perk.featured{background:#FBEFF1;color:var(--ink);border:2px solid var(--blush)}
+  .perk.featured p{color:var(--grey)}
+  .perk.featured .kicker{color:var(--rose)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:44px auto 0}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-weight:700;font-size:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--rose);font-family:var(--sans);font-weight:500;font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--grey)}
+
+  /* Final CTA */
+  .final{background:var(--blush-page);text-align:center}
+  .final .quote{margin:34px auto 0;max-width:22em;color:var(--rose)}
+  .final .btn{margin-top:30px}
+  .final .note{margin-top:16px;font-size:15px;color:var(--rose)}
+
+  footer{padding:28px 0;font-size:13px;color:var(--rose)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .sep{margin:0 8px;opacity:.6}
+
+  @media (max-width:900px){
+    .hero .wrap,.story .wrap{grid-template-columns:1fr;gap:36px}
+    .hero-photo{order:-1;aspect-ratio:16/10;position:relative;top:auto}
+    .inside-grid,.perks{grid-template-columns:1fr 1fr}
+    .strip .wrap{grid-template-columns:1fr 1fr;row-gap:22px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:68px 0}
+    .inside-grid,.perks{grid-template-columns:1fr}
+    header .btn{display:none}
+    .hero-photo{aspect-ratio:4/3}
+    .hero-photo .tag{left:10px;right:10px;bottom:10px;padding:10px 12px;font-size:13px}
+    .hero-photo .tag b{font-size:15px}
+    .form-card{padding:18px}
+    .pink{white-space:normal}
+  }
+  @keyframes fsmspin{to{transform:rotate(360deg)}}
+  /* Circle form: reserve space so every browser draws it (it starts at 0 height) */
+  [data-circle-form-uid]{position:relative;min-height:240px}
+  [data-circle-form-uid]::before{content:"Loading the form…";position:absolute;inset:0;display:grid;place-items:center;color:#B8475F;font-size:15px}
+  [data-circle-form-uid] iframe{position:relative;min-height:240px;background:transparent}
+</style>
+</head>
+<body>
+
+<div class="bar"><strong>Doors open in early December.</strong> The Founding Members price is only for people on the waitlist.</div>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">The Face Sculpting Method</span>
+    <a class="btn small" href="#join">Join the waitlist ›</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" style="padding-top:24px">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Founding Members waitlist</span>
+      <h1>Look rested, lifted and like <span class="pink swoosh">yourself<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 198 10" stroke="#E8A3AF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> again.</h1>
+      <p class="lead">The Face Sculpting Method is a membership for natural face sculpting: 5 to 10 minutes a day, with just your hands. Whatever your age, wherever you are in your journey.</p>
+
+      <div class="price-note">
+        <span class="dot">★</span>
+        <p><b>Special Founding Members price, only for the waitlist.</b> It won't be shown publicly, and it won't be offered again once doors open.</p>
+      </div>
+
+      <div class="form-card" id="join">
+        <p class="motivation">A year from now, you'll be glad you started today.</p>
+        <!-- Circle form embed -->
+        <div data-is-popup="false" data-circle-form-uid="6f818b7d" data-should-show-title="false" data-should-show-subtitle="false" data-should-show-field-labels="true"></div>
+        <script>if(!window.circleFormsScriptLoaded){window.circleFormsScriptLoaded=true;const script=document.createElement('script');script.src='https://the-face-sculpting-method.circle.so/external/form-embeds.js';script.defer=true;document.head.appendChild(script)}</script>
+        <noscript><a class="btn" href="https://the-face-sculpting-method.circle.so/forms/6f818b7d">Join the waitlist ›</a></noscript>
+        <p class="form-alt" style="margin:10px 0 0;font-size:13px"><a href="https://the-face-sculpting-method.circle.so/forms/6f818b7d" target="_blank" rel="noopener" style="color:#B8475F">Trouble with the form? Open it on its own page ›</a></p>
+        <p class="small-print">Free to join. No payment now. You'll be first to know when doors open.</p>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="images/portrait.jpg" alt="The founder of The Face Sculpting Method, smiling on a white sofa">
+      <div class="tag"><b>Almost 45, results on my own face.</b>This method, 10 minutes a day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFIT STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div><b>5–10 min</b><span>a day, at home</span></div>
+    <div><b>Just your hands</b><span>and a mirror</span></div>
+    <div><b>Any age</b><span>any starting point</span></div>
+    <div><b>Cancel anytime</b><span>from your dashboard</span></div>
+  </div>
+</div>
+
+<!-- INSIDE -->
+<section class="center">
+  <div class="wrap">
+    <span class="kicker">Inside the membership</span>
+    <h2 style="margin-top:14px">Everything you need to <span class="pink">sculpt</span>, every day</h2>
+    <div class="rule"></div>
+    <p class="lead">Real change comes from doing the right moves, the right way, every single day. Here's what's waiting for you.</p>
+
+    <div class="inside-grid" style="text-align:left">
+      <div class="item"><div class="num">1</div><h3>The focused-area library</h3><p>Nasolabial folds, neck, eye area, forehead, cheeks, jawline and more.</p></div>
+      <div class="item"><div class="num">2</div><h3>5 to 10 minute practices</h3><p>Daily routines that fit your busy agenda, not the other way around.</p></div>
+      <div class="item"><div class="num">3</div><h3>A new challenge every month</h3><p>Fresh focus each month keeps you moving and keeps it fun.</p></div>
+      <div class="item"><div class="num">4</div><h3>A live masterclass every month</h3><p>Learn with me, live. Ask your questions and get the details right.</p></div>
+      <div class="item"><div class="num">5</div><h3>Direct access to me</h3><p>Plus a private community that keeps you accountable. You're never doing it alone.</p></div>
+      <div class="item"><div class="num">6</div><h3>Cancel anytime</h3><p>Right from your dashboard. No calls, no emails, no pressure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap">
+    <img src="images/membership.jpg" alt="The Face Sculpting Method membership cover">
+    <div>
+      <span class="kicker">Why I built this</span>
+      <h2 style="margin-top:14px">Consistency is the <span class="pink">key</span></h2>
+      <div class="rule"></div>
+      <p>I'm almost 45, and I got these results on my own face with this method, 10 minutes a day.</p>
+      <p>Now I want to help you get the same, wherever you are in your journey and whatever your age.</p>
+      <p>Inside the membership, I show you how to do every exercise correctly, and the community keeps you showing up.</p>
+      <p class="quote">Beauty isn't looking younger. It's looking rested, lifted, and like yourself again.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JOIN THE WAITLIST -->
+<section class="center">
+  <div class="wrap">
+    <span class="kicker">Why join the waitlist</span>
+    <h2 style="margin-top:14px">Waitlist members get the <span class="pink">best</span> start</h2>
+    <div class="rule"></div>
+    <div class="perks">
+      <div class="perk featured"><span class="kicker">Waitlist only</span><h3>The Founding Members price</h3><p>A special price you'll only see if you're on the list. Once doors open to everyone, it's gone.</p></div>
+      <div class="perk"><span class="kicker">Early December</span><h3>First in when doors open</h3><p>You'll get the invitation before anyone else, straight to your inbox.</p></div>
+      <div class="perk"><span class="kicker">Founding group</span><h3>Start together</h3><p>Begin with the very first members of the community and grow with it from day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <span class="kicker">Questions</span>
+    <h2 style="margin-top:14px">Good to <span class="pink">know</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="faq">
+      <details><summary>Does joining the waitlist cost anything?</summary><p>No. Joining is free and there's nothing to pay now. It simply saves your access to the Founding Members price when doors open.</p></details>
+      <details><summary>When does the membership open?</summary><p>Doors open in early December. Everyone on the waitlist hears about it first.</p></details>
+      <details><summary>How much time do I need each day?</summary><p>5 to 10 minutes. The practices are built to fit a busy agenda.</p></details>
+      <details><summary>What do I need?</summary><p>Your hands and a mirror. No tools, no devices.</p></details>
+      <details><summary>Is it right for my age?</summary><p>Yes. The method works wherever you are in your journey and whatever your age.</p></details>
+      <details><summary>Can I cancel?</summary><p>Anytime, right from your dashboard.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <span class="kicker">What's next</span>
+    <h2 style="margin-top:14px">Want results that <span class="pink swoosh">last?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 198 10" stroke="#E8A3AF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h2>
+    <p class="quote">Your face remembers what you give it every morning.</p>
+    <a class="btn" href="#join">Join the waitlist ›</a>
+    <p class="note">Doors open in early December. The Founding Members price is only for people on the waitlist.</p>
+  </div>
+</section>
+</main>
+
+<div class="disclaimer" style="max-width:860px;margin:0 auto;padding:22px 24px 6px;font-size:12px;line-height:1.6;color:#6F6567;text-align:center">
+  <b style="color:#211B1C">Disclaimer:</b> The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician and consult them before starting any new practice, especially if you have a medical condition, an injury, or recent injections or surgery.
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>THE FACE SCULPTING METHOD</span>
+    <span>
+      <a href="https://www.instagram.com/thefaceplastymethod" target="_blank" rel="noopener">Instagram</a><span class="sep">·</span>
+      <a href="https://www.youtube.com/channel/UCgjGhiXSjGBZXqIIvHWWrLQ" target="_blank" rel="noopener">YouTube</a><span class="sep">·</span>
+      <a href="https://www.tiktok.com/@thefaceplastymethod" target="_blank" rel="noopener">TikTok</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Guide: The 10-Minute Morning Lift · The Face Sculpting Method</title>
+<meta name="description" content="Free guide: nine face sculpting moves, one minute each. Just your hands. Wake up your face, depuff and look rested every morning.">
+<meta property="og:title" content="The 10-Minute Morning Lift: free guide">
+<meta property="og:description" content="Nine moves, one minute each. Just your hands.">
+<meta property="og:image" content="images/page1.jpg">
+<link rel="preconnect" href="https://the-face-sculpting-method.circle.so">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF; --warm-white:#FFF8F1; --blush:#E8A3AF; --rose:#B8475F;
+    --cream:#F7F2EC; --blush-page:#F6EFED; --ink:#211B1C; --grey:#6F6567; --line:#EADFD8;
+    --serif:"Fraunces", Georgia, serif; --sans:"DM Sans", system-ui, -apple-system, sans-serif;
+    --radius:14px; --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+  .kicker{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(42px,6.2vw,72px)}
+  h2{font-size:clamp(32px,4.4vw,48px)}
+  h3{font-size:21px;font-weight:700;line-height:1.2}
+  .pink{font-style:italic;font-weight:700;color:var(--rose);white-space:nowrap}
+  .swoosh{position:relative;display:inline-block}
+  .swoosh svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.28em;overflow:visible}
+  .rule{width:52px;height:4px;border-radius:4px;background:var(--blush);margin:22px 0}
+  .lead{font-size:19px;color:var(--grey);max-width:34em}
+  .quote{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blush);font-size:clamp(22px,2.6vw,28px);line-height:1.3}
+
+  .bar{background:var(--cream);text-align:center;padding:10px 16px;font-size:14px;color:var(--rose)}
+  .bar strong{font-weight:600}
+  header{padding:22px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header .kicker{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blush);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:16px;text-decoration:none;padding:15px 32px;border-radius:999px;transition:transform .15s ease, background .15s ease;border:0;cursor:pointer}
+  .btn:hover{background:#E294A2;transform:translateY(-1px)}
+  .btn.small{padding:10px 20px;font-size:14px}
+
+  /* HERO */
+  .hero{padding:24px 0 80px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .hero h1{margin-top:18px}
+  .hero .lead{margin-top:22px}
+  .ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+  .ticks li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--blush);margin-top:8px}
+  .form-card{scroll-margin-top:24px;margin-top:28px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 18px 40px -28px rgba(33,27,28,.35)}
+  .form-card .motivation{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--rose);font-size:20px;line-height:1.3;margin:0 0 4px}
+  .form-card .ask{margin:0 0 6px;font-size:15px;color:var(--grey)}
+  .form-card .small-print{margin:12px 0 0;font-size:13px;color:var(--grey)}
+  .form-placeholder{border:2px dashed var(--blush);border-radius:12px;padding:22px;text-align:center;color:var(--rose);font-size:14px;background:var(--blush-page)}
+  .form-fallback{padding:8px 0 4px}
+  .form-fallback p{margin:0 0 14px;font-size:15px;color:var(--grey)}
+
+  /* "Mini video": the guide scrolling page by page */
+  .stage{position:sticky;top:24px}
+  .viewer{position:relative;border-radius:22px;background:radial-gradient(120% 90% at 70% 10%, #FBEFF1 0%, var(--blush-page) 55%, #F1E6E2 100%);padding:34px 34px 22px;overflow:hidden}
+  .viewer .badge{position:absolute;top:16px;left:16px;z-index:3;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.04em}
+  .viewer .badge i{width:18px;height:18px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+  .viewer .badge i::before{content:"";border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:2px}
+  .viewer.paused .badge i::before{border:0;width:6px;height:8px;border-left:2px solid #fff;border-right:2px solid #fff;margin-left:0}
+  .sheet-back{position:absolute;width:62%;aspect-ratio:1159/1500;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(33,27,28,.45);background:#fff}
+  .sheet-back img{width:100%;height:100%;object-fit:cover}
+  .sheet-back.b1{right:-6%;top:12%;transform:rotate(7deg);opacity:.9}
+  .sheet-back.b2{left:-8%;bottom:6%;transform:rotate(-8deg);opacity:.75}
+  .screen{position:relative;z-index:2;width:78%;margin:0 auto;aspect-ratio:1159/1500;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -28px rgba(33,27,28,.55), 0 0 0 1px rgba(33,27,28,.04)}
+  .reel{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+  .reel img{width:100%;aspect-ratio:1159/1500;object-fit:cover}
+  .progress{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;margin-top:18px}
+  .progress button{width:28px;height:4px;border-radius:4px;border:0;padding:0;background:rgba(184,71,95,.2);cursor:pointer;overflow:hidden;position:relative}
+  .progress button span{position:absolute;inset:0;background:var(--rose);transform-origin:left;transform:scaleX(0)}
+  .progress button.done span{transform:scaleX(1)}
+  .progress button.active span{animation:fill var(--dur,3.2s) linear forwards}
+  .viewer.paused .progress button.active span{animation-play-state:paused}
+  @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .caption{position:relative;z-index:2;text-align:center;margin-top:10px;font-size:13px;color:var(--grey);min-height:1.5em}
+
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:26px;padding-bottom:26px;text-align:center}
+  .strip b{display:block;font-family:var(--serif);font-weight:900;font-size:24px}
+  .strip span{font-size:14px;color:var(--grey)}
+
+  section{padding:96px 0}
+  .center{text-align:center}
+  .center .rule,.center .lead{margin-left:auto;margin-right:auto}
+
+  .moves{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+  .move{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .move .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--white);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:17px}
+  .move p{margin:0;color:var(--grey);font-size:16px}
+  .move .min{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+
+  /* What you get */
+  .get{background:var(--warm-white)}
+  .get .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .fan{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+  .fan img{position:absolute;width:56%;aspect-ratio:1159/1500;object-fit:cover;border-radius:10px;box-shadow:0 24px 50px -26px rgba(33,27,28,.5);transition:transform .4s ease}
+  .fan img:nth-child(1){left:2%;top:10%;transform:rotate(-9deg)}
+  .fan img:nth-child(2){left:22%;top:4%;transform:rotate(-2deg);z-index:2}
+  .fan img:nth-child(3){left:42%;top:9%;transform:rotate(7deg)}
+  .fan:hover img:nth-child(1){transform:rotate(-13deg) translateX(-12px)}
+  .fan:hover img:nth-child(3){transform:rotate(11deg) translateX(12px)}
+  .get ul{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+  .get li{display:flex;gap:16px}
+  .get li .num{width:30px;height:30px;font-size:15px}
+  .get li b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25}
+  .get li span{color:var(--grey);font-size:16px}
+
+  .story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .story img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+  .story p{margin:0 0 16px}
+  .story .quote{margin-top:28px;padding-top:22px;position:relative}
+  .story .quote::before{content:"";position:absolute;top:0;left:0;width:52px;height:3px;border-radius:3px;background:var(--blush)}
+
+  .faq{max-width:760px;margin:44px auto 0}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-weight:700;font-size:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--rose);font-family:var(--sans);font-weight:500;font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--grey)}
+
+  .final{background:var(--blush-page);text-align:center}
+  .final .btn{margin-top:30px}
+  .final .note{margin-top:16px;font-size:15px;color:var(--rose)}
+
+  footer{padding:28px 0;font-size:13px;color:var(--rose)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .sep{margin:0 8px;opacity:.6}
+
+  @media (max-width:900px){
+    .hero .wrap,.get .wrap,.story .wrap{grid-template-columns:1fr;gap:40px}
+    .stage{position:relative;top:auto;order:-1;max-width:460px;width:100%;margin:0 auto}
+    .moves{grid-template-columns:1fr 1fr}
+    .strip .wrap{grid-template-columns:1fr 1fr;row-gap:22px}
+    .story img{aspect-ratio:4/3}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:68px 0}
+    .moves{grid-template-columns:1fr}
+    header .btn{display:none}
+    .form-card{padding:18px}
+    .viewer{padding:28px 22px 18px}
+    .pink{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reel{transition:none}
+  }
+  @keyframes fsmspin{to{transform:rotate(360deg)}}
+  /* Circle form: reserve space so every browser draws it (it starts at 0 height) */
+  [data-circle-form-uid]{position:relative;min-height:240px}
+  [data-circle-form-uid]::before{content:"Loading the form…";position:absolute;inset:0;display:grid;place-items:center;color:#B8475F;font-size:15px}
+  [data-circle-form-uid] iframe{position:relative;min-height:240px;background:transparent}
+</style>
+</head>
+<body>
+
+<div class="bar"><strong>Free guide.</strong> Nine moves, one minute each. Just your hands.</div>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">The Face Sculpting Method</span>
+    <a class="btn small" href="#get-guide">Get the free guide ›</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:24px">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Free guide · instant access</span>
+      <h1>The 10-Minute Morning <span class="pink swoosh">Lift<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 198 10" stroke="#E8A3AF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Nine moves, one minute each. Just your hands and a mirror. Wake up your face, depuff, and start every day looking rested and lifted.</p>
+      <ul class="ticks">
+        <li>A step-by-step routine with a photo for every move</li>
+        <li>Depuffs the face and opens the eyes</li>
+        <li>Lengthens the neck and sharpens the jawline</li>
+      </ul>
+
+      <div class="form-card" id="get-guide">
+        <p class="motivation">Tomorrow morning, you could already look more rested.</p>
+        <p class="ask">Where should I send your free guide?</p>
+
+        <!-- Circle form embed: Morning Lift freebie -->
+        <div data-is-popup="false" data-circle-form-uid="cf012a0f" data-should-show-title="false" data-should-show-subtitle="false" data-should-show-field-labels="true"></div>
+        <script>if(!window.circleFormsScriptLoaded){window.circleFormsScriptLoaded=true;const script=document.createElement('script');script.src='https://the-face-sculpting-method.circle.so/external/form-embeds.js';script.defer=true;document.head.appendChild(script)}</script>
+        <noscript><a class="btn" href="https://the-face-sculpting-method.circle.so/forms/cf012a0f">Send me the free guide ›</a></noscript>
+
+        <p class="form-alt" style="margin:10px 0 0;font-size:13px"><a href="https://the-face-sculpting-method.circle.so/forms/cf012a0f" target="_blank" rel="noopener" style="color:#B8475F">Trouble with the form? Open it on its own page ›</a></p>
+        <p class="small-print">Free. Sent straight to your inbox. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <!-- The "mini video": the guide scrolling page by page -->
+    <div class="stage">
+      <div class="viewer" id="viewer" aria-label="Preview of the guide's pages">
+        <div class="badge"><i></i>Peek inside</div>
+        <div class="sheet-back b1"><img src="images/page3.jpg" alt=""></div>
+        <div class="sheet-back b2"><img src="images/page4.jpg" alt=""></div>
+        <div class="screen">
+          <div class="reel" id="reel">
+            <img src="images/page1.jpg" alt="Guide cover: The 10-Minute Morning Lift">
+            <img src="images/page2.jpg" alt="Moves 1 to 3: under the arms, under the collarbones, the long neck muscle">
+            <img src="images/page3.jpg" alt="Moves 4 to 6: pinch don't pull, neck stretches, release the jaw">
+            <img src="images/page4.jpg" alt="Moves 7 to 9: temple lift, forehead lift and eye opener, scalp massage">
+            <img src="images/page5.jpg" alt="What's next page">
+          </div>
+        </div>
+        <div class="progress" id="progress"></div>
+        <div class="caption" id="caption">The cover</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>9 moves</b><span>in the right order</span></div>
+    <div><b>10 minutes</b><span>one minute each</span></div>
+    <div><b>Just your hands</b><span>and a mirror</span></div>
+    <div><b>Any age</b><span>any starting point</span></div>
+  </div>
+</div>
+
+<section class="center">
+  <div class="wrap">
+    <span class="kicker">Inside the guide</span>
+    <h2 style="margin-top:14px">Nine moves to wake up your <span class="pink">face</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Do them every morning, in this order. Gentle pressure, never pulling or stretching the skin.</p>
+    <div class="moves">
+      <div class="move"><div class="top"><span class="num">1</span><h3>Under the arms</h3></div><p>Wakes up the lymph so the drainage can start.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">2</span><h3>Under the collarbones</h3></div><p>Activates the lymph along the collarbone to depuff the face.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">3</span><h3>The long neck muscle</h3></div><p>Massaging this muscle helps lengthen the neck.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">4</span><h3>Pinch, don't pull</h3></div><p>Activates blood circulation in the neck and face.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">5</span><h3>Neck stretches</h3></div><p>For the double chin, a sharper jawline and neck lines.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">6</span><h3>Release the jaw</h3></div><p>Releasing the jaw muscle helps lift the mid and lower face.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">7</span><h3>Temple lift and big O</h3></div><p>Relaxes the whole face and opens the eyes.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">8</span><h3>Forehead lift and eye opener</h3></div><p>Lifts the brow area and opens the eyes.</p><span class="min">1 minute</span></div>
+      <div class="move"><div class="top"><span class="num">9</span><h3>Scalp massage</h3></div><p>Releases tension from the top down to finish your lift.</p><span class="min">1 minute</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap">
+    <div class="fan" aria-hidden="true">
+      <img src="images/page2.jpg" alt="">
+      <img src="images/page1.jpg" alt="">
+      <img src="images/page3.jpg" alt="">
+    </div>
+    <div>
+      <span class="kicker">What you get</span>
+      <h2 style="margin-top:14px">Your morning routine, <span class="pink">ready</span> to follow</h2>
+      <div class="rule"></div>
+      <ul>
+        <li><span class="num">1</span><div><b>A beautiful 5-page guide</b><span>Print it or keep it on your phone, next to your mirror.</span></div></li>
+        <li><span class="num">2</span><div><b>A photo for every move</b><span>See exactly where your hands go and how to press.</span></div></li>
+        <li><span class="num">3</span><div><b>The exact order, timed</b><span>One minute each. Set a timer for 10 minutes and follow along.</span></div></li>
+        <li><span class="num">4</span><div><b>Gentle, safe techniques</b><span>Gentle pressure that never pulls or stretches the skin.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <img src="images/portrait.jpg" alt="The founder of The Face Sculpting Method, smiling on a white sofa">
+    <div>
+      <span class="kicker">From me to you</span>
+      <h2 style="margin-top:14px">Start with ten <span class="pink">minutes</span></h2>
+      <div class="rule"></div>
+      <p>I'm almost 45, and I got these results on my own face with this method, 10 minutes a day.</p>
+      <p>This is the routine I'd give you first: simple, gentle, and quick enough to do every single morning. All you need is your hands and a mirror.</p>
+      <p>Do it tomorrow morning, then the next. Consistency is the key.</p>
+      <p class="quote">Beauty isn't looking younger. It's looking rested, lifted, and like yourself again.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap center">
+    <span class="kicker">Questions</span>
+    <h2 style="margin-top:14px">Good to <span class="pink">know</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. Enter your name and email and the guide is sent straight to your inbox.</p></details>
+      <details><summary>How long does it take?</summary><p>10 minutes: nine moves, one minute each. Set a timer and follow along.</p></details>
+      <details><summary>What do I need?</summary><p>Just your hands and a mirror. No tools, no devices.</p></details>
+      <details><summary>Is it gentle on my skin?</summary><p>Yes. You use gentle pressure and never pull or stretch the skin.</p></details>
+      <details><summary>Is it right for my age?</summary><p>Yes. It works wherever you are in your journey and whatever your age.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="kicker">Your free guide</span>
+    <h2 style="margin-top:14px">Your face remembers what you give it every <span class="pink swoosh">morning.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 198 10" stroke="#E8A3AF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h2>
+    <a class="btn" href="#get-guide">Send me the free guide ›</a>
+    <p class="note">Free. Ten minutes a day. Just your hands.</p>
+  </div>
+</section>
+</main>
+
+<div class="disclaimer" style="max-width:860px;margin:0 auto;padding:22px 24px 6px;font-size:12px;line-height:1.6;color:#6F6567;text-align:center">
+  <b style="color:#211B1C">Disclaimer:</b> The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician and consult them before starting any new practice, especially if you have a medical condition, an injury, or recent injections or surgery.
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>THE FACE SCULPTING METHOD</span>
+    <span>
+      <a href="https://www.instagram.com/thefaceplastymethod" target="_blank" rel="noopener">Instagram</a><span class="sep">·</span>
+      <a href="https://www.youtube.com/channel/UCgjGhiXSjGBZXqIIvHWWrLQ" target="_blank" rel="noopener">YouTube</a><span class="sep">·</span>
+      <a href="https://www.tiktok.com/@thefaceplastymethod" target="_blank" rel="noopener">TikTok</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* Guide preview: scrolls through the pages like a short video. Pauses on hover/tap. */
+(function(){
+  var reel=document.getElementById('reel'), viewer=document.getElementById('viewer');
+  var prog=document.getElementById('progress'), cap=document.getElementById('caption');
+  var captions=['The cover','Moves 1 to 3','Moves 4 to 6','Moves 7 to 9',"What's next"];
+  var n=captions.length, i=0, timer=null, paused=false, DUR=3200;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  viewer.style.setProperty('--dur', DUR/1000+'s');
+  for(var k=0;k<n;k++){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show '+captions[k]);
+    b.appendChild(document.createElement('span'));
+    (function(k){ b.addEventListener('click',function(){ go(k); }); })(k);
+    prog.appendChild(b);
+  }
+  var dots=prog.children;
+  function go(k){
+    i=(k+n)%n;
+    reel.style.transform='translateY(-'+(i*100)+'%)';
+    for(var d=0;d<n;d++){
+      dots[d].className = d<i ? 'done' : (d===i ? '' : '');
+      var s=dots[d].firstChild; s.style.animation='none'; void s.offsetWidth; s.style.animation='';
+    }
+    if(!reduce && !paused) dots[i].className='active';
+    cap.textContent=captions[i];
+    schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(reduce || paused) return;
+    timer=setTimeout(function(){ go(i+1); }, DUR);
+  }
+  function setPaused(p){
+    paused=p; viewer.classList.toggle('paused',p);
+    if(p){ clearTimeout(timer); } else { go(i); }
+  }
+  viewer.addEventListener('mouseenter',function(){ setPaused(true); });
+  viewer.addEventListener('mouseleave',function(){ setPaused(false); });
+  viewer.querySelector('.screen').addEventListener('click',function(){ setPaused(!paused); });
+  go(0);
+})();
+</script>
+
+</body>
+</html>
