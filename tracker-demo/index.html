@@ -16,25 +16,28 @@
     --radius:18px;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--blush-page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.08;margin:0}
   .pink{font-style:italic;font-weight:700;color:var(--rose)}
   .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  button{font:inherit}
 
   /* top bar */
-  .top{background:var(--white);border-bottom:1px solid var(--line)}
+  .top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
   .brand{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:-.01em}
   .brand em{font-style:italic;font-weight:700;color:var(--rose)}
   .nav{display:flex;gap:6px;font-size:14px}
   .nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--grey)}
-  .nav a.on{background:var(--blush-soft);color:var(--rose);font-weight:700}
-  @media(max-width:760px){.nav{display:none}}
+  .nav a:hover{background:var(--blush-soft);color:var(--rose)}
+  @media(max-width:560px){.brand{font-size:16px}.nav a{padding:7px 9px;font-size:13px}}
 
   .hello{padding:34px 0 18px}
   .kicker{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
   .hello h1{font-size:clamp(32px,4.6vw,48px);margin-top:8px}
-  .hello p{color:var(--grey);margin:8px 0 0;max-width:620px}
+  .hello p{color:var(--grey);margin:8px 0 0;max-width:640px}
 
   /* stat tiles */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 22px}
@@ -44,21 +47,25 @@
   .stat span{font-size:13px;color:var(--grey)}
   .bar{height:6px;background:var(--blush-soft);border-radius:9px;margin-top:10px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--rose);border-radius:9px}
+  .done-btn{margin-top:8px;border:0;cursor:pointer;background:var(--blush);color:var(--ink);font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px}
+  .done-btn.on{background:var(--blush-soft);color:var(--rose)}
   @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-  /* main grid */
+  /* cards */
   .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
   @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;scroll-margin-top:84px}
   .card h2{font-size:24px}
   .card .sub{color:var(--grey);font-size:14px;margin:6px 0 0}
+  section + section{margin-top:18px}
 
-  .stage{position:relative;margin-top:16px;border-radius:14px;overflow:hidden;background:var(--cream);aspect-ratio:4/5;display:grid;place-items:center}
-  .stage canvas{width:100%;height:100%;object-fit:contain;display:block}
+  .stage{position:relative;margin-top:16px;border-radius:14px;overflow:hidden;background:var(--cream);aspect-ratio:4/5}
+  .stage canvas{width:100%;height:100%;display:block}
   .stage .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--rose);font-size:15px}
-  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--blush);color:var(--ink)}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .btn{appearance:none;border:0;cursor:pointer;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--blush);color:var(--ink);display:inline-block}
   .btn.ghost{background:var(--white);border:1.5px solid var(--blush);color:var(--rose)}
+  .btn.small{font-size:13.5px;padding:9px 15px}
   .btn:hover{filter:brightness(.97)}
   .toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grey);margin-left:auto}
   input[type=file]{display:none}
@@ -73,14 +80,14 @@
   .chip.ok{background:#EEF0EA;color:#5C6B55}
   .chip.mid{background:var(--blush-soft);color:var(--rose)}
   .chip.hi{background:var(--rose);color:var(--white)}
+  .empty{padding:16px;border-radius:12px;background:var(--warm-white);border:1px dashed var(--blush);color:var(--grey);font-size:14.5px}
 
   .concerns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .concerns button{font:inherit;font-size:14px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--grey);cursor:pointer}
+  .concerns button{font-size:14px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--grey);cursor:pointer}
   .concerns button.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
   .concerns button[disabled]{cursor:default;opacity:.55}
 
   /* plan */
-  .plan{margin-top:18px}
   .step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
   .step:first-of-type{border-top:0}
   .num{width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:17px}
@@ -90,13 +97,12 @@
   .vid::before{content:"▶";font-size:11px}
   .side{display:inline-block;margin-top:8px;font-size:13px;background:var(--warm-white);border:1px dashed var(--blush);padding:6px 10px;border-radius:10px;color:var(--ink)}
 
-  .motivation{margin-top:18px;background:var(--blush-soft);border-radius:var(--radius);padding:22px 24px;position:relative}
+  .motivation{margin-top:18px;background:var(--blush-soft);border-radius:var(--radius);padding:22px 24px}
   .motivation .kicker{font-size:11px}
   .motivation p{font-family:var(--serif);font-style:italic;font-weight:700;font-size:21px;line-height:1.35;color:var(--rose);margin:8px 0 0}
   .motivation .sig{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--grey);margin-top:10px}
 
   /* check-in */
-  .checkin{margin-bottom:18px}
   .ck-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .count{background:var(--blush-soft);color:var(--rose);border-radius:999px;padding:8px 16px;font-size:14px;white-space:nowrap}
   .count b{font-family:var(--serif);font-size:20px}
@@ -112,10 +118,12 @@
   .grp-tip{font-size:14px;color:var(--grey);margin:4px 0 0}
   .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
   @media(max-width:760px){.slots{grid-template-columns:repeat(2,1fr)}}
-  .slot{cursor:pointer;display:block;border:1.5px dashed var(--blush);border-radius:14px;overflow:hidden;background:var(--white);transition:border-color .2s}
-  .slot:hover{border-color:var(--rose)}
-  .slot .ph{aspect-ratio:3/4;background:var(--cream) center/cover no-repeat;display:grid;place-items:center;position:relative}
-  .slot .ph svg{width:46%;height:auto;opacity:.55}
+  .slot{border:1.5px dashed var(--blush);border-radius:14px;overflow:hidden;background:var(--white)}
+  .slot .ph{cursor:pointer;aspect-ratio:3/4;background:var(--cream);display:grid;place-items:center;position:relative;overflow:hidden}
+  .slot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slot .ph img.ghost{opacity:.28}
+  .slot .ph .d1{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.85);color:var(--rose);padding:3px 8px;border-radius:999px}
+  .slot .ph svg{width:46%;height:auto;opacity:.55;position:relative}
   .slot.flip .ph svg{transform:scaleX(-1)}
   .slot.done{border-style:solid;border-color:var(--rose)}
   .slot.done .ph svg{display:none}
@@ -123,7 +131,66 @@
   .slot .cap{padding:10px 12px}
   .slot .cap b{display:block;font-size:14.5px}
   .slot .cap small{display:block;font-size:12.5px;color:var(--grey);line-height:1.4;margin-top:2px}
-  .slot .cap i{display:inline-block;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--rose)}
+  .slot .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .slot .acts label,.slot .acts button{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--rose);background:var(--blush-soft);border:0;padding:6px 10px;border-radius:999px}
+
+  /* progress */
+  .pg-empty{margin-top:16px;display:grid;gap:12px;justify-items:start}
+  .exbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--warm-white);border:1px dashed var(--blush);font-size:14px}
+  .exbar b{color:var(--rose)}
+  .exbar .sp{flex:1}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tabs button{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--grey);cursor:pointer}
+  .tabs button.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
+  .tabs button[disabled]{opacity:.4;cursor:default}
+  .pick{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .pick label{font-size:13px;color:var(--grey);display:grid;gap:4px}
+  .pick select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);color:var(--ink)}
+  .pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+  @media(max-width:900px){.pg-grid{grid-template-columns:1fr}}
+  .cmp{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--cream);user-select:none;touch-action:pan-y}
+  .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .cmp .b{clip-path:inset(0 0 0 50%)}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .cmp .line{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 0 1px rgba(184,71,95,.35)}
+  .cmp .line::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--rose);font-weight:700;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .cmp .tag{position:absolute;top:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:var(--rose);padding:4px 10px;border-radius:999px;pointer-events:none}
+  .cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
+  .cmp .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--grey);font-size:14px}
+  .nums{display:grid;gap:8px}
+  .nrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--warm-white);border:1px solid var(--line)}
+  .nrow .k{font-weight:500;font-size:14.5px}
+  .nrow .k small{display:block;color:var(--grey);font-weight:400;font-size:12.5px}
+  .nrow .ch{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .nrow .ch.up{background:var(--rose);color:#fff}
+  .nrow .ch.same{background:#EEF0EA;color:#5C6B55}
+  .nrow .ch.keep{background:var(--blush-soft);color:var(--rose)}
+  .nrow svg{display:block;margin-top:6px}
+  .timeline{margin-top:18px;display:grid;gap:8px}
+  .tl{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--white)}
+  .tl b{font-family:var(--serif);font-size:17px;display:block}
+  .tl small{color:var(--grey);font-size:12.5px}
+  .tl .th{display:flex;gap:6px;flex-wrap:wrap}
+  .tl .th img{width:46px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:1.5px solid transparent}
+  .tl .th img:hover{border-color:var(--rose)}
+  .privacy{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--grey)}
+  .linkbtn{border:0;background:none;color:var(--rose);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+
+  /* camera */
+  .modal{position:fixed;inset:0;background:rgba(33,27,28,.55);z-index:50;display:grid;place-items:center;padding:16px}
+  .modal[hidden]{display:none}
+  .cam-box{background:var(--white);border-radius:var(--radius);padding:16px;width:min(440px,100%);max-height:100%;overflow:auto}
+  .cam-box h3{font-size:20px}
+  .cam-view{position:relative;margin-top:10px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--ink)}
+  .cam-view video,.cam-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cam-view.mirror video,.cam-view.mirror img{transform:scaleX(-1)}
+  .cam-view img{opacity:.35;pointer-events:none}
+  .cam-count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:90px;font-weight:900;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);pointer-events:none}
+  .cam-hint{font-size:13.5px;color:var(--grey);margin:10px 0 0}
+  .cam-op{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey);margin-top:8px}
+  .cam-op input{flex:1;accent-color:var(--rose)}
+  .cam-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .cam-btns .btn{flex:1;text-align:center}
 
   .demo-note{margin:22px 0 0;font-size:13px;color:var(--grey);text-align:center}
   .disclaimer{max-width:820px;margin:34px auto 0;padding:18px 20px;font-size:13px;color:var(--grey);text-align:center;border-top:1px solid var(--line)}
@@ -136,10 +203,9 @@
   <div class="wrap">
     <div class="brand">The Face <em>Sculpting</em> Method</div>
     <nav class="nav">
-      <a href="#" class="on">My face map</a>
-      <a href="#">Check-ins</a>
-      <a href="#">My plan</a>
-      <a href="#">Progress</a>
+      <a href="#checkin">Check-in</a>
+      <a href="#facemap">Face map</a>
+      <a href="#progress">Progress</a>
     </nav>
   </div>
 </header>
@@ -148,23 +214,23 @@
   <section class="hello">
     <div class="kicker">My personal face analysis buddy</div>
     <h1>Hi, <span class="pink" id="hiName">Jaouhara</span>.</h1>
-    <p>Today is check-in day. Take your face and body photos, and we'll draw your balance lines, see where you need support, and build your plan for this week.</p>
+    <p id="helloText">Let's take your Day 1 photos. They're your starting point: every check-in, we compare with them so you can see your face change.</p>
   </section>
 
   <section class="stats" aria-label="Your progress">
-    <div class="stat"><small>28-Day Face Lift</small><b>Day 14</b><div class="bar"><i style="width:50%"></i></div></div>
-    <div class="stat"><small>Streak</small><b>9 days</b><span>10 minutes a day</span></div>
-    <div class="stat"><small>Check-ins</small><b>3</b><span>Day 1 · Week 1 · Week 2</span></div>
-    <div class="stat"><small>Next check-in</small><b>Day 21</b><span>Front, sides, shoulders up</span></div>
+    <div class="stat"><small>Your journey</small><b id="stDay">Day 1</b><div class="bar"><i id="stBar" style="width:4%"></i></div><span id="stDaySub">of the 28-Day Face Lift</span></div>
+    <div class="stat"><small>Streak</small><b id="stStreak">0 days</b><button class="done-btn" id="doneBtn">✓ I did my 10 minutes today</button></div>
+    <div class="stat"><small>Check-ins</small><b id="stCk">0</b><span id="stCkSub">Your first one is today</span></div>
+    <div class="stat"><small>Next check-in</small><b id="stNext">Today</b><span id="stNextSub">Day 1 photos</span></div>
   </section>
 
   <!-- check-in photos -->
-  <section class="card checkin">
+  <section class="card" id="checkin">
     <div class="ck-head">
       <div>
         <div class="kicker">Today's check-in</div>
         <h2 style="margin-top:6px">Your progress <span class="pink">photos</span></h2>
-        <p class="sub">Same place, same light, same time each check-in, so we compare your face, not the light.</p>
+        <p class="sub">Same place, same light, same time each check-in, so we compare your face, not the light. Use the camera button: your Day 1 photo shows through so you can line up.</p>
       </div>
       <div class="count"><b id="done">0</b>/8 photos</div>
     </div>
@@ -190,30 +256,28 @@
     <div class="slots" id="bodySlots"></div>
   </section>
 
-  <section class="grid">
-    <!-- photo + lines -->
+  <section class="grid" id="facemap" style="scroll-margin-top:84px">
     <div class="card">
       <h2>Your balance <span class="pink">lines</span></h2>
-      <p class="sub">From your front face photo.</p>
+      <p class="sub" id="mapSub">From your front face photo.</p>
       <div class="stage">
         <canvas id="cv"></canvas>
         <div class="msg" id="msg">Getting your face map ready…</div>
       </div>
       <div class="tools">
-        <label class="btn ghost" for="slot-face-front">Change front photo</label>
+        <label class="btn ghost small" for="slot-face-front">Change front photo</label>
         <label class="toggle"><input type="checkbox" id="showLines" checked> Show lines</label>
       </div>
     </div>
 
-    <!-- results -->
     <div class="card">
       <h2>What we <span class="pink">see</span></h2>
       <p class="sub">0° means perfectly level. Small differences are normal: every face has a stronger side.</p>
-      <div class="rows" id="rows"></div>
+      <div class="rows" id="rows"><div class="empty">Add your front face photo above to see your balance lines.</div></div>
 
       <h3 style="margin-top:22px;font-size:18px">What bothers you most?</h3>
-      <div class="concerns" id="concerns">
-        <button class="on" data-c="jowls">Jowls &amp; lower face</button>
+      <div class="concerns">
+        <button class="on">Jowls &amp; lower face</button>
         <button disabled>Nasolabial folds · soon</button>
         <button disabled>Hooded eyes · soon</button>
         <button disabled>Neck &amp; posture · soon</button>
@@ -221,191 +285,190 @@
     </div>
   </section>
 
-  <section class="card plan">
+  <section class="card">
     <div class="kicker">Your plan this week</div>
     <h2 style="margin-top:6px">Lift the cheeks, <span class="pink">lift</span> the jawline.</h2>
     <p class="sub">When the cheeks lift, the lower face lifts too. So we don't only work on the jowls: we work on what holds them.</p>
     <div id="plan" style="margin-top:8px"></div>
-
     <div class="motivation">
       <div class="kicker">A note from Jaouhara</div>
-      <p id="motivation">…</p>
+      <p id="motivation">Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it.</p>
       <div class="sig">Osteotherapy expert · The Face Sculpting Method</div>
     </div>
   </section>
 
-  <p class="demo-note">Demo preview. Your photo stays on your device: nothing is uploaded or saved.</p>
+  <!-- progress -->
+  <section class="card" id="progress">
+    <div class="kicker">Your progress</div>
+    <h2 style="margin-top:6px">See how far you've <span class="pink">come</span>.</h2>
+    <p class="sub">Your exercises are daily. Your photos are weekly: Day 1, 7, 14, 21, 28, then every month. Change is easier to see that way.</p>
+
+    <div class="pg-empty" id="pgEmpty">
+      <div class="empty" id="pgEmptyText">Your progress shows here after your second check-in. Take your Day 1 photos today, then come back on Day 7.</div>
+      <button class="btn small" id="exBtn">See an example</button>
+    </div>
+
+    <div id="pgBody" hidden>
+      <div class="exbar" id="exbar" hidden>
+        <span>Example:</span>
+        <div class="tabs" id="exTabs" style="margin:0"></div>
+        <span class="sp"></span>
+        <button class="linkbtn" id="exBack">Back to my progress</button>
+      </div>
+      <div class="tabs" id="angleTabs"></div>
+      <div class="pick">
+        <label>Before<select id="selA"></select></label>
+        <label>After<select id="selB"></select></label>
+      </div>
+      <div class="pg-grid">
+        <div>
+          <div class="cmp" id="cmp">
+            <img class="a" id="cmpA" alt="">
+            <img class="b" id="cmpB" alt="">
+            <div class="line" id="cmpLine"></div>
+            <span class="tag l" id="tagA">Before</span><span class="tag r" id="tagB">After</span>
+            <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Drag to compare before and after">
+            <div class="none" id="cmpNone" hidden>No photo for this angle yet.</div>
+          </div>
+          <p class="sub" style="text-align:center">Drag the circle left and right.</p>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:700">Your balance lines over time</h3>
+          <p class="sub" style="margin-bottom:10px">From your front face photos. Lower is more balanced.</p>
+          <div class="nums" id="nums"></div>
+          <div class="motivation">
+            <div class="kicker">Since your first check-in</div>
+            <p id="pgMotivation">…</p>
+          </div>
+        </div>
+      </div>
+      <h3 style="font-size:18px;font-weight:700;margin-top:22px">All your check-ins</h3>
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="privacy">
+      <span>🔒 Your photos are saved only on this phone, in this browser. Nothing is uploaded. Use the same phone and browser for every check-in.</span>
+      <button class="linkbtn" id="wipe">Delete all my photos</button>
+    </div>
+  </section>
+
+  <p class="demo-note">Demo version · My personal face analysis buddy</p>
 
   <p class="disclaimer">The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician, and check with them before starting any new exercise if you have a medical condition.</p>
 </main>
 
 <footer>© 2026 The Face Sculpting Method</footer>
 
+<!-- camera with Day 1 guide -->
+<div class="modal" id="camModal" hidden>
+  <div class="cam-box">
+    <h3 id="camTitle">Front</h3>
+    <div class="cam-view mirror" id="camView">
+      <video id="camV" playsinline muted autoplay></video>
+      <img id="camGhost" alt="">
+      <div class="cam-count" id="camCount"></div>
+    </div>
+    <p class="cam-hint" id="camHint">Line yourself up with your Day 1 photo, then tap Take photo. You get 3 seconds to get ready.</p>
+    <label class="cam-op" id="camOpWrap">Day 1 guide <input type="range" id="camOp" min="0" max="70" value="35"></label>
+    <div class="cam-btns">
+      <button class="btn ghost small" id="camCancel">Cancel</button>
+      <button class="btn ghost small" id="camSwitch">Switch camera</button>
+      <button class="btn small" id="camShot">Take photo</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { FilesetResolver, FaceLandmarker, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
-const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-const msg = document.getElementById("msg");
-const rowsEl = document.getElementById("rows");
-const showLines = document.getElementById("showLines");
-let face, pose, lastImg = null, lastResult = null;
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
 
-// ---------- load the free analysis engine ----------
-async function load(){
+/* =========================================================
+   1. FACE ANALYSIS ENGINE (free, runs on the phone)
+   ========================================================= */
+let face, pose;
+const ready = (async () => {
   const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-  const opts = (path) => ({ baseOptions:{ modelAssetPath:path, delegate:"CPU" }, runningMode:"IMAGE" });
+  const opts = path => ({ baseOptions:{ modelAssetPath:path, delegate:"CPU" }, runningMode:"IMAGE" });
   face = await FaceLandmarker.createFromOptions(files, { ...opts("https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"), numFaces:1 });
   pose = await PoseLandmarker.createFromOptions(files, { ...opts("https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"), numPoses:1 });
-}
+})();
 
-// ---------- maths ----------
-const deg = (a,b) => Math.atan2(b.y-a.y, b.x-a.x) * 180 / Math.PI;   // + = right side of image lower
+const deg = (a,b) => Math.atan2(b.y-a.y, b.x-a.x) * 180 / Math.PI;   // + = image-right lower = person's LEFT lower
 const px = (p,img) => ({ x:p.x*img.naturalWidth, y:p.y*img.naturalHeight });
-
-// pairs: [image-left point, image-right point]  (image right = the person's LEFT side)
-const PAIRS = {
-  brows:  [105, 334, "Brow line"],
-  eyes:   [33, 263, "Eye line"],
-  cheeks: [50, 280, "Cheek line"],
-  lips:   [61, 291, "Lip line"],
-  jaw:    [172, 397, "Jaw line"],
-};
+const PAIRS = { brows:[105,334,"Brow line"], eyes:[33,263,"Eye line"], cheeks:[50,280,"Cheek line"], lips:[61,291,"Lip line"], jaw:[172,397,"Jaw line"] };
+const MET = { brows:"Brow line", eyes:"Eye line", cheeks:"Cheek line", lips:"Lip line", jaw:"Jaw line", head:"Head tilt", shoulders:"Shoulder line", lower:"Lower face, left vs right" };
+const ORDER = ["brows","eyes","cheeks","lips","jaw","head","shoulders","lower"];
 
 function analyse(img){
   const f = face.detect(img);
   if(!f.faceLandmarks || !f.faceLandmarks.length) return null;
   const L = f.faceLandmarks[0].map(p => px(p,img));
   const out = { L, tilts:{} };
-  // head tilt = how far the face centre line leans from vertical; face lines are measured against the face itself
   out.headTilt = deg(L[10], L[152]) - 90;
   for(const k in PAIRS){ const [a,b] = PAIRS[k]; out.tilts[k] = deg(L[a], L[b]) - out.headTilt; }
   out.tilts.head = out.headTilt;
   const faceH = Math.hypot(L[152].x-L[10].x, L[152].y-L[10].y);
-  // lower face: eye corner → jaw angle, each side, as % of face height
-  // measured along the face's own up-down axis, so a tilted head doesn't change it
   const ux = (L[152].x-L[10].x)/faceH, uy = (L[152].y-L[10].y)/faceH;
   const along = (p,q) => ((q.x-p.x)*ux + (q.y-p.y)*uy) / faceH;
   const right = along(L[33], L[172]), left = along(L[263], L[397]);
-  out.lowerDiff = (left - right) / ((left + right)/2) * 100;   // + = person's left side sits lower
-  out.faceH = faceH;
+  out.lowerDiff = (left - right) / ((left + right)/2) * 100;
   const p = pose.detect(img);
   if(p.landmarks && p.landmarks.length){
     const P = p.landmarks[0];
-    if(P[11].visibility > .5 && P[12].visibility > .5){
-      out.sh = [px(P[12],img), px(P[11],img)];           // image left, image right
-      out.tilts.shoulders = deg(out.sh[0], out.sh[1]);
-    }
+    if(P[11].visibility > .5 && P[12].visibility > .5){ out.sh = [px(P[12],img), px(P[11],img)]; out.tilts.shoulders = deg(out.sh[0], out.sh[1]); }
   }
   return out;
 }
+const metricsOf = r => r ? { ...r.tilts, lower:r.lowerDiff } : null;
+const unit = k => k==="lower" ? "%" : "°";
+function level(k,d){ const a=Math.abs(d); const [t1,t2] = k==="lower"?[3,6]:[1.5,3]; return a<t1?["ok","Balanced"]:a<t2?["mid","Slight"]:["hi","Focus"]; }
+const sideWord = d => d>0 ? "left" : "right";
 
-function level(d){ const a=Math.abs(d); return a<1.5?["ok","Balanced"]:a<3?["mid","Slight"]:["hi","Focus"]; }
-function sideWord(d){ return d>0 ? "left" : "right"; }   // + tilt = person's left lower
-
-// ---------- drawing ----------
-function draw(){
-  const img = lastImg, r = lastResult; if(!img) return;
-  // crop: face + shoulders
-  let cx, top, bottom, w;
-  if(r){
-    const xs=r.L.map(p=>p.x), ys=r.L.map(p=>p.y);
-    const fx0=Math.min(...xs), fx1=Math.max(...xs), fy0=Math.min(...ys), fy1=Math.max(...ys);
-    const fw=fx1-fx0, fh=fy1-fy0; cx=(fx0+fx1)/2;
-    top = fy0 - fh*.55;
-    bottom = r.sh ? Math.max(r.sh[0].y, r.sh[1].y) + fh*.55 : fy1 + fh*.9;
-    const hgt = bottom-top; w = hgt*0.8;
-    if(r.sh) w = Math.max(w, Math.abs(r.sh[1].x-r.sh[0].x)*1.25);
-  } else { cx=img.naturalWidth/2; top=0; bottom=img.naturalHeight; w=img.naturalWidth; }
-  let h = w*1.25; const midY=(top+bottom)/2; top = midY-h/2;
-  const sx=Math.max(0,cx-w/2), sy=Math.max(0,top);
-  const sw=Math.min(w, img.naturalWidth-sx), sh=Math.min(h, img.naturalHeight-sy);
-  const dpr = window.devicePixelRatio||1, W = cv.clientWidth*dpr, H = cv.clientHeight*dpr;
-  cv.width=W; cv.height=H;
-  const s = Math.min(W/sw, H/sh), ox=(W-sw*s)/2, oy=(H-sh*s)/2;
-  ctx.fillStyle="#F7F2EC"; ctx.fillRect(0,0,W,H);
-  ctx.drawImage(img, sx,sy,sw,sh, ox,oy,sw*s,sh*s);
-  if(!r || !showLines.checked) return;
-  const T = p => ({ x:ox+(p.x-sx)*s, y:oy+(p.y-sy)*s });
-  const L = r.L.map(T);
-  const lw = Math.max(1.5, W/380);
-  // midline through forehead and chin, extended
-  const a=L[10], b=L[152], ext=1.35, mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
-  ctx.setLineDash([lw*4,lw*3]); ctx.strokeStyle="#B8475F"; ctx.lineWidth=lw;
-  ctx.beginPath(); ctx.moveTo(mx+(a.x-mx)*ext, my+(a.y-my)*ext); ctx.lineTo(mx+(b.x-mx)*ext, my+(b.y-my)*ext); ctx.stroke();
-  ctx.setLineDash([]);
-  // horizontal lines
-  const line = (p,q,color,width,extend) => {
-    const dx=q.x-p.x, dy=q.y-p.y;
-    ctx.strokeStyle=color; ctx.lineWidth=width;
-    ctx.beginPath(); ctx.moveTo(p.x-dx*extend, p.y-dy*extend); ctx.lineTo(q.x+dx*extend, q.y+dy*extend); ctx.stroke();
-    for(const pt of [p,q]){ ctx.beginPath(); ctx.arc(pt.x,pt.y,lw*2.2,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#B8475F"; ctx.lineWidth=lw; ctx.stroke(); }
-  };
-  for(const k in PAIRS){ const [i,j]=PAIRS[k]; const t=Math.abs(r.tilts[k]); line(L[i],L[j], t>=3?"#B8475F":"#E8A3AF", lw*1.3, .35); }
-  if(r.sh){ line(T(r.sh[0]),T(r.sh[1]), Math.abs(r.tilts.shoulders)>=3?"#B8475F":"#E8A3AF", lw*1.6, .12); }
+/* =========================================================
+   2. STORAGE ON THE PHONE (IndexedDB) — nothing is uploaded
+   ========================================================= */
+let memory = null;               // fallback if the browser blocks storage
+const dbp = new Promise(res => {
+  try{
+    const r = indexedDB.open("fsm-buddy", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("checkins", { keyPath:"date" });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => { memory = []; res(null); };
+  }catch(e){ memory = []; res(null); }
+});
+async function dbAll(){
+  const db = await dbp; if(!db) return memory;
+  return new Promise(res => { const q = db.transaction("checkins").objectStore("checkins").getAll(); q.onsuccess = () => res(q.result||[]); q.onerror = () => res([]); });
 }
-
-// ---------- results + plan ----------
-function render(r){
-  if(!r){ rowsEl.innerHTML = `<div class="row"><div class="k">We couldn't find a face. Try a brighter photo, facing the camera.</div></div>`; return; }
-  const order = ["brows","eyes","cheeks","lips","jaw","head","shoulders"];
-  const names = { ...Object.fromEntries(Object.entries(PAIRS).map(([k,v])=>[k,v[2]])), head:"Head tilt", shoulders:"Shoulder line" };
-  let html = "";
-  for(const k of order){
-    if(r.tilts[k]===undefined) continue;
-    const d=r.tilts[k], [c,t]=level(d);
-    const note = Math.abs(d)<0.5 ? "Level" : k==="head" ? "Your head leans to your "+sideWord(d) : "Your "+sideWord(d)+" side sits lower";
-    html += `<div class="row"><div class="k">${names[k]}<small>${note}</small></div><div class="v">${Math.abs(d).toFixed(1)}°</div><span class="chip ${c}">${t}</span></div>`;
-  }
-  const ld=r.lowerDiff, [lc,lt]= Math.abs(ld)<3?["ok","Balanced"]:Math.abs(ld)<6?["mid","Slight"]:["hi","Focus"];
-  html += `<div class="row"><div class="k">Lower face, left vs right<small>${Math.abs(ld)<1?"Even":"Your "+(ld>0?"left":"right")+" side looks a little heavier"}</small></div><div class="v">${Math.abs(ld).toFixed(1)}%</div><span class="chip ${lc}">${lt}</span></div>`;
-  rowsEl.innerHTML = html;
-  renderPlan(r);
+async function dbPut(obj){
+  const db = await dbp; if(!db){ memory = memory.filter(c=>c.date!==obj.date).concat(obj); return; }
+  return new Promise(res => { const tx = db.transaction("checkins","readwrite"); tx.objectStore("checkins").put(obj); tx.oncomplete = res; tx.onerror = res; });
 }
-
-// Jaouhara's rule for JOWLS (test rule; videos to be linked to the real program)
-function renderPlan(r){
-  const heavy = Math.abs(r.lowerDiff)>=3 ? (r.lowerDiff>0?"left":"right") : null;
-  const jawSide = Math.abs(r.tilts.jaw)>=1.5 ? sideWord(r.tilts.jaw) : null;
-  const extra = heavy || jawSide;
-  const steps = [
-    { t:"Cheek lift", m:"Zygomatic muscles · 3 minutes", p:"Lifted cheeks carry the lower face up with them. This is where the jawline starts.", v:"Program video: Cheek lift" },
-    { t:"Masseter release", m:"Jaw muscle · 3 minutes", p:"A tight masseter pulls the lower face down and widens the jaw. Release it so the lift can hold.", v:"Program video: Masseter release", side: extra ? `Your ${extra} side needs a little more: do 2 extra rounds there.` : null },
-    { t:"Jawline & neck drainage", m:"Lymphatic flow · 2 minutes", p:"Clear the puffiness under the jaw so the new contour shows.", v:"Program video: Jawline drainage" },
-    { t:"Posture check", m:"Neck & shoulders · 2 minutes", p: r.tilts.shoulders!==undefined && Math.abs(r.tilts.shoulders)>=1.5 ? `Your ${sideWord(r.tilts.shoulders)} shoulder sits lower. Your face sits on your neck and shoulders, so we balance them too.` : "Your face sits on your neck and shoulders. A long neck keeps the jawline sharp.", v:"Program video: Neck & posture" },
-  ];
-  document.getElementById("plan").innerHTML = steps.map((s,i)=>`
-    <div class="step"><div class="num">${i+1}</div><div>
-      <h3>${s.t}</h3><p><b style="color:var(--ink);font-weight:500">${s.m}.</b> ${s.p}</p>
-      <span class="vid">${s.v}</span>${s.side?`<br><span class="side">${s.side}</span>`:""}
-    </div></div>`).join("");
-
-  // motivation in Jaouhara's voice
-  const faceKeys=["brows","eyes","cheeks","lips","jaw"];
-  const worst = faceKeys.reduce((a,k)=>Math.abs(r.tilts[k])>Math.abs(r.tilts[a])?k:a, faceKeys[0]);
-  const wv = Math.abs(r.tilts[worst]);
-  const label = PAIRS[worst][2].toLowerCase();
-  let m;
-  if(wv<1.5) m = `Your face is beautifully balanced. Now we lift and keep it that way: 10 minutes a day, every day. Your face remembers what you repeat.`;
-  else if(wv<3) m = `Your ${label} is only ${wv.toFixed(1)}° off. That's a small difference and very workable. Stay consistent this week and we'll compare at your next check-in.`;
-  else m = `Your ${label} shows the most work to do, and that's exactly why you're here. Every face has a stronger side. Ten minutes a day, and in two weeks we look again together.`;
-  document.getElementById("motivation").textContent = m;
+async function dbClear(){
+  const db = await dbp; if(!db){ memory = []; return; }
+  return new Promise(res => { const tx = db.transaction("checkins","readwrite"); tx.objectStore("checkins").clear(); tx.oncomplete = res; tx.onerror = res; });
 }
+try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+const ls = { get:(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set:(k,v)=>{ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 
-// ---------- run ----------
-function useImage(src){
-  const img = new Image();
-  img.onload = () => {
-    lastImg = img; msg.textContent = "Reading your face…"; msg.style.display="grid";
-    setTimeout(()=>{ try{ lastResult = analyse(img); }catch(e){ console.error(e); lastResult=null; }
-      msg.style.display = "none"; draw(); render(lastResult); }, 30);
-  };
-  img.src = src;
-}
-// ---------- greeting: Hi + name (?name=Sarah) ----------
-const qName = new URLSearchParams(location.search).get("name");
-if(qName) document.getElementById("hiName").textContent = qName.trim().slice(0,30);
+/* =========================================================
+   3. DATES, DAYS, SCHEDULE
+   ========================================================= */
+const today = () => new Date().toLocaleDateString("en-CA");
+const dt = d => new Date(d + "T12:00:00");
+const fmt = d => dt(d).toLocaleDateString("en-US", { month:"short", day:"numeric" });
+const addDays = (d,n) => { const x = dt(d); x.setDate(x.getDate()+n); return x.toLocaleDateString("en-CA"); };
+const SCHEDULE = [1,7,14,21,28,60,90,120,150,180,270,365];
 
-// ---------- check-in photo slots ----------
+let checkins = [];                // [{date, photos:{slot:Blob}, metrics}]
+const start = () => checkins.length ? checkins[0].date : today();
+const dayN = d => Math.round((dt(d) - dt(start())) / 86400000) + 1;
+
+/* =========================================================
+   4. PHOTO SLOTS
+   ========================================================= */
 const S = 'fill="none" stroke="#B8475F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
 const ICON = {
   faceFront:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="38" rx="20" ry="25" ${S}/><path d="M42 62v8M58 62v8M14 98c4-18 18-26 36-26s32 8 36 26" ${S}/><path d="M50 20v38M34 36h32" stroke="#E8A3AF" stroke-width="2" stroke-dasharray="3 3"/></svg>`,
@@ -415,48 +478,366 @@ const ICON = {
 };
 const SLOTS = {
   faceSlots:[
-    { id:"face-front", t:"Front", h:"Face straight, chin level, relaxed face.", i:ICON.faceFront },
-    { id:"face-left",  t:"Left side", h:"Turn fully to the side. Nose and chin in profile.", i:ICON.faceSide },
-    { id:"face-right", t:"Right side", h:"Same as the left, other side.", i:ICON.faceSide, flip:1 },
-    { id:"face-back",  t:"Back · neck", h:"Hair up. We need to see your neck and shoulders.", i:ICON.faceBack },
+    { id:"face-front", t:"Front", short:"Face front", h:"Face straight, chin level, relaxed face.", i:ICON.faceFront },
+    { id:"face-left",  t:"Left side", short:"Face left", h:"Turn fully to the side. Nose and chin in profile.", i:ICON.faceSide },
+    { id:"face-right", t:"Right side", short:"Face right", h:"Same as the left, other side.", i:ICON.faceSide, flip:1 },
+    { id:"face-back",  t:"Back · neck", short:"Neck", h:"Hair up. We need to see your neck and shoulders.", i:ICON.faceBack },
   ],
   bodySlots:[
-    { id:"body-front", t:"Front", h:"Stand tall, arms relaxed, look straight ahead.", i:ICON.body },
-    { id:"body-left",  t:"Left side", h:"Turn to the side, arms relaxed.", i:ICON.body },
-    { id:"body-right", t:"Right side", h:"Same as the left, other side.", i:ICON.body },
-    { id:"body-back",  t:"Back", h:"Back to the camera, feet visible.", i:ICON.body },
+    { id:"body-front", t:"Front", short:"Body front", h:"Stand tall, arms relaxed, look straight ahead.", i:ICON.body },
+    { id:"body-left",  t:"Left side", short:"Body left", h:"Turn to the side, arms relaxed.", i:ICON.body },
+    { id:"body-right", t:"Right side", short:"Body right", h:"Same as the left, other side.", i:ICON.body },
+    { id:"body-back",  t:"Back", short:"Body back", h:"Back to the camera, feet visible.", i:ICON.body },
   ],
 };
-const doneEl = document.getElementById("done");
-const updateCount = () => doneEl.textContent = document.querySelectorAll(".slot.done").length;
-function setSlot(id, url){
-  const el = document.querySelector(`[data-slot="${id}"]`); if(!el) return;
-  el.querySelector(".ph").style.backgroundImage = `url("${url}")`;
-  el.classList.add("done"); el.querySelector(".cap i").textContent = "Retake";
-  updateCount();
+const ALL = [...SLOTS.faceSlots, ...SLOTS.bodySlots];
+const slotInfo = id => ALL.find(s=>s.id===id);
+
+const urls = new Map();
+const urlOf = p => { if(!p) return ""; if(typeof p === "string") return p; if(!urls.has(p)) urls.set(p, URL.createObjectURL(p)); return urls.get(p); };
+const loadImg = src => new Promise((res,rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+async function shrink(file){        // keep photos light on the phone
+  const img = await loadImg(URL.createObjectURL(file));
+  const max = 1400, s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*s); c.height = Math.round(img.naturalHeight*s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(b => res(b), "image/jpeg", .86));
 }
-for(const box in SLOTS){
-  document.getElementById(box).innerHTML = SLOTS[box].map(s=>`
-    <label class="slot${s.flip?" flip":""}" data-slot="${s.id}" for="slot-${s.id}">
-      <div class="ph">${s.i}</div>
-      <div class="cap"><b>${s.t}</b><small>${s.h}</small><i>Add photo</i></div>
-      <input type="file" accept="image/*" id="slot-${s.id}">
-    </label>`).join("");
+
+async function addPhoto(slot, file, date = today()){
+  const blob = await shrink(file);
+  let c = checkins.find(x => x.date === date);
+  if(!c){ c = { date, photos:{}, metrics:null }; checkins.push(c); checkins.sort((a,b)=>a.date<b.date?-1:1); }
+  c.photos[slot] = blob;
+  if(slot === "face-front"){
+    await ready;
+    try{ c.metrics = metricsOf(analyse(await loadImg(urlOf(blob)))); }catch(e){ c.metrics = null; }
+  }
+  await dbPut(c);
+  refresh();
 }
-document.querySelectorAll('.slot input[type=file]').forEach(inp => inp.addEventListener("change", e => {
-  const f = e.target.files[0]; if(!f) return;
-  const id = e.target.id.replace("slot-",""), url = URL.createObjectURL(f);
-  setSlot(id, url);
-  if(id==="face-front") useImage(url);
-  e.target.value="";
-}));
-// demo: front face photo already added
-setSlot("face-front", "../images/portrait.jpg");
-showLines.addEventListener("change", draw);
+
+function renderSlots(){
+  const t = checkins.find(c => c.date === today());
+  const first = checkins[0];
+  for(const box in SLOTS){
+    $(box).innerHTML = SLOTS[box].map(s => {
+      const mine = t && t.photos[s.id];
+      const ghost = !mine && first && first.date !== today() && first.photos[s.id];
+      return `<div class="slot${s.flip?" flip":""}${mine?" done":""}">
+        <label class="ph" for="slot-${s.id}">${mine?`<img src="${urlOf(mine)}" alt="">`:ghost?`<img class="ghost" src="${urlOf(ghost)}" alt=""><span class="d1">Day 1</span>`:""}${s.i}</label>
+        <div class="cap"><b>${s.t}</b><small>${s.h}</small>
+          <div class="acts"><button data-cam="${s.id}">Camera</button><label for="slot-${s.id}">${mine?"Replace":"Upload"}</label></div>
+        </div>
+        <input type="file" accept="image/*" id="slot-${s.id}">
+      </div>`;
+    }).join("");
+  }
+  $("done").textContent = t ? Object.keys(t.photos).length : 0;
+  document.querySelectorAll('.slot input[type=file]').forEach(inp => inp.addEventListener("change", e => {
+    const f = e.target.files[0]; if(!f) return;
+    addPhoto(e.target.id.replace("slot-",""), f); e.target.value = "";
+  }));
+  document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener("click", () => openCam(b.dataset.cam)));
+}
+
+/* =========================================================
+   5. CAMERA WITH DAY 1 GUIDE
+   ========================================================= */
+let stream = null, camSlot = null, facing = "user";
+async function startStream(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing, width:{ideal:1440}, height:{ideal:1920} }, audio:false });
+  $("camV").srcObject = stream;
+  $("camView").classList.toggle("mirror", facing === "user");
+}
+async function openCam(slot){
+  camSlot = slot;
+  const s = slotInfo(slot);
+  $("camTitle").textContent = (slot.startsWith("face") ? "Face · " : "Full body · ") + s.t;
+  const first = checkins[0], ghost = first && first.date !== today() && first.photos[slot];
+  $("camGhost").src = ghost ? urlOf(ghost) : "";
+  $("camGhost").style.display = ghost ? "block" : "none";
+  $("camOpWrap").style.display = ghost ? "flex" : "none";
+  $("camHint").textContent = ghost ? "Line yourself up with your Day 1 photo, then tap Take photo. You get 3 seconds to get ready."
+    : slot.startsWith("body") ? "Prop your phone at waist height, step back until your whole body fits, then tap Take photo. You get 10 seconds."
+    : "This is your Day 1 photo. Face straight, chin level, relaxed face. Tap Take photo: you get 3 seconds to get ready.";
+  $("camModal").hidden = false;
+  try{ await startStream(); }
+  catch(e){ $("camHint").textContent = "We can't open your camera here. Close this and use Upload instead, or allow the camera in your browser settings."; }
+}
+function closeCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream = null; $("camModal").hidden = true; $("camCount").textContent = ""; }
+$("camCancel").onclick = closeCam;
+$("camSwitch").onclick = async () => { facing = facing === "user" ? "environment" : "user"; try{ await startStream(); }catch(e){} };
+$("camOp").oninput = e => $("camGhost").style.opacity = e.target.value/100;
+$("camShot").onclick = async () => {
+  const v = $("camV"); if(!v.videoWidth) return;
+  const n0 = camSlot.startsWith("body") ? 10 : 3;
+  for(let n = n0; n > 0; n--){ $("camCount").textContent = n; await new Promise(r=>setTimeout(r,1000)); }
+  $("camCount").textContent = "";
+  const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  const slot = camSlot;
+  c.toBlob(b => { closeCam(); addPhoto(slot, b); }, "image/jpeg", .9);
+};
+
+/* =========================================================
+   6. FACE MAP (latest front photo)
+   ========================================================= */
+let mapImg = null, mapR = null;
+async function renderFaceMap(){
+  const withFront = [...checkins].reverse().find(c => c.photos["face-front"]);
+  if(!withFront){ mapImg = null; mapR = null; $("msg").style.display="grid"; $("msg").textContent = "Add your front face photo to see your balance lines."; ctx.clearRect(0,0,cv.width,cv.height); renderRows(null); renderPlan(null); return; }
+  $("mapSub").textContent = `From your front face photo · Day ${dayN(withFront.date)} (${fmt(withFront.date)})`;
+  $("msg").style.display = "grid"; $("msg").textContent = "Reading your face…";
+  await ready;
+  mapImg = await loadImg(urlOf(withFront.photos["face-front"]));
+  try{ mapR = analyse(mapImg); }catch(e){ mapR = null; }
+  $("msg").style.display = "none";
+  draw(); renderRows(metricsOf(mapR)); renderPlan(metricsOf(mapR));
+}
+
+function draw(){
+  const img = mapImg, r = mapR; if(!img) return;
+  let cx, top, bottom, w;
+  if(r){
+    const xs=r.L.map(p=>p.x), ys=r.L.map(p=>p.y);
+    const fx0=Math.min(...xs), fx1=Math.max(...xs), fy0=Math.min(...ys), fy1=Math.max(...ys);
+    const fh=fy1-fy0; cx=(fx0+fx1)/2; top = fy0 - fh*.55;
+    bottom = r.sh ? Math.max(r.sh[0].y, r.sh[1].y) + fh*.55 : fy1 + fh*.9;
+    w = (bottom-top)*0.8; if(r.sh) w = Math.max(w, Math.abs(r.sh[1].x-r.sh[0].x)*1.25);
+  } else { cx=img.naturalWidth/2; top=0; bottom=img.naturalHeight; w=img.naturalWidth; }
+  const h = w*1.25; top = (top+bottom)/2 - h/2;
+  const sx=Math.max(0,cx-w/2), sy=Math.max(0,top), sw=Math.min(w, img.naturalWidth-sx), sh=Math.min(h, img.naturalHeight-sy);
+  const dpr = window.devicePixelRatio||1, W = cv.clientWidth*dpr, H = cv.clientHeight*dpr;
+  cv.width=W; cv.height=H;
+  const s = Math.min(W/sw, H/sh), ox=(W-sw*s)/2, oy=(H-sh*s)/2;
+  ctx.fillStyle="#F7F2EC"; ctx.fillRect(0,0,W,H);
+  ctx.drawImage(img, sx,sy,sw,sh, ox,oy,sw*s,sh*s);
+  if(!r || !$("showLines").checked) return;
+  const T = p => ({ x:ox+(p.x-sx)*s, y:oy+(p.y-sy)*s });
+  const L = r.L.map(T), lw = Math.max(1.5, W/380);
+  const a=L[10], b=L[152], ext=1.35, mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+  ctx.setLineDash([lw*4,lw*3]); ctx.strokeStyle="#B8475F"; ctx.lineWidth=lw;
+  ctx.beginPath(); ctx.moveTo(mx+(a.x-mx)*ext, my+(a.y-my)*ext); ctx.lineTo(mx+(b.x-mx)*ext, my+(b.y-my)*ext); ctx.stroke();
+  ctx.setLineDash([]);
+  const line = (p,q,color,width,extend) => {
+    const dx=q.x-p.x, dy=q.y-p.y;
+    ctx.strokeStyle=color; ctx.lineWidth=width;
+    ctx.beginPath(); ctx.moveTo(p.x-dx*extend, p.y-dy*extend); ctx.lineTo(q.x+dx*extend, q.y+dy*extend); ctx.stroke();
+    for(const pt of [p,q]){ ctx.beginPath(); ctx.arc(pt.x,pt.y,lw*2.2,0,7); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#B8475F"; ctx.lineWidth=lw; ctx.stroke(); }
+  };
+  for(const k in PAIRS){ const [i,j]=PAIRS[k]; line(L[i],L[j], Math.abs(r.tilts[k])>=3?"#B8475F":"#E8A3AF", lw*1.3, .35); }
+  if(r.sh) line(T(r.sh[0]),T(r.sh[1]), Math.abs(r.tilts.shoulders)>=3?"#B8475F":"#E8A3AF", lw*1.6, .12);
+}
+
+function renderRows(m){
+  if(!m){ $("rows").innerHTML = mapImg ? `<div class="empty">We couldn't find a face. Try a brighter photo, facing the camera.</div>` : `<div class="empty">Add your front face photo above to see your balance lines.</div>`; return; }
+  $("rows").innerHTML = ORDER.filter(k => m[k] !== undefined).map(k => {
+    const d = m[k], [c,t] = level(k,d);
+    const note = k==="lower" ? (Math.abs(d)<1 ? "Even" : `Your ${d>0?"left":"right"} side looks a little heavier`)
+      : Math.abs(d)<0.5 ? "Level" : k==="head" ? `Your head leans to your ${sideWord(d)}` : `Your ${sideWord(d)} side sits lower`;
+    return `<div class="row"><div class="k">${MET[k]}<small>${note}</small></div><div class="v">${Math.abs(d).toFixed(1)}${unit(k)}</div><span class="chip ${c}">${t}</span></div>`;
+  }).join("");
+}
+
+// Jaouhara's rule for JOWLS (test rule; program videos to be linked)
+function renderPlan(m){
+  const heavy = m && Math.abs(m.lower)>=3 ? (m.lower>0?"left":"right") : null;
+  const jawSide = m && Math.abs(m.jaw)>=1.5 ? sideWord(m.jaw) : null;
+  const extra = heavy || jawSide;
+  const shoulder = m && m.shoulders!==undefined && Math.abs(m.shoulders)>=1.5 ? sideWord(m.shoulders) : null;
+  const steps = [
+    { t:"Cheek lift", m:"Zygomatic muscles · 3 minutes", p:"Lifted cheeks carry the lower face up with them. This is where the jawline starts.", v:"Program video: Cheek lift" },
+    { t:"Masseter release", m:"Jaw muscle · 3 minutes", p:"A tight masseter pulls the lower face down and widens the jaw. Release it so the lift can hold.", v:"Program video: Masseter release", side: extra ? `Your ${extra} side needs a little more: do 2 extra rounds there.` : null },
+    { t:"Jawline & neck drainage", m:"Lymphatic flow · 2 minutes", p:"Clear the puffiness under the jaw so the new contour shows.", v:"Program video: Jawline drainage" },
+    { t:"Posture check", m:"Neck & shoulders · 2 minutes", p: shoulder ? `Your ${shoulder} shoulder sits lower. Your face sits on your neck and shoulders, so we balance them too.` : "Your face sits on your neck and shoulders. A long neck keeps the jawline sharp.", v:"Program video: Neck & posture" },
+  ];
+  $("plan").innerHTML = steps.map((s,i)=>`
+    <div class="step"><div class="num">${i+1}</div><div>
+      <h3>${s.t}</h3><p><b style="color:var(--ink);font-weight:500">${s.m}.</b> ${s.p}</p>
+      <span class="vid">${s.v}</span>${s.side?`<br><span class="side">${s.side}</span>`:""}
+    </div></div>`).join("");
+  if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it."; return; }
+  const fk = ["brows","eyes","cheeks","lips","jaw"];
+  const worst = fk.reduce((a,k)=>Math.abs(m[k])>Math.abs(m[a])?k:a, fk[0]), wv = Math.abs(m[worst]), label = MET[worst].toLowerCase();
+  $("motivation").textContent = wv<1.5 ? "Your face is beautifully balanced. Now we lift and keep it that way: 10 minutes a day, every day. Your face remembers what you repeat."
+    : wv<3 ? `Your ${label} is only ${wv.toFixed(1)}° off. That's a small difference and very workable. Stay consistent this week and we'll compare at your next check-in.`
+    : `Your ${label} shows the most work to do, and that's exactly why you're here. Every face has a stronger side. Ten minutes a day, and at your next check-in we look again together.`;
+}
+
+/* =========================================================
+   7. STATS + DAILY STREAK
+   ========================================================= */
+function streak(){
+  const done = new Set(ls.get("fsm-done", []));
+  let d = done.has(today()) ? today() : addDays(today(), -1), n = 0;
+  while(done.has(d)){ n++; d = addDays(d, -1); }
+  return n;
+}
+function renderStats(){
+  const n = checkins.length ? dayN(today()) : 1;
+  $("stDay").textContent = `Day ${n}`;
+  $("stBar").style.width = Math.min(100, n/28*100) + "%";
+  $("stDaySub").textContent = n <= 28 ? "of the 28-Day Face Lift" : "28-Day Face Lift complete";
+  const s = streak(); $("stStreak").textContent = `${s} day${s===1?"":"s"}`;
+  const doneToday = ls.get("fsm-done", []).includes(today());
+  $("doneBtn").classList.toggle("on", doneToday);
+  $("doneBtn").textContent = doneToday ? "✓ Done today. See you tomorrow!" : "✓ I did my 10 minutes today";
+  $("stCk").textContent = checkins.length;
+  $("stCkSub").textContent = checkins.length ? `Last: Day ${dayN(checkins.at(-1).date)} · ${fmt(checkins.at(-1).date)}` : "Your first one is today";
+  const hasToday = checkins.some(c => c.date === today());
+  if(!checkins.length){ $("stNext").textContent = "Today"; $("stNextSub").textContent = "Day 1 photos"; }
+  else {
+    const next = SCHEDULE.find(d => hasToday ? d > n : d >= n) || n + 30;
+    const date = addDays(start(), next - 1);
+    $("stNext").textContent = `Day ${next}`;
+    $("stNextSub").textContent = date === today() ? "Today!" : dt(date).toLocaleDateString("en-US",{ weekday:"short", month:"short", day:"numeric" });
+  }
+  const name = $("hiName").textContent;
+  $("helloText").textContent = !checkins.length ? "Let's take your Day 1 photos. They're your starting point: every check-in, we compare with them so you can see your face change."
+    : hasToday ? `Today is Day ${n}. Your photos are saved. Look at your balance lines and your plan below, then do your 10 minutes.`
+    : `Today is Day ${n}. Do your 10 minutes, and on check-in days take your photos so we can compare with Day 1.`;
+}
+$("doneBtn").onclick = () => {
+  const d = new Set(ls.get("fsm-done", [])); d.has(today()) ? d.delete(today()) : d.add(today());
+  ls.set("fsm-done", [...d]); renderStats();
+};
+
+/* =========================================================
+   8. PROGRESS: compare slider, numbers, timeline
+   ========================================================= */
+const EXAMPLES = {
+  elham:{ name:"Elham, 64", checkins:[
+    { label:"Before", photos:{ "face-front":"../images/before-after/elham-64-before.jpg" } },
+    { label:"After 1 session", photos:{ "face-front":"../images/before-after/elham-64-after.jpg" } } ] },
+  founder:{ name:"Jaouhara, almost 45", checkins:[
+    { label:"Before", photos:{ "face-right":"../images/me-before.jpg" } },
+    { label:"After 1 year", photos:{ "face-right":"../images/me-after-1-year.jpg" } } ] },
+};
+let exKey = null, angle = "face-front";
+const labelOf = (c,i) => c.label || `Day ${dayN(c.date)} · ${fmt(c.date)}`;
+
+async function exampleData(key){
+  const ex = EXAMPLES[key];
+  if(!ex.ready){
+    await ready;
+    for(const c of ex.checkins){
+      c.metrics = null;
+      if(c.photos["face-front"]){ try{ c.metrics = metricsOf(analyse(await loadImg(c.photos["face-front"]))); }catch(e){} }
+    }
+    ex.ready = true;
+  }
+  return ex.checkins;
+}
+
+async function renderProgress(){
+  const list = exKey ? await exampleData(exKey) : checkins;
+  const show = exKey || checkins.length >= 2;
+  $("pgEmpty").hidden = !!show; $("pgBody").hidden = !show; $("exbar").hidden = !exKey;
+  if(!show){
+    $("pgEmptyText").textContent = checkins.length ? `Your Day 1 photos are saved. Your progress shows here from your next check-in on Day 7 (${fmt(addDays(start(),6))}).`
+      : "Your progress shows here after your second check-in. Take your Day 1 photos today, then come back on Day 7.";
+    return;
+  }
+  if(exKey) $("exTabs").innerHTML = Object.entries(EXAMPLES).map(([k,e]) => `<button data-ex="${k}" class="${k===exKey?"on":""}">${e.name}</button>`).join("");
+  document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { exKey = b.dataset.ex; angle = Object.keys(EXAMPLES[exKey].checkins[0].photos)[0]; renderProgress(); });
+
+  // angles that have photos
+  const has = id => list.some(c => c.photos[id]);
+  if(!has(angle)) angle = (ALL.find(s => has(s.id)) || ALL[0]).id;
+  $("angleTabs").innerHTML = ALL.map(s => `<button data-ang="${s.id}" class="${s.id===angle?"on":""}" ${has(s.id)?"":"disabled"}>${s.short}</button>`).join("");
+  document.querySelectorAll("[data-ang]").forEach(b => b.onclick = () => { angle = b.dataset.ang; renderProgress(); });
+
+  // before / after pickers (only check-ins with this angle)
+  const idx = list.map((c,i)=>i).filter(i => list[i].photos[angle]);
+  const opt = i => `<option value="${i}">${labelOf(list[i], i)}</option>`;
+  const key = angle + exKey + list.length;
+  const keepA = $("selA").dataset.angle === key ? +$("selA").value : null;
+  const keepB = $("selB").dataset.angle === key ? +$("selB").value : null;
+  $("selA").innerHTML = idx.map(opt).join(""); $("selB").innerHTML = idx.map(opt).join("");
+  $("selA").value = keepA !== null && idx.includes(keepA) ? keepA : idx[0];
+  $("selB").value = keepB !== null && idx.includes(keepB) ? keepB : idx.at(-1);
+  $("selA").dataset.angle = $("selB").dataset.angle = key;
+  $("selA").onchange = $("selB").onchange = () => renderCompare(list);
+  renderCompare(list);
+  renderNumbers(list);
+  renderTimeline(list);
+}
+
+function renderCompare(list){
+  const a = list[+$("selA").value], b = list[+$("selB").value];
+  const ok = a && b && a.photos[angle] && b.photos[angle];
+  $("cmpNone").hidden = !!ok;
+  if(!ok) return;
+  $("cmpA").src = urlOf(a.photos[angle]); $("cmpB").src = urlOf(b.photos[angle]);
+  $("tagA").textContent = labelOf(a); $("tagB").textContent = labelOf(b);
+}
+$("cmpR").addEventListener("input", e => {
+  const v = e.target.value;
+  $("cmpB").style.clipPath = `inset(0 0 0 ${v}%)`; $("cmpLine").style.left = v + "%";
+});
+
+function spark(vals){
+  if(vals.length < 3) return "";
+  const w = 150, h = 30, max = Math.max(...vals, .5), step = w/(vals.length-1);
+  const pts = vals.map((v,i) => `${(i*step).toFixed(1)},${(h-3-(v/max)*(h-6)).toFixed(1)}`).join(" ");
+  const last = pts.split(" ").at(-1).split(",");
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="#E8A3AF" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="#B8475F"/></svg>`;
+}
+
+function renderNumbers(list){
+  const withM = list.filter(c => c.metrics);
+  if(withM.length < 2){
+    $("nums").innerHTML = `<div class="empty">${list.some(c=>c.photos["face-front"]) ? "Your numbers compare from your second front face photo." : "Numbers come from front face photos. This example shows a side photo, so compare with the slider."}</div>`;
+    $("pgMotivation").textContent = exKey === "founder" ? "One year of 10 minutes a day. This is what consistency looks like." : "Every check-in is a step. Keep your 10 minutes a day and the change will show.";
+    return;
+  }
+  const f = withM[0], l = withM.at(-1);
+  let best = null;
+  $("nums").innerHTML = ORDER.filter(k => f.metrics[k] !== undefined && l.metrics[k] !== undefined).map(k => {
+    const a = Math.abs(f.metrics[k]), b = Math.abs(l.metrics[k]), d = b - a, u = unit(k);
+    if(d < 0 && (!best || d < best.d)) best = { k, d };
+    const chip = d <= -0.3 ? `<span class="ch up">${Math.abs(d).toFixed(1)}${u} more balanced</span>` : Math.abs(d) < 0.3 ? `<span class="ch same">Steady</span>` : `<span class="ch keep">Keep going</span>`;
+    return `<div class="nrow"><div class="k">${MET[k]}<small>${a.toFixed(1)}${u} → ${b.toFixed(1)}${u}</small>${spark(withM.filter(c=>c.metrics[k]!==undefined).map(c=>Math.abs(c.metrics[k])))}</div>${chip}</div>`;
+  }).join("");
+  const since = exKey ? "Since the first photo" : `Since Day ${dayN(f.date)}`;
+  $("pgMotivation").textContent = best && best.d <= -0.3
+    ? `${since}, the ${MET[best.k].toLowerCase()} is ${Math.abs(best.d).toFixed(1)}${unit(best.k)} more balanced. ${exKey ? "That's the method working." : "Your face remembers what you repeat. Keep going!"}`
+    : "Change starts underneath before it shows on the surface. Keep your 10 minutes a day: your next check-in will tell.";
+}
+
+function renderTimeline(list){
+  $("timeline").innerHTML = list.map((c,i) => `
+    <div class="tl"><div><b>${c.label || "Day " + dayN(c.date)}</b><small>${c.date ? fmt(c.date) + " · " : ""}${Object.keys(c.photos).length} photo${Object.keys(c.photos).length===1?"":"s"}</small></div>
+      <div class="th">${ALL.filter(s => c.photos[s.id]).map(s => `<img src="${urlOf(c.photos[s.id])}" alt="${s.short}" title="${s.short}" data-i="${i}" data-s="${s.id}">`).join("")}</div></div>`).reverse().join("");
+  document.querySelectorAll(".tl img").forEach(im => im.onclick = () => {
+    angle = im.dataset.s; renderProgress().then(() => { $("selB").value = im.dataset.i; renderCompare(list); $("cmp").scrollIntoView({ behavior:"smooth", block:"center" }); });
+  });
+}
+
+$("exBtn").onclick = () => { exKey = "elham"; angle = "face-front"; renderProgress(); };
+$("exBack").onclick = () => { exKey = null; angle = "face-front"; renderProgress(); };
+$("wipe").onclick = async () => {
+  if(!confirm("Delete all your check-in photos from this phone? This can't be undone.")) return;
+  await dbClear(); ls.set("fsm-done", []); checkins = []; refresh();
+};
+
+/* =========================================================
+   9. START
+   ========================================================= */
+const qName = new URLSearchParams(location.search).get("name");
+if(qName) $("hiName").textContent = qName.trim().slice(0,30);
+$("showLines").addEventListener("change", draw);
 window.addEventListener("resize", draw);
 
-load().then(()=> useImage("../images/portrait.jpg"))
-      .catch(e => { console.error(e); msg.textContent = "The face map couldn't load. Check your internet and refresh."; });
+function refresh(){ renderStats(); renderSlots(); renderFaceMap(); renderProgress(); }
+ready.catch(e => { console.error(e); $("msg").textContent = "The face map couldn't load. Check your internet and refresh."; });
+dbAll().then(all => { checkins = (all||[]).sort((a,b)=>a.date<b.date?-1:1); refresh(); });
+
+// for testing only
+window.buddyTest = { addPhoto, dbAll };
 </script>
 </body>
 </html>
