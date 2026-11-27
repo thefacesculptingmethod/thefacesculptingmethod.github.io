@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Face Bestie · The Face Sculpting Method</title>
+<title>Jaouhara, your Face Bestie · The Face Sculpting Method</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&display=swap" rel="stylesheet">
@@ -38,6 +38,8 @@
   .kicker{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
   .hello h1{font-size:clamp(32px,4.6vw,48px);margin-top:8px}
   .hello p{color:var(--grey);margin:8px 0 0;max-width:640px}
+  .hello-top{display:flex;align-items:center;gap:12px}
+  .hello-top img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--blush-soft);box-shadow:0 0 0 2px var(--rose);flex:none}
 
   /* stat tiles */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 22px}
@@ -212,9 +214,9 @@
 
 <main class="wrap">
   <section class="hello">
-    <div class="kicker">Face Bestie 💗</div>
-    <h1>Hi, <span class="pink" id="hiName">Jaouhara</span>. I'm your Face Bestie.</h1>
-    <p id="helloText">Let's take your Day 1 photos. They're your starting point: every check-in, we compare with them so you can see your face change.</p>
+    <div class="hello-top"><img src="../images/avatar.jpg" alt="Jaouhara"><div class="kicker">Jaouhara, your Face Bestie 💗</div></div>
+    <h1>Hi, <span class="pink" id="hiName">Jaouhara</span>, it's me, Jaouhara.</h1>
+    <p id="helloText">I'm so proud of you for starting. Let's take your Day 1 photos together: they're your starting point, and at every check-in we compare with them so you can see your face change.</p>
   </section>
 
   <section class="stats" aria-label="Your progress">
@@ -292,8 +294,8 @@
     <div id="plan" style="margin-top:8px"></div>
     <div class="motivation">
       <div class="kicker">A note from Jaouhara</div>
-      <p id="motivation">Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it.</p>
-      <div class="sig">Osteotherapy expert · The Face Sculpting Method</div>
+      <p id="motivation">Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change.</p>
+      <div class="sig">xx Jaouhara · Osteotherapy expert</div>
     </div>
   </section>
 
@@ -339,6 +341,7 @@
           <div class="motivation">
             <div class="kicker">Since your first check-in</div>
             <p id="pgMotivation">…</p>
+            <div class="sig">xx Jaouhara</div>
           </div>
         </div>
       </div>
@@ -352,7 +355,7 @@
     </div>
   </section>
 
-  <p class="demo-note">Demo version · Face Bestie</p>
+  <p class="demo-note">Demo version · Jaouhara, your Face Bestie</p>
 
   <p class="disclaimer">The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician, and check with them before starting any new exercise if you have a medical condition.</p>
 </main>
@@ -659,7 +662,7 @@ function renderPlan(m){
       <h3>${s.t}</h3><p><b style="color:var(--ink);font-weight:500">${s.m}.</b> ${s.p}</p>
       <span class="vid">${s.v}</span>${s.side?`<br><span class="side">${s.side}</span>`:""}
     </div></div>`).join("");
-  if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it."; return; }
+  if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change."; return; }
   const fk = ["brows","eyes","cheeks","lips","jaw"];
   const worst = fk.reduce((a,k)=>Math.abs(m[k])>Math.abs(m[a])?k:a, fk[0]), wv = Math.abs(m[worst]), label = MET[worst].toLowerCase();
   $("motivation").textContent = wv<1.5 ? "Your face is beautifully balanced. Now we lift and keep it that way: 10 minutes a day, every day. Your face remembers what you repeat."
@@ -696,9 +699,9 @@ function renderStats(){
     $("stNextSub").textContent = date === today() ? "Today!" : dt(date).toLocaleDateString("en-US",{ weekday:"short", month:"short", day:"numeric" });
   }
   const name = $("hiName").textContent;
-  $("helloText").textContent = !checkins.length ? "Let's take your Day 1 photos. They're your starting point: every check-in, we compare with them so you can see your face change."
-    : hasToday ? `Today is Day ${n}. Your photos are saved. Look at your balance lines and your plan below, then do your 10 minutes.`
-    : `Today is Day ${n}. Do your 10 minutes, and on check-in days take your photos so we can compare with Day 1.`;
+  $("helloText").textContent = !checkins.length ? "I'm so proud of you for starting. Let's take your Day 1 photos together: they're your starting point, and at every check-in we compare with them so you can see your face change."
+    : hasToday ? `Today is Day ${n}. Your photos are saved. Look at your balance lines and the plan I made for you below, then let's do your 10 minutes together.`
+    : `Today is Day ${n}. Let's do your 10 minutes together, and on check-in days take your photos so we can compare with Day 1. I'm with you.`;
 }
 $("doneBtn").onclick = () => {
   const d = new Set(ls.get("fsm-done", [])); d.has(today()) ? d.delete(today()) : d.add(today());
@@ -791,7 +794,7 @@ function renderNumbers(list){
   const withM = list.filter(c => c.metrics);
   if(withM.length < 2){
     $("nums").innerHTML = `<div class="empty">${list.some(c=>c.photos["face-front"]) ? "Your numbers compare from your second front face photo." : "Numbers come from front face photos. This example shows a side photo, so compare with the slider."}</div>`;
-    $("pgMotivation").textContent = exKey === "founder" ? "One year of 10 minutes a day. This is what consistency looks like." : "Every check-in is a step. Keep your 10 minutes a day and the change will show.";
+    $("pgMotivation").textContent = exKey === "founder" ? "One year of 10 minutes a day. This is what consistency looks like." : "Every check-in is a step. Keep your 10 minutes a day and the change will show. I'm with you.";
     return;
   }
   const f = withM[0], l = withM.at(-1);
@@ -804,8 +807,8 @@ function renderNumbers(list){
   }).join("");
   const since = exKey ? "Since the first photo" : `Since Day ${dayN(f.date)}`;
   $("pgMotivation").textContent = best && best.d <= -0.3
-    ? `${since}, the ${MET[best.k].toLowerCase()} is ${Math.abs(best.d).toFixed(1)}${unit(best.k)} more balanced. ${exKey ? "That's the method working." : "Your face remembers what you repeat. Keep going!"}`
-    : "Change starts underneath before it shows on the surface. Keep your 10 minutes a day: your next check-in will tell.";
+    ? `${since}, the ${MET[best.k].toLowerCase()} is ${Math.abs(best.d).toFixed(1)}${unit(best.k)} more balanced. ${exKey ? "That's the method working." : "Your face remembers what you repeat. Keep going, I'm with you!"}`
+    : "Change starts underneath before it shows on the surface. Keep your 10 minutes a day: your next check-in will tell. I'm with you.";
 }
 
 function renderTimeline(list){
