@@ -67,6 +67,10 @@
   .sent{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--white);border:1px solid var(--line);font-size:14.5px}
   .sent .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--grey)}
   .sent .seen{color:#3E7A4F;font-weight:700}
+  .sent.her{background:var(--blush-soft);border-color:var(--blush)}
+  .sent.her.unread{border-color:var(--rose)}
+  .hide-eyes{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px}
+  .hide-eyes input{accent-color:var(--rose);width:18px;height:18px}
   .sent p{margin:6px 0 0;overflow-wrap:anywhere}
   .sent a{color:var(--rose)}
   .sent audio{width:100%;margin-top:8px}
@@ -124,17 +128,16 @@
 
   <div id="app" hidden>
     <div class="head">
-      <div><div class="kicker">Jaouhara, your Face Bestie</div><h1>Members who <span class="pink">shared</span> with you</h1><div class="count-new" id="countNew"></div></div>
+      <div><div class="kicker">Jaouhara, your Face Bestie</div><h1>Your <span class="pink">members</span></h1><div class="count-new" id="countNew"></div></div>
       <button class="btn ghost small" id="reload">Refresh</button>
     </div>
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button>
       <button data-f="new">New</button>
-      <button data-f="post">Can post</button>
       <button data-f="paused">Paused</button>
     </div>
     <div class="members" id="members"></div>
-    <div class="empty" id="noMembers" hidden>No member has shared her photos with you yet. When a member turns on "Send my check-ins to Jaouhara", she appears here.</div>
+    <div class="empty" id="noMembers" hidden>No member yet. When someone creates her Face Bestie account, she appears here.</div>
 
     <section class="card" id="detail" hidden>
       <div class="kicker" id="dKick"></div>
@@ -145,8 +148,9 @@
       <div class="tabs" id="dAngles"></div>
       <div class="pick"><label>Before<select id="dA"></select></label><label>After<select id="dB"></select></label></div>
       <div class="pair"><figure><img id="imA" alt=""><figcaption id="capA">Before</figcaption></figure><figure><img id="imB" alt=""><figcaption id="capB">After</figcaption></figure></div>
-      <div class="social" id="social" hidden>
-        <p id="socialTxt"></p>
+      <div class="social" id="social">
+        <p>She agreed, when she joined, that you can use her before and after. Check the photo before you post it.</p>
+        <label class="hide-eyes"><input type="checkbox" id="hideEyes" checked> Hide her eyes</label>
         <button class="btn small" id="dl">Download before &amp; after for social media</button>
         <p class="err" id="dlErr"></p>
       </div>
@@ -223,12 +227,12 @@ sb.auth.getSession().then(({ data }) => show(data.session));
 async function load(){
   const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,paused,paused_at,created_at,updated_at").order("created_at", { ascending:false });
   all = ps || [];
-  members = all.filter(m => m.share_review);
+  members = all.slice();
   const ids = members.map(m => m.id);
   cks = {}; consent = {}; seen = {}; fbs = {};
   const { data:sn } = await sb.from("admin_seen").select("user_id,seen_at");
   (sn || []).forEach(x => seen[x.user_id] = x.seen_at);
-  const { data:fl } = await sb.from("feedback").select("id,user_id,body,voice_path,created_at,read_at").order("created_at", { ascending:false });
+  const { data:fl } = await sb.from("feedback").select("id,user_id,body,voice_path,created_at,read_at,from_member").order("created_at", { ascending:false });
   (fl || []).forEach(f => (fbs[f.user_id] ||= []).push(f));
   if(ids.length){
     const { data:cs } = await sb.from("checkins").select("user_id,date,photos,metrics,updated_at").in("user_id", ids).order("date");
@@ -242,13 +246,15 @@ async function load(){
 }
 const lastDate = id => (cks[id] || []).at(-1)?.date;
 const lastUpd = id => (cks[id] || []).reduce((m, c) => c.updated_at > m ? c.updated_at : m, "");
-const isNew = id => { const u = lastUpd(id); return !!u && (!seen[id] || new Date(u) > new Date(seen[id])); };
-const badges = m => `${isNew(m.id) ? `<span class="bd new">New</span>` : ""}${m.paused ? `<span class="bd pz">Paused</span>` : ""}<span class="bd">Shared for review</span>${m.consent_social ? `<span class="bd post">Can post · ${m.social_face === "show" ? "show face" : "hide eyes"}</span>` : `<span class="bd no">Don't post</span>`}`;
+const newPhotos = id => { const u = lastUpd(id); return !!u && (!seen[id] || new Date(u) > new Date(seen[id])); };
+const newMsgs = id => (fbs[id] || []).filter(f => f.from_member && !f.read_at).length;
+const isNew = id => newPhotos(id) || newMsgs(id) > 0;
+const badges = m => `${newPhotos(m.id) ? `<span class="bd new">New photos</span>` : ""}${newMsgs(m.id) ? `<span class="bd new">New message</span>` : ""}${m.paused ? `<span class="bd pz">Paused</span>` : ""}`;
 
 function renderList(){
-  const list = members.filter(m => filter === "all" || (filter === "post" && m.consent_social) || (filter === "new" && isNew(m.id)) || (filter === "paused" && m.paused));
+  const list = members.filter(m => filter === "all" || (filter === "new" && isNew(m.id)) || (filter === "paused" && m.paused));
   const n = members.filter(m => isNew(m.id)).length;
-  $("countNew").textContent = n ? `${n} new check-in${n === 1 ? "" : "s"} to look at` : "";
+  $("countNew").textContent = n ? `${n} member${n === 1 ? "" : "s"} waiting for you` : "";
   $("noMembers").hidden = !!members.length;
   $("members").innerHTML = list.map(m => {
     const c = cks[m.id] || [];
@@ -264,7 +270,9 @@ $("reload").onclick = load;
 let urls = {};
 async function openMember(id){
   cur = members.find(m => m.id === id);
-  if(isNew(id)){ seen[id] = new Date().toISOString(); sb.from("admin_seen").upsert({ user_id:id, seen_at:seen[id] }).then(({ error }) => error && console.error(error)); }
+  if(newPhotos(id)){ seen[id] = new Date().toISOString(); sb.from("admin_seen").upsert({ user_id:id, seen_at:seen[id] }).then(({ error }) => error && console.error(error)); }
+  const unreadNow = (fbs[id] || []).filter(f => f.from_member && !f.read_at);
+  if(unreadNow.length){ sb.rpc("mark_member_read", { uid:id }).then(({ error }) => error && console.error(error)); }
   renderList();
   const list = cks[id] || [];
   const paths = list.flatMap(c => Object.values(c.photos || {}));
@@ -281,14 +289,11 @@ async function openMember(id){
   const cs = consent[id];
   $("dSub").textContent = `${list.length} check-in${list.length===1?"":"s"}${list.length ? `, from ${fmt(list[0].date)} to ${fmt(list.at(-1).date)}` : ""}${cs ? ` · choices saved ${fmt(cs.at.slice(0,10))}` : ""}`;
   $("dBadges").innerHTML = badges(cur);
-  $("social").hidden = !cur.consent_social;
-  $("socialTxt").textContent = cur.consent_social
-    ? (cur.social_face === "show" ? "She consents to her before and after on your social media, with her face showing." : "She consents to her before and after on your social media, with her eyes hidden. The download hides her eyes automatically: check it before posting.")
-    : "";
   angle = SLOTS.find(([s]) => list.some(c => url(c, s)))?.[0] || "face-front";
   renderAngle(); renderNums(); renderTl();
   $("fbName").textContent = cur.name || "her"; $("fbText").value = ""; $("fbErr").textContent = ""; clearRec();
-  renderPauseBtn(); renderSent();
+  renderPauseBtn(); renderSent(unreadNow.map(f => f.id));
+  unreadNow.forEach(f => f.read_at = new Date().toISOString()); renderList();
   $("detail").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function renderAngle(){
@@ -396,23 +401,23 @@ $("fbSend").onclick = async () => {
   $("fbSend").disabled = false; $("fbSend").textContent = "Send to her 💌";
 };
 
-async function renderSent(){
+async function renderSent(fresh = []){
   const list = fbs[cur.id] || [], id = cur.id;
   if(!list.length){ $("fbList").innerHTML = ""; return; }
   const paths = list.map(f => f.voice_path).filter(Boolean), urls = {};
   if(paths.length){ const { data } = await sb.storage.from("voice").createSignedUrls(paths, 60*60*2); (data || []).forEach(x => { if(x.signedUrl) urls[x.path] = x.signedUrl; }); }
   if(!cur || cur.id !== id) return;
-  $("fbList").innerHTML = `<h3 style="margin-top:20px;font-size:17px">What you sent her</h3>` + list.map(f => `<div class="sent">
-      <div class="meta"><span>${fmtTs(f.created_at)}</span>${f.read_at ? `<span class="seen">Seen ✓ ${fmtTs(f.read_at)}</span>` : `<span>Not seen yet</span>`}<button class="linkbtn" data-del="${f.id}" style="margin-left:auto;font-size:12.5px">Delete</button></div>
+  $("fbList").innerHTML = `<h3 style="margin-top:20px;font-size:17px">Your conversation</h3>` + list.map(f => `<div class="sent${f.from_member ? " her" : ""}${fresh.includes(f.id) ? " unread" : ""}">
+      <div class="meta">${f.from_member ? `<b style="color:var(--rose)">${esc(cur.name || "She")} wrote</b>${fresh.includes(f.id) ? `<span class="bd new">New</span>` : ""}<span>${fmtTs(f.created_at)}</span>` : `<b>You</b><span>${fmtTs(f.created_at)}</span>${f.read_at ? `<span class="seen">Seen ✓ ${fmtTs(f.read_at)}</span>` : `<span>Not seen yet</span>`}`}<button class="linkbtn" data-del="${f.id}" style="margin-left:auto;font-size:12.5px">Delete</button></div>
       ${f.body ? `<p>${linkify(f.body)}</p>` : ""}${f.voice_path && urls[f.voice_path] ? `<audio controls preload="metadata" src="${urls[f.voice_path]}"></audio>` : ""}
     </div>`).join("");
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
-    if(!confirm("Delete this feedback? She won't see it anymore.")) return;
+    if(!confirm("Delete this message? It disappears for her too.")) return;
     const f = list.find(x => String(x.id) === b.dataset.del);
     const { error } = await sb.from("feedback").delete().eq("id", f.id);
     if(error){ alert("It didn't work. Try again."); return; }
     if(f.voice_path) sb.storage.from("voice").remove([f.voice_path]);
-    fbs[id] = list.filter(x => x !== f); renderSent();
+    fbs[id] = list.filter(x => x !== f); renderSent(fresh);
   });
 }
 
@@ -438,7 +443,7 @@ $("dl").onclick = async () => {
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
     g.fillStyle = "#FFF8F1"; g.fillRect(0, 0, W, H);
-    const hide = cur.social_face !== "show";
+    const hide = $("hideEyes").checked;
     if(hide) await getFace();
     const put = (img, x, label) => {
       const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
@@ -447,7 +452,7 @@ $("dl").onclick = async () => {
       g.drawImage(img, ox, oy, w, h);
       if(hide){
         const r = faceLm.detect(img);
-        if(!r.faceLandmarks || !r.faceLandmarks.length) throw new Error("I couldn't find the eyes on one photo, so I didn't download it. Hide her eyes yourself before posting.");
+        if(!r.faceLandmarks || !r.faceLandmarks.length) throw new Error("I couldn't find the eyes on one photo, so I didn't download it. Untick “Hide her eyes”, or hide them yourself before posting.");
         const P = EYES.map(i => r.faceLandmarks[0][i]).map(p => ({ x:ox + p.x*w, y:oy + p.y*h }));
         const xs = P.map(p => p.x), ys = P.map(p => p.y);
         const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);

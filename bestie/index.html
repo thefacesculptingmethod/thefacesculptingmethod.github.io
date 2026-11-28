@@ -216,6 +216,9 @@
   .face-choice input{accent-color:var(--rose)}
   .saved{font-size:13px;color:var(--rose);min-height:1em;margin:10px 0 0}
   .msgs{border-color:var(--blush)}
+  .mtext{display:block;width:100%;margin-top:12px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white);resize:vertical;min-height:96px}
+  .mtext:focus{outline:none;border-color:var(--blush)}
+  .msg-item.me{background:var(--white);margin-left:28px}
   .msg-item{margin-top:14px;padding:16px;border-radius:14px;background:var(--warm-white);border:1px solid var(--line)}
   .msg-item.new{border-color:var(--rose);background:var(--blush-soft)}
   .msg-head{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey)}
@@ -254,7 +257,7 @@
       <label class="field" id="nameWrap">Your first name<input id="aName" autocomplete="given-name" maxlength="30"></label>
       <label class="field">Email<input id="aEmail" type="email" autocomplete="email"></label>
       <label class="field">Password<input id="aPass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></label>
-      <label class="check" id="privWrap"><input type="checkbox" id="aPriv"><span>I've read and accept the <a href="privacy/" target="_blank">privacy page</a>. My photos are private: only I can see them, unless I choose to share them with Jaouhara.</span></label>
+      <label class="check" id="privWrap"><input type="checkbox" id="aPriv"><span>I've read and accept the <a href="privacy/" target="_blank">privacy page</a>. By using Face Bestie, I agree that Jaouhara can see my before and after photos and may use them, for example as before and after reviews.</span></label>
       <button class="btn" id="aBtn" type="submit">Create my account</button>
       <p class="err" id="aErr"></p>
       <p class="sub" style="text-align:center"><a href="#" id="aForgot" hidden>Forgot your password?</a></p>
@@ -277,9 +280,13 @@
     <p id="helloText">I'm so proud of you for starting. Let's take your Day 1 photos together: they're your starting point, and at every check-in we compare with them so you can see your face change.</p>
   </section>
 
-  <section class="card msgs" id="msgs" hidden>
-    <div class="kicker">From Jaouhara 💌</div>
-    <h2 style="margin-top:6px">My feedback for <span class="pink">you</span></h2>
+  <section class="card msgs" id="msgs">
+    <div class="kicker">You and Jaouhara 💌</div>
+    <h2 style="margin-top:6px">Write to <span class="pink">me</span></h2>
+    <p class="sub">A question, how you feel, what you'd like me to look at on your new photos: write it here and I'll answer you right here.</p>
+    <textarea id="mText" class="mtext" maxlength="3000" placeholder="Hi Jaouhara, …"></textarea>
+    <button class="btn" id="mSend" style="margin-top:10px">Send to Jaouhara</button>
+    <p class="saved" id="mErr"></p>
     <div id="msgList"></div>
   </section>
 
@@ -322,18 +329,6 @@
     <div class="slots" id="bodySlots"></div>
   </section>
 
-  <section class="card share" id="share">
-    <div class="kicker">Share with me</div>
-    <h2 style="margin-top:6px">Want me to look at your <span class="pink">photos</span>?</h2>
-    <p class="sub">Your photos are private. Nobody sees them, not even me, unless you turn this on. You can change your mind anytime.</p>
-    <label class="sw"><input type="checkbox" id="shReview"><span><b>Send my check-ins to Jaouhara for review</b><small>I'll look at your photos and your balance lines myself.</small></span></label>
-    <label class="sw"><input type="checkbox" id="shSocial"><span><b>I consent that Jaouhara shares my before and after on social media</b><small>Optional. Instagram, TikTok, YouTube and her website. Turn it off anytime: she won't post new ones, and you can ask her to remove a post.</small></span></label>
-    <div class="face-choice" id="faceChoice">
-      <label><input type="radio" name="face" value="hide" checked> Hide my eyes</label>
-      <label><input type="radio" name="face" value="show"> Show my face</label>
-    </div>
-    <p class="saved" id="shSaved"></p>
-  </section>
 
   <section class="grid" id="facemap" style="scroll-margin-top:84px">
     <div class="card">
@@ -427,7 +422,7 @@
     </div>
 
     <div class="privacy">
-      <span>🔒 Your photos are saved in your private account. Only you can see them, and Jaouhara only if you share them. <a href="privacy/" style="color:var(--rose)">Privacy</a></span>
+      <span>🔒 Your photos are saved in your private account. Only you and Jaouhara can see them. <a href="privacy/" style="color:var(--rose)">Privacy</a></span>
       <span><button class="linkbtn" id="wipe">Delete all my photos</button> · <button class="linkbtn" id="logout">Log out</button></span>
     </div>
   </section>
@@ -1004,44 +999,38 @@ $("logout").onclick = $("pzLogout").onclick = async () => { await sb.auth.signOu
 
 // feedback from Jaouhara (text + voice note); "New" until she has seen it once
 async function loadMessages(){
-  const { data, error } = await sb.from("feedback").select("id,body,voice_path,created_at,read_at").eq("user_id", user.id).order("created_at", { ascending:false });
-  if(error || !data || !data.length){ $("msgs").hidden = true; return; }
-  const paths = data.map(m => m.voice_path).filter(Boolean), urls = {};
+  const { data, error } = await sb.from("feedback").select("id,body,voice_path,created_at,read_at,from_member").eq("user_id", user.id).order("created_at", { ascending:false });
+  if(error){ console.error(error); return; }
+  const list = data || [];
+  const paths = list.map(m => m.voice_path).filter(Boolean), urls = {};
   if(paths.length){ const { data:su } = await sb.storage.from("voice").createSignedUrls(paths, 60*60*12); (su || []).forEach(x => { if(x.signedUrl) urls[x.path] = x.signedUrl; }); }
-  const unread = data.filter(m => !m.read_at).length;
-  $("msgList").innerHTML = data.map(m => `<div class="msg-item${m.read_at ? "" : " new"}">
-      <div class="msg-head"><img src="../images/avatar.jpg" alt=""><span><b>Jaouhara</b><br>${new Date(m.created_at).toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" })}</span>${m.read_at ? "" : `<span class="newbd">New</span>`}</div>
+  const day = ts => new Date(ts).toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+  const unread = list.filter(m => !m.from_member && !m.read_at).length;
+  $("msgList").innerHTML = list.map(m => m.from_member
+    ? `<div class="msg-item me"><div class="msg-head"><span><b>You</b><br>${day(m.created_at)}</span>${m.read_at ? `<span style="margin-left:auto">Seen by Jaouhara ✓</span>` : ""}</div><p class="msg-body">${linkify(m.body)}</p></div>`
+    : `<div class="msg-item${m.read_at ? "" : " new"}">
+      <div class="msg-head"><img src="../images/avatar.jpg" alt=""><span><b>Jaouhara</b><br>${day(m.created_at)}</span>${m.read_at ? "" : `<span class="newbd">New</span>`}</div>
       ${m.body ? `<p class="msg-body">${linkify(m.body)}</p>` : ""}
       ${m.voice_path && urls[m.voice_path] ? `<audio controls preload="metadata" src="${urls[m.voice_path]}"></audio>` : ""}
     </div>`).join("");
-  $("msgs").hidden = false;
   if(unread){ toast(`💌 You have ${unread} new message${unread === 1 ? "" : "s"} from me`, 5000); sb.rpc("mark_feedback_read"); }
 }
+$("mSend").onclick = async () => {
+  const body = $("mText").value.trim();
+  if(!body){ $("mErr").textContent = "Write your message first."; return; }
+  $("mSend").disabled = true; $("mErr").textContent = "Sending…";
+  const { error } = await sb.from("feedback").insert({ user_id:user.id, body, from_member:true });
+  $("mSend").disabled = false;
+  if(error){ console.error(error); $("mErr").textContent = "Not sent. Check your internet and try again."; return; }
+  $("mText").value = ""; $("mErr").textContent = "Sent ✓ I'll answer you here. xx Jaouhara";
+  loadMessages();
+};
 
 async function loadProfile(){
   const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
   profile = data || { name:(user.user_metadata||{}).name || "", share_review:false, consent_social:false, social_face:"hide" };
   $("hiName").textContent = (profile.name || "beautiful").slice(0,30);
-  $("shReview").checked = !!profile.share_review;
-  $("shSocial").checked = !!profile.consent_social;
-  document.querySelector(`input[name=face][value=${profile.social_face === "show" ? "show" : "hide"}]`).checked = true;
-  $("faceChoice").hidden = !profile.consent_social;
 }
-async function saveSharing(changed){
-  if(changed === "social" && $("shSocial").checked) $("shReview").checked = true;   // she needs to see the photos to post them
-  if(changed === "review" && !$("shReview").checked) $("shSocial").checked = false;
-  $("faceChoice").hidden = !$("shSocial").checked;
-  const v = { share_review:$("shReview").checked, consent_social:$("shSocial").checked, social_face:document.querySelector("input[name=face]:checked").value };
-  $("shSaved").textContent = "Saving…";
-  const { error } = await sb.from("profiles").update(v).eq("id", user.id);
-  $("shSaved").textContent = error ? "Not saved. Check your internet and try again." : !v.share_review ? "Saved. Your photos are private: only you can see them."
-    : v.consent_social ? `Saved. Thank you! I can see your check-ins, and I may share your before and after${v.social_face === "hide" ? " with your eyes hidden" : ""}. xx Jaouhara`
-    : "Saved. I'll look at your check-ins myself. xx Jaouhara";
-}
-$("shReview").onchange = () => saveSharing("review");
-$("shSocial").onchange = () => saveSharing("social");
-document.querySelectorAll("input[name=face]").forEach(r => r.onchange = () => saveSharing("face"));
-
 // photos saved on this phone with the free version: move them into the account once
 async function moveLocal(){
   const key = "fsm-moved-" + user.id;
