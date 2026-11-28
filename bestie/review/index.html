@@ -51,7 +51,29 @@
   .m small{display:block;color:var(--grey);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
   .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .bd{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--blush-soft);color:var(--rose)}
-  .bd.post{background:var(--rose);color:#fff}
+  .bd.post{background:var(--white);border:1.5px solid var(--rose);color:var(--rose);padding:3px 8px}
+  .bd.new{background:var(--rose);color:#fff}
+  .bd.pz{background:#EEE9E7;color:var(--grey)}
+  .m{position:relative}
+  .m.isnew{border-color:var(--rose);box-shadow:0 0 0 2px var(--blush-soft)}
+  .count-new{font-size:14px;color:var(--rose);font-weight:700;margin-top:6px}
+  .fb{margin-top:22px;padding:18px;border-radius:16px;background:var(--warm-white);border:1.5px solid var(--blush)}
+  .fb textarea{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);resize:vertical;min-height:120px}
+  .fb textarea:focus{outline:none;border-color:var(--blush)}
+  .rec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .rec audio{flex:1;min-width:220px}
+  .rec .on{background:var(--rose);color:#fff}
+  .rec-time{font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums}
+  .sent{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--white);border:1px solid var(--line);font-size:14.5px}
+  .sent .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--grey)}
+  .sent .seen{color:#3E7A4F;font-weight:700}
+  .sent p{margin:6px 0 0;overflow-wrap:anywhere}
+  .sent a{color:var(--rose)}
+  .sent audio{width:100%;margin-top:8px}
+  details.access{margin-top:26px}
+  details.access summary{cursor:pointer;font-family:var(--serif);font-weight:900;font-size:20px}
+  .prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:12px;background:var(--white);border:1px solid var(--line);margin-top:8px}
+  .prow small{display:block;color:var(--grey);font-size:12.5px}
   .bd.no{background:#EEF0EA;color:#5C6B55}
   .empty{padding:16px;border-radius:12px;background:var(--warm-white);border:1px dashed var(--blush);color:var(--grey);font-size:14.5px;margin-top:14px}
   .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -102,12 +124,14 @@
 
   <div id="app" hidden>
     <div class="head">
-      <div><div class="kicker">Jaouhara, your Face Bestie</div><h1>Members who <span class="pink">shared</span> with you</h1></div>
+      <div><div class="kicker">Jaouhara, your Face Bestie</div><h1>Members who <span class="pink">shared</span> with you</h1><div class="count-new" id="countNew"></div></div>
       <button class="btn ghost small" id="reload">Refresh</button>
     </div>
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button>
+      <button data-f="new">New</button>
       <button data-f="post">Can post</button>
+      <button data-f="paused">Paused</button>
     </div>
     <div class="members" id="members"></div>
     <div class="empty" id="noMembers" hidden>No member has shared her photos with you yet. When a member turns on "Send my check-ins to Jaouhara", she appears here.</div>
@@ -117,6 +141,7 @@
       <h2 id="dName" style="margin-top:6px;font-size:28px"></h2>
       <p class="sub" id="dSub"></p>
       <div class="badges" id="dBadges"></div>
+      <p class="sub"><button class="linkbtn" id="dPause"></button></p>
       <div class="tabs" id="dAngles"></div>
       <div class="pick"><label>Before<select id="dA"></select></label><label>After<select id="dB"></select></label></div>
       <div class="pair"><figure><img id="imA" alt=""><figcaption id="capA">Before</figcaption></figure><figure><img id="imB" alt=""><figcaption id="capB">After</figcaption></figure></div>
@@ -127,9 +152,30 @@
       </div>
       <h3 style="margin-top:20px;font-size:18px">Balance lines, first → latest front photo</h3>
       <div class="nums" id="dNums"></div>
+      <div class="fb" id="fb">
+        <div class="kicker">Your feedback</div>
+        <h3 style="margin-top:6px;font-size:20px">Write to <span class="pink" id="fbName"></span></h3>
+        <p class="sub">She sees it in her Face Bestie with a "New" badge. Links work: paste the full link (https://…).</p>
+        <textarea id="fbText" maxlength="5000" placeholder="Hi beautiful, I looked at your photos…"></textarea>
+        <div class="rec">
+          <button class="btn ghost small" id="recBtn" type="button">🎙 Record a voice note</button>
+          <span class="rec-time" id="recTime"></span>
+          <audio id="recPrev" controls hidden></audio>
+          <button class="linkbtn" id="recDel" type="button" hidden>Delete voice note</button>
+        </div>
+        <button class="btn" id="fbSend" style="margin-top:14px">Send to her 💌</button>
+        <p class="err" id="fbErr"></p>
+        <div id="fbList"></div>
+      </div>
       <h3 style="margin-top:20px;font-size:18px">All check-ins</h3>
       <div class="tl" id="dTl"></div>
     </section>
+
+    <details class="access" id="access">
+      <summary>All members · access</summary>
+      <p class="sub">When someone leaves the membership, tap "Pause". Her photos and your feedback are kept, she just can't use her Face Bestie. If she comes back, tap "Reopen".</p>
+      <div id="people"></div>
+    </details>
   </div>
 
   <p class="disclaimer">The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician, and check with them before starting any new exercise if you have a medical condition.</p>
@@ -146,7 +192,9 @@ const dt = d => new Date(d + "T12:00:00");
 const fmt = d => dt(d).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
 const dayOf = (list, d) => Math.round((dt(d) - dt(list[0].date)) / 86400000) + 1;
 
-let me = null, members = [], cks = {}, consent = {}, filter = "all", cur = null, angle = "face-front";
+let me = null, all = [], members = [], cks = {}, consent = {}, seen = {}, fbs = {}, filter = "all", cur = null, angle = "face-front";
+const linkify = t => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, "<br>");
+const fmtTs = ts => new Date(ts).toLocaleDateString("en-US", { month:"short", day:"numeric" }) + ", " + new Date(ts).toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" });
 
 /* ---------- login ---------- */
 $("loginForm").onsubmit = async e => {
@@ -173,29 +221,38 @@ sb.auth.getSession().then(({ data }) => show(data.session));
 
 /* ---------- data ---------- */
 async function load(){
-  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,updated_at").eq("share_review", true);
-  members = ps || [];
+  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,paused,paused_at,created_at,updated_at").order("created_at", { ascending:false });
+  all = ps || [];
+  members = all.filter(m => m.share_review);
   const ids = members.map(m => m.id);
-  cks = {}; consent = {};
+  cks = {}; consent = {}; seen = {}; fbs = {};
+  const { data:sn } = await sb.from("admin_seen").select("user_id,seen_at");
+  (sn || []).forEach(x => seen[x.user_id] = x.seen_at);
+  const { data:fl } = await sb.from("feedback").select("id,user_id,body,voice_path,created_at,read_at").order("created_at", { ascending:false });
+  (fl || []).forEach(f => (fbs[f.user_id] ||= []).push(f));
   if(ids.length){
-    const { data:cs } = await sb.from("checkins").select("user_id,date,photos,metrics").in("user_id", ids).order("date");
+    const { data:cs } = await sb.from("checkins").select("user_id,date,photos,metrics,updated_at").in("user_id", ids).order("date");
     (cs || []).forEach(c => (cks[c.user_id] ||= []).push(c));
     const { data:lg } = await sb.from("consent_log").select("user_id,share_review,consent_social,social_face,at").in("user_id", ids).order("at", { ascending:false });
     (lg || []).forEach(l => { if(!consent[l.user_id]) consent[l.user_id] = l; });
   }
-  members.sort((a,b) => (lastDate(b.id) || "").localeCompare(lastDate(a.id) || ""));
-  renderList();
+  members.sort((a,b) => (isNew(b.id) - isNew(a.id)) || (lastUpd(b.id) || "").localeCompare(lastUpd(a.id) || ""));
+  renderList(); renderPeople();
   if(cur && !members.find(m => m.id === cur.id)){ cur = null; $("detail").hidden = true; }
 }
 const lastDate = id => (cks[id] || []).at(-1)?.date;
-const badges = m => `<span class="bd">Shared for review</span>${m.consent_social ? `<span class="bd post">Can post · ${m.social_face === "show" ? "show face" : "hide eyes"}</span>` : `<span class="bd no">Don't post</span>`}`;
+const lastUpd = id => (cks[id] || []).reduce((m, c) => c.updated_at > m ? c.updated_at : m, "");
+const isNew = id => { const u = lastUpd(id); return !!u && (!seen[id] || new Date(u) > new Date(seen[id])); };
+const badges = m => `${isNew(m.id) ? `<span class="bd new">New</span>` : ""}${m.paused ? `<span class="bd pz">Paused</span>` : ""}<span class="bd">Shared for review</span>${m.consent_social ? `<span class="bd post">Can post · ${m.social_face === "show" ? "show face" : "hide eyes"}</span>` : `<span class="bd no">Don't post</span>`}`;
 
 function renderList(){
-  const list = members.filter(m => filter === "all" || m.consent_social);
+  const list = members.filter(m => filter === "all" || (filter === "post" && m.consent_social) || (filter === "new" && isNew(m.id)) || (filter === "paused" && m.paused));
+  const n = members.filter(m => isNew(m.id)).length;
+  $("countNew").textContent = n ? `${n} new check-in${n === 1 ? "" : "s"} to look at` : "";
   $("noMembers").hidden = !!members.length;
   $("members").innerHTML = list.map(m => {
     const c = cks[m.id] || [];
-    return `<button class="m${cur && cur.id === m.id ? " on" : ""}" data-id="${m.id}"><b>${esc(m.name || "Member")}${m.id === me.id ? " · You (test)" : ""}</b><small>${esc(m.email || "")}</small>
+    return `<button class="m${cur && cur.id === m.id ? " on" : ""}${isNew(m.id) ? " isnew" : ""}" data-id="${m.id}"><b>${esc(m.name || "Member")}${m.id === me.id ? " · You (test)" : ""}</b><small>${esc(m.email || "")}</small>
       <small>${c.length} check-in${c.length===1?"":"s"}${c.length ? " · last " + fmt(c.at(-1).date) : ""}</small><div class="badges">${badges(m)}</div></button>`;
   }).join("");
   document.querySelectorAll(".m").forEach(b => b.onclick = () => openMember(b.dataset.id));
@@ -206,7 +263,9 @@ $("reload").onclick = load;
 /* ---------- one member ---------- */
 let urls = {};
 async function openMember(id){
-  cur = members.find(m => m.id === id); renderList();
+  cur = members.find(m => m.id === id);
+  if(isNew(id)){ seen[id] = new Date().toISOString(); sb.from("admin_seen").upsert({ user_id:id, seen_at:seen[id] }).then(({ error }) => error && console.error(error)); }
+  renderList();
   const list = cks[id] || [];
   const paths = list.flatMap(c => Object.values(c.photos || {}));
   urls = {};
@@ -228,6 +287,8 @@ async function openMember(id){
     : "";
   angle = SLOTS.find(([s]) => list.some(c => url(c, s)))?.[0] || "face-front";
   renderAngle(); renderNums(); renderTl();
+  $("fbName").textContent = cur.name || "her"; $("fbText").value = ""; $("fbErr").textContent = ""; clearRec();
+  renderPauseBtn(); renderSent();
   $("detail").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function renderAngle(){
@@ -259,6 +320,100 @@ function renderNums(){
 function renderTl(){
   const { list, url } = cur;
   $("dTl").innerHTML = list.map(c => `<div><b>Day ${dayOf(list, c.date)}</b><span style="color:var(--grey);min-width:110px">${fmt(c.date)}</span>${SLOTS.filter(([s]) => url(c,s)).map(([s,t]) => `<img src="${url(c,s)}" alt="${t}" title="${t}">`).join("")}</div>`).reverse().join("");
+}
+
+/* ---------- pause / reopen (member left the membership) ---------- */
+async function setPaused(id, p){
+  const m = all.find(x => x.id === id); if(!m) return;
+  if(p && !confirm(`Pause ${m.name || "this member"}? Her photos and your feedback are kept. She can't use her Face Bestie until you reopen it.`)) return;
+  const { data:ok, error } = await sb.rpc("set_paused", { uid:id, p });
+  if(error || !ok){ alert("It didn't work. Check your internet and try again."); return; }
+  m.paused = p; m.paused_at = p ? new Date().toISOString() : null;
+  renderList(); renderPeople(); if(cur && cur.id === id){ $("dBadges").innerHTML = badges(cur); renderPauseBtn(); }
+}
+function renderPauseBtn(){ $("dPause").textContent = cur.paused ? "Reopen her Face Bestie" : "Pause her Face Bestie (left the membership)"; $("dPause").onclick = () => setPaused(cur.id, !cur.paused); }
+function renderPeople(){
+  const ps = all.filter(m => m.id !== me.id);
+  $("people").innerHTML = ps.length ? ps.map(m => `<div class="prow"><div><b>${esc(m.name || "Member")}</b>${m.paused ? ` <span class="bd pz">Paused</span>` : ""}<small>${esc(m.email || "")} · joined ${fmt(m.created_at.slice(0,10))}</small></div>
+    <button class="btn small ${m.paused ? "" : "ghost"}" data-pz="${m.id}">${m.paused ? "Reopen" : "Pause"}</button></div>`).join("") : `<div class="empty">No members yet.</div>`;
+  document.querySelectorAll("[data-pz]").forEach(b => b.onclick = () => { const m = all.find(x => x.id === b.dataset.pz); setPaused(m.id, !m.paused); });
+}
+
+/* ---------- feedback: text + voice note ---------- */
+let rec = null, recChunks = [], recBlob = null, recTimer = null, recStart = 0;
+const recType = () => ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+function clearRec(){
+  if(rec && rec.state === "recording"){ rec.onstop = null; rec.stop(); }
+  rec = null; recBlob = null; recChunks = []; clearInterval(recTimer);
+  $("recPrev").hidden = true; $("recPrev").removeAttribute("src"); $("recDel").hidden = true; $("recTime").textContent = "";
+  $("recBtn").textContent = "🎙 Record a voice note"; $("recBtn").classList.remove("on");
+}
+$("recBtn").onclick = async () => {
+  if(rec && rec.state === "recording"){ rec.stop(); return; }
+  if(!window.MediaRecorder){ $("fbErr").textContent = "This browser can't record. Try Chrome or Safari."; return; }
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+  catch(e){ $("fbErr").textContent = "Allow the microphone for this page, then tap Record again."; return; }
+  clearRec(); $("fbErr").textContent = "";
+  const type = recType();
+  rec = new MediaRecorder(stream, type ? { mimeType:type } : undefined);
+  rec.ondataavailable = e => e.data.size && recChunks.push(e.data);
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer);
+    recBlob = new Blob(recChunks, { type:(rec.mimeType || type || "audio/webm").split(";")[0] });
+    $("recPrev").src = URL.createObjectURL(recBlob); $("recPrev").hidden = false; $("recDel").hidden = false;
+    $("recBtn").textContent = "🎙 Record again"; $("recBtn").classList.remove("on");
+  };
+  rec.start(); recStart = Date.now();
+  $("recBtn").textContent = "■ Stop"; $("recBtn").classList.add("on");
+  recTimer = setInterval(() => {
+    const s = Math.floor((Date.now() - recStart) / 1000);
+    $("recTime").textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+    if(s >= 300) rec.stop();          // 5 minutes max
+  }, 250);
+};
+$("recDel").onclick = clearRec;
+
+$("fbSend").onclick = async () => {
+  const body = $("fbText").value.trim();
+  if(rec && rec.state === "recording"){ $("fbErr").textContent = "Stop the recording first."; return; }
+  if(!body && !recBlob){ $("fbErr").textContent = "Write something or record a voice note first."; return; }
+  $("fbSend").disabled = true; $("fbSend").textContent = "Sending…"; $("fbErr").textContent = "";
+  try{
+    let voice_path = null;
+    if(recBlob){
+      const ext = recBlob.type.includes("mp4") ? "m4a" : recBlob.type.includes("ogg") ? "ogg" : "webm";
+      voice_path = `${cur.id}/${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from("voice").upload(voice_path, recBlob, { contentType:recBlob.type || "audio/webm" });
+      if(error) throw error;
+    }
+    const { data, error } = await sb.from("feedback").insert({ user_id:cur.id, body:body || null, voice_path }).select().single();
+    if(error) throw error;
+    (fbs[cur.id] ||= []).unshift(data);
+    $("fbText").value = ""; clearRec(); renderSent();
+    $("fbErr").textContent = "Sent ✓ She'll see it next time she opens her Face Bestie.";
+  }catch(e){ console.error(e); $("fbErr").textContent = "Not sent. Check your internet and try again."; }
+  $("fbSend").disabled = false; $("fbSend").textContent = "Send to her 💌";
+};
+
+async function renderSent(){
+  const list = fbs[cur.id] || [], id = cur.id;
+  if(!list.length){ $("fbList").innerHTML = ""; return; }
+  const paths = list.map(f => f.voice_path).filter(Boolean), urls = {};
+  if(paths.length){ const { data } = await sb.storage.from("voice").createSignedUrls(paths, 60*60*2); (data || []).forEach(x => { if(x.signedUrl) urls[x.path] = x.signedUrl; }); }
+  if(!cur || cur.id !== id) return;
+  $("fbList").innerHTML = `<h3 style="margin-top:20px;font-size:17px">What you sent her</h3>` + list.map(f => `<div class="sent">
+      <div class="meta"><span>${fmtTs(f.created_at)}</span>${f.read_at ? `<span class="seen">Seen ✓ ${fmtTs(f.read_at)}</span>` : `<span>Not seen yet</span>`}<button class="linkbtn" data-del="${f.id}" style="margin-left:auto;font-size:12.5px">Delete</button></div>
+      ${f.body ? `<p>${linkify(f.body)}</p>` : ""}${f.voice_path && urls[f.voice_path] ? `<audio controls preload="metadata" src="${urls[f.voice_path]}"></audio>` : ""}
+    </div>`).join("");
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if(!confirm("Delete this feedback? She won't see it anymore.")) return;
+    const f = list.find(x => String(x.id) === b.dataset.del);
+    const { error } = await sb.from("feedback").delete().eq("id", f.id);
+    if(error){ alert("It didn't work. Try again."); return; }
+    if(f.voice_path) sb.storage.from("voice").remove([f.voice_path]);
+    fbs[id] = list.filter(x => x !== f); renderSent();
+  });
 }
 
 /* ---------- download for social media (eyes hidden when asked) ---------- */
