@@ -173,7 +173,7 @@ sb.auth.getSession().then(({ data }) => show(data.session));
 
 /* ---------- data ---------- */
 async function load(){
-  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,updated_at").eq("share_review", true).neq("id", me.id);
+  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,updated_at").eq("share_review", true);
   members = ps || [];
   const ids = members.map(m => m.id);
   cks = {}; consent = {};
@@ -195,7 +195,7 @@ function renderList(){
   $("noMembers").hidden = !!members.length;
   $("members").innerHTML = list.map(m => {
     const c = cks[m.id] || [];
-    return `<button class="m${cur && cur.id === m.id ? " on" : ""}" data-id="${m.id}"><b>${esc(m.name || "Member")}</b><small>${esc(m.email || "")}</small>
+    return `<button class="m${cur && cur.id === m.id ? " on" : ""}" data-id="${m.id}"><b>${esc(m.name || "Member")}${m.id === me.id ? " · You (test)" : ""}</b><small>${esc(m.email || "")}</small>
       <small>${c.length} check-in${c.length===1?"":"s"}${c.length ? " · last " + fmt(c.at(-1).date) : ""}</small><div class="badges">${badges(m)}</div></button>`;
   }).join("");
   document.querySelectorAll(".m").forEach(b => b.onclick = () => openMember(b.dataset.id));
@@ -218,7 +218,7 @@ async function openMember(id){
   cur.list = list; cur.url = url;
   $("detail").hidden = false;
   $("dKick").textContent = cur.email || "";
-  $("dName").textContent = cur.name || "Member";
+  $("dName").textContent = (cur.name || "Member") + (cur.id === me.id ? " · You (test)" : "");
   const cs = consent[id];
   $("dSub").textContent = `${list.length} check-in${list.length===1?"":"s"}${list.length ? `, from ${fmt(list[0].date)} to ${fmt(list.at(-1).date)}` : ""}${cs ? ` · choices saved ${fmt(cs.at.slice(0,10))}` : ""}`;
   $("dBadges").innerHTML = badges(cur);
