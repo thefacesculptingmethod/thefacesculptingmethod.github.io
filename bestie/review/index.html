@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Member reviews · Jaouhara, your Face Bestie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    --white:#FFFFFF; --warm-white:#FFF8F1; --blush:#E8A3AF; --blush-soft:#F9E6E9; --rose:#B8475F;
+    --blush-page:#F6EFED; --ink:#211B1C; --grey:#6F6567; --line:#EADFD8;
+    --serif:"Fraunces", Georgia, serif; --sans:"DM Sans", system-ui, -apple-system, sans-serif; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--blush-page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.1;margin:0}
+  .pink{font-style:italic;font-weight:700;color:var(--rose)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  button{font:inherit}
+  .top{background:var(--white);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+  .brand{font-family:var(--serif);font-weight:900;font-size:19px}
+  .brand em{font-style:italic;font-weight:700;color:var(--rose)}
+  .kicker{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:18px}
+  .sub{color:var(--grey);font-size:14px;margin:6px 0 0}
+  .btn{appearance:none;border:0;cursor:pointer;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--blush);color:var(--ink);display:inline-block;text-decoration:none}
+  .btn.ghost{background:var(--white);border:1.5px solid var(--blush);color:var(--rose)}
+  .btn.small{font-size:13.5px;padding:9px 15px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .linkbtn{border:0;background:none;color:var(--rose);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+  .field{display:block;margin-top:12px;font-size:13.5px;font-weight:500}
+  .field input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white)}
+  .err{color:#A3263F;font-size:13.5px;margin:10px 0 0;min-height:1em}
+  .login{max-width:460px;margin:30px auto 0}
+  .login .btn{width:100%;margin-top:16px}
+  .head{padding:30px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+  .head h1{font-size:clamp(28px,4vw,40px);margin-top:6px}
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .filters button{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--grey);cursor:pointer}
+  .filters button.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
+  .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .m{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left}
+  .m:hover,.m.on{border-color:var(--rose)}
+  .m b{font-family:var(--serif);font-size:19px;display:block}
+  .m small{display:block;color:var(--grey);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .bd{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--blush-soft);color:var(--rose)}
+  .bd.post{background:var(--rose);color:#fff}
+  .bd.no{background:#EEF0EA;color:#5C6B55}
+  .empty{padding:16px;border-radius:12px;background:var(--warm-white);border:1px dashed var(--blush);color:var(--grey);font-size:14.5px;margin-top:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tabs button{font-size:13px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--grey);cursor:pointer}
+  .tabs button.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
+  .tabs button:disabled{opacity:.4;cursor:default}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .pair figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--warm-white);aspect-ratio:3/4}
+  .pair img{width:100%;height:100%;object-fit:cover;display:block}
+  .pair figcaption{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:13px;color:var(--grey)}
+  .pick select{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);margin-left:6px;background:var(--white)}
+  .nums{display:grid;gap:6px;margin-top:14px}
+  .nrow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--warm-white);border:1px solid var(--line);font-size:14px}
+  .nrow span{color:var(--grey)}
+  .nrow b.up{color:var(--rose)}
+  .tl{display:grid;gap:8px;margin-top:12px}
+  .tl div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+  .tl b{min-width:90px}
+  .tl img{width:46px;height:58px;object-fit:cover;border-radius:8px}
+  .social{margin-top:16px;padding:14px;border-radius:14px;background:var(--blush-soft)}
+  .social p{margin:0 0 10px;font-size:14px}
+  .disclaimer{max-width:820px;margin:34px auto 0;padding:18px 20px;font-size:13px;color:var(--grey);text-align:center;border-top:1px solid var(--line)}
+  footer{padding:22px 0 40px;text-align:center;font-size:13px;color:var(--grey)}
+  @media(max-width:600px){.pair{gap:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">The Face <em>Sculpting</em> Method</div><button class="linkbtn" id="logout" hidden>Log out</button></div></header>
+
+<main class="wrap">
+  <section class="card login" id="loginCard" hidden>
+    <div class="kicker">Only for Jaouhara</div>
+    <h1 style="margin-top:8px">Member <span class="pink">reviews</span></h1>
+    <p class="sub">Log in with your Face Bestie account.</p>
+    <form id="loginForm">
+      <label class="field">Email<input id="lEmail" type="email" autocomplete="email"></label>
+      <label class="field">Password<input id="lPass" type="password" autocomplete="current-password"></label>
+      <button class="btn" type="submit" id="lBtn">Log in</button>
+      <p class="err" id="lErr"></p>
+    </form>
+  </section>
+
+  <section class="card login" id="notOwner" hidden>
+    <h1>This page is only for <span class="pink">Jaouhara</span>.</h1>
+    <p class="sub">Go back to <a href="../" style="color:var(--rose)">your Face Bestie</a>.</p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="head">
+      <div><div class="kicker">Jaouhara, your Face Bestie</div><h1>Members who <span class="pink">shared</span> with you</h1></div>
+      <button class="btn ghost small" id="reload">Refresh</button>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="post">Can post</button>
+    </div>
+    <div class="members" id="members"></div>
+    <div class="empty" id="noMembers" hidden>No member has shared her photos with you yet. When a member turns on "Send my check-ins to Jaouhara", she appears here.</div>
+
+    <section class="card" id="detail" hidden>
+      <div class="kicker" id="dKick"></div>
+      <h2 id="dName" style="margin-top:6px;font-size:28px"></h2>
+      <p class="sub" id="dSub"></p>
+      <div class="badges" id="dBadges"></div>
+      <div class="tabs" id="dAngles"></div>
+      <div class="pick"><label>Before<select id="dA"></select></label><label>After<select id="dB"></select></label></div>
+      <div class="pair"><figure><img id="imA" alt=""><figcaption id="capA">Before</figcaption></figure><figure><img id="imB" alt=""><figcaption id="capB">After</figcaption></figure></div>
+      <div class="social" id="social" hidden>
+        <p id="socialTxt"></p>
+        <button class="btn small" id="dl">Download before &amp; after for social media</button>
+        <p class="err" id="dlErr"></p>
+      </div>
+      <h3 style="margin-top:20px;font-size:18px">Balance lines, first → latest front photo</h3>
+      <div class="nums" id="dNums"></div>
+      <h3 style="margin-top:20px;font-size:18px">All check-ins</h3>
+      <div class="tl" id="dTl"></div>
+    </section>
+  </div>
+
+  <p class="disclaimer">The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician, and check with them before starting any new exercise if you have a medical condition.</p>
+</main>
+<footer>© 2026 The Face Sculpting Method</footer>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const sb = window.supabase.createClient("https://uhpdxvxludmrdoavbihx.supabase.co", "sb_publishable_XGjDNQ25cNhV02Pf-FenSQ_PIeNyAve");
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const SLOTS = [["face-front","Face front"],["face-left","Face left"],["face-right","Face right"],["face-back","Neck"],["body-front","Body front"],["body-left","Body left"],["body-right","Body right"],["body-back","Body back"]];
+const MET = { brows:"Brow line", eyes:"Eye line", cheeks:"Cheek line", lips:"Lip line", jaw:"Jaw line", head:"Head tilt", shoulders:"Shoulder line", lower:"Lower face, left vs right" };
+const dt = d => new Date(d + "T12:00:00");
+const fmt = d => dt(d).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+const dayOf = (list, d) => Math.round((dt(d) - dt(list[0].date)) / 86400000) + 1;
+
+let me = null, members = [], cks = {}, consent = {}, filter = "all", cur = null, angle = "face-front";
+
+/* ---------- login ---------- */
+$("loginForm").onsubmit = async e => {
+  e.preventDefault(); $("lBtn").disabled = true; $("lErr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email:$("lEmail").value.trim(), password:$("lPass").value });
+  $("lBtn").disabled = false;
+  if(error) $("lErr").textContent = "Wrong email or password.";
+};
+$("logout").onclick = () => sb.auth.signOut();
+
+let shown;
+async function show(session){
+  const u = session && session.user;
+  if((u && u.id) === shown) return; shown = u ? u.id : null; me = u || null;
+  $("loginCard").hidden = !!u; $("logout").hidden = !u; $("app").hidden = true; $("notOwner").hidden = true;
+  if(!u) return;
+  const { data:ok, error } = await sb.rpc("claim_owner");
+  if(error || !ok){ $("notOwner").hidden = false; return; }
+  $("app").hidden = false;
+  load();
+}
+sb.auth.onAuthStateChange((ev, s) => setTimeout(() => show(s), 0));
+sb.auth.getSession().then(({ data }) => show(data.session));
+
+/* ---------- data ---------- */
+async function load(){
+  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,updated_at").eq("share_review", true).neq("id", me.id);
+  members = ps || [];
+  const ids = members.map(m => m.id);
+  cks = {}; consent = {};
+  if(ids.length){
+    const { data:cs } = await sb.from("checkins").select("user_id,date,photos,metrics").in("user_id", ids).order("date");
+    (cs || []).forEach(c => (cks[c.user_id] ||= []).push(c));
+    const { data:lg } = await sb.from("consent_log").select("user_id,share_review,consent_social,social_face,at").in("user_id", ids).order("at", { ascending:false });
+    (lg || []).forEach(l => { if(!consent[l.user_id]) consent[l.user_id] = l; });
+  }
+  members.sort((a,b) => (lastDate(b.id) || "").localeCompare(lastDate(a.id) || ""));
+  renderList();
+  if(cur && !members.find(m => m.id === cur.id)){ cur = null; $("detail").hidden = true; }
+}
+const lastDate = id => (cks[id] || []).at(-1)?.date;
+const badges = m => `<span class="bd">Shared for review</span>${m.consent_social ? `<span class="bd post">Can post · ${m.social_face === "show" ? "show face" : "hide eyes"}</span>` : `<span class="bd no">Don't post</span>`}`;
+
+function renderList(){
+  const list = members.filter(m => filter === "all" || m.consent_social);
+  $("noMembers").hidden = !!members.length;
+  $("members").innerHTML = list.map(m => {
+    const c = cks[m.id] || [];
+    return `<button class="m${cur && cur.id === m.id ? " on" : ""}" data-id="${m.id}"><b>${esc(m.name || "Member")}</b><small>${esc(m.email || "")}</small>
+      <small>${c.length} check-in${c.length===1?"":"s"}${c.length ? " · last " + fmt(c.at(-1).date) : ""}</small><div class="badges">${badges(m)}</div></button>`;
+  }).join("");
+  document.querySelectorAll(".m").forEach(b => b.onclick = () => openMember(b.dataset.id));
+}
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b)); renderList(); });
+$("reload").onclick = load;
+
+/* ---------- one member ---------- */
+let urls = {};
+async function openMember(id){
+  cur = members.find(m => m.id === id); renderList();
+  const list = cks[id] || [];
+  const paths = list.flatMap(c => Object.values(c.photos || {}));
+  urls = {};
+  for(let i = 0; i < paths.length; i += 100){
+    const { data } = await sb.storage.from("photos").createSignedUrls(paths.slice(i, i+100), 60*60*2);
+    (data || []).forEach(x => { if(x.signedUrl) urls[x.path] = x.signedUrl; });
+  }
+  const url = (c, slot) => c.photos && c.photos[slot] ? urls[c.photos[slot]] : null;
+  cur.list = list; cur.url = url;
+  $("detail").hidden = false;
+  $("dKick").textContent = cur.email || "";
+  $("dName").textContent = cur.name || "Member";
+  const cs = consent[id];
+  $("dSub").textContent = `${list.length} check-in${list.length===1?"":"s"}${list.length ? `, from ${fmt(list[0].date)} to ${fmt(list.at(-1).date)}` : ""}${cs ? ` · choices saved ${fmt(cs.at.slice(0,10))}` : ""}`;
+  $("dBadges").innerHTML = badges(cur);
+  $("social").hidden = !cur.consent_social;
+  $("socialTxt").textContent = cur.consent_social
+    ? (cur.social_face === "show" ? "She consents to her before and after on your social media, with her face showing." : "She consents to her before and after on your social media, with her eyes hidden. The download hides her eyes automatically: check it before posting.")
+    : "";
+  angle = SLOTS.find(([s]) => list.some(c => url(c, s)))?.[0] || "face-front";
+  renderAngle(); renderNums(); renderTl();
+  $("detail").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function renderAngle(){
+  const { list, url } = cur;
+  $("dAngles").innerHTML = SLOTS.map(([s,t]) => `<button data-a="${s}" class="${s===angle?"on":""}" ${list.some(c => url(c,s)) ? "" : "disabled"}>${t}</button>`).join("");
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { angle = b.dataset.a; renderAngle(); });
+  const idx = list.map((c,i) => i).filter(i => url(list[i], angle));
+  const opt = i => `<option value="${i}">Day ${dayOf(list, list[i].date)} · ${fmt(list[i].date)}</option>`;
+  $("dA").innerHTML = idx.map(opt).join(""); $("dB").innerHTML = idx.map(opt).join("");
+  if(idx.length){ $("dA").value = idx[0]; $("dB").value = idx.at(-1); }
+  $("dA").onchange = $("dB").onchange = renderPair;
+  renderPair();
+}
+function renderPair(){
+  const { list, url } = cur, a = list[+$("dA").value], b = list[+$("dB").value];
+  $("imA").src = a ? url(a, angle) : ""; $("imB").src = b ? url(b, angle) : "";
+  $("capA").textContent = a ? `Before · Day ${dayOf(list, a.date)}` : "No photo";
+  $("capB").textContent = b ? `After · Day ${dayOf(list, b.date)}` : "No photo";
+}
+function renderNums(){
+  const withM = cur.list.filter(c => c.metrics);
+  if(withM.length < 2){ $("dNums").innerHTML = `<div class="empty" style="margin:0">Numbers show from her second front face photo.</div>`; return; }
+  const f = withM[0].metrics, l = withM.at(-1).metrics;
+  $("dNums").innerHTML = Object.keys(MET).filter(k => f[k] != null && l[k] != null).map(k => {
+    const a = Math.abs(f[k]), b = Math.abs(l[k]), u = k === "lower" ? "%" : "°", d = b - a;
+    return `<div class="nrow">${MET[k]} <span>${a.toFixed(1)}${u} → <b class="${d <= -0.3 ? "up" : ""}">${b.toFixed(1)}${u}</b>${d <= -0.3 ? ` · ${Math.abs(d).toFixed(1)}${u} more balanced` : ""}</span></div>`;
+  }).join("");
+}
+function renderTl(){
+  const { list, url } = cur;
+  $("dTl").innerHTML = list.map(c => `<div><b>Day ${dayOf(list, c.date)}</b><span style="color:var(--grey);min-width:110px">${fmt(c.date)}</span>${SLOTS.filter(([s]) => url(c,s)).map(([s,t]) => `<img src="${url(c,s)}" alt="${t}" title="${t}">`).join("")}</div>`).reverse().join("");
+}
+
+/* ---------- download for social media (eyes hidden when asked) ---------- */
+let faceLm = null;
+async function getFace(){
+  if(faceLm) return faceLm;
+  const { FilesetResolver, FaceLandmarker } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  faceLm = await FaceLandmarker.createFromOptions(files, { baseOptions:{ modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate:"CPU" }, runningMode:"IMAGE", numFaces:1 });
+  return faceLm;
+}
+const loadImg = src => new Promise((res,rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const EYES = [33,133,159,145,263,362,386,374,70,105,107,336,334,300];
+
+$("dl").onclick = async () => {
+  $("dlErr").textContent = ""; $("dl").disabled = true; $("dl").textContent = "Preparing…";
+  try{
+    const { list, url } = cur, a = list[+$("dA").value], b = list[+$("dB").value];
+    if(!a || !b) throw new Error("Pick a before and an after photo first.");
+    const [ia, ib] = await Promise.all([loadImg(url(a, angle)), loadImg(url(b, angle))]);
+    const W = 1080, H = 1350, pad = 24, top = 24, bottom = 120, cw = (W - pad*3) / 2, ch = H - top - bottom;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#FFF8F1"; g.fillRect(0, 0, W, H);
+    const hide = cur.social_face !== "show";
+    if(hide) await getFace();
+    const put = (img, x, label) => {
+      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+      const ox = x + (cw - w) / 2, oy = top + (ch - h) / 2;
+      g.save(); g.beginPath(); g.roundRect(x, top, cw, ch, 22); g.clip();
+      g.drawImage(img, ox, oy, w, h);
+      if(hide){
+        const r = faceLm.detect(img);
+        if(!r.faceLandmarks || !r.faceLandmarks.length) throw new Error("I couldn't find the eyes on one photo, so I didn't download it. Hide her eyes yourself before posting.");
+        const P = EYES.map(i => r.faceLandmarks[0][i]).map(p => ({ x:ox + p.x*w, y:oy + p.y*h }));
+        const xs = P.map(p => p.x), ys = P.map(p => p.y);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        const mx = (x1 - x0) * .12, my = (y1 - y0) * .25;
+        g.fillStyle = "#B8475F"; g.beginPath(); g.roundRect(x0 - mx, y0 - my, (x1 - x0) + mx*2, (y1 - y0) + my*2, 14); g.fill();
+      }
+      g.restore();
+      g.fillStyle = "rgba(255,255,255,.94)"; g.beginPath(); g.roundRect(x + 16, top + 16, g.measureText(label).width + 40, 46, 23); g.fill();
+      g.fillStyle = "#211B1C"; g.font = "700 26px 'DM Sans', sans-serif"; g.fillText(label, x + 36, top + 48);
+    };
+    g.font = "700 26px 'DM Sans', sans-serif";
+    put(ia, pad, "Before"); put(ib, pad*2 + cw, `After · Day ${dayOf(list, b.date)}`);
+    g.fillStyle = "#211B1C"; g.font = "900 40px Fraunces, Georgia, serif"; g.textAlign = "center";
+    g.fillText("The Face Sculpting Method", W/2, H - 62);
+    g.fillStyle = "#B8475F"; g.font = "italic 700 26px Fraunces, Georgia, serif";
+    g.fillText("10 minutes a day", W/2, H - 24);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${(cur.name || "member").replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-before-after.jpg`;
+    link.click();
+  }catch(e){ console.error(e); $("dlErr").textContent = e.message || "Download failed. Try again."; }
+  $("dl").disabled = false; $("dl").textContent = "Download before & after for social media";
+};
+</script>
+</body>
+</html>

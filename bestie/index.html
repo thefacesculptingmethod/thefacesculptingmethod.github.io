@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
   :root{
     --white:#FFFFFF; --warm-white:#FFF8F1; --blush:#E8A3AF; --blush-soft:#F9E6E9; --rose:#B8475F;
@@ -194,6 +195,27 @@
   .cam-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .cam-btns .btn{flex:1;text-align:center}
 
+  /* account */
+  .auth{max-width:520px;margin:30px auto 0}
+  .auth h1{font-size:clamp(30px,6vw,40px);margin-top:10px}
+  .auth .tabs{margin-top:18px}
+  .field{display:block;margin-top:12px;font-size:13.5px;font-weight:500}
+  .field input{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white)}
+  .field input:focus{outline:none;border-color:var(--blush)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:var(--grey)}
+  .check input{margin-top:3px;accent-color:var(--rose);width:18px;height:18px;flex:none}
+  .check a,.auth a{color:var(--rose)}
+  .auth .btn{width:100%;margin-top:16px}
+  .err{color:#A3263F;font-size:13.5px;margin:10px 0 0;min-height:1em}
+  .share .sw{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1.5px solid var(--line);margin-top:12px;cursor:pointer;background:var(--warm-white)}
+  .share .sw input{accent-color:var(--rose);width:20px;height:20px;margin-top:2px;flex:none}
+  .share .sw b{display:block;font-size:15px}
+  .share .sw small{display:block;color:var(--grey);font-size:13px;margin-top:2px}
+  .face-choice{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 46px}
+  .face-choice label{display:flex;gap:6px;align-items:center;font-size:14px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);cursor:pointer}
+  .face-choice input{accent-color:var(--rose)}
+  .saved{font-size:13px;color:var(--rose);min-height:1em;margin:10px 0 0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.18)}
   .demo-note{margin:22px 0 0;font-size:13px;color:var(--grey);text-align:center}
   .disclaimer{max-width:820px;margin:34px auto 0;padding:18px 20px;font-size:13px;color:var(--grey);text-align:center;border-top:1px solid var(--line)}
   footer{padding:22px 0 40px;text-align:center;font-size:13px;color:var(--grey)}
@@ -213,6 +235,23 @@
 </header>
 
 <main class="wrap">
+  <section class="card auth" id="authCard" hidden>
+    <div class="hello-top"><img src="../images/avatar.jpg" alt="Jaouhara"><div class="kicker">Jaouhara, your Face Bestie 💗</div></div>
+    <h1>Hi beautiful, it's me, <span class="pink">Jaouhara</span>.</h1>
+    <p class="sub" id="authIntro">Create your account so your photos are saved safely and you can see your progress on any phone or computer.</p>
+    <div class="tabs"><button class="on" data-mode="signup">Create my account</button><button data-mode="login">Log in</button></div>
+    <form id="authForm" novalidate>
+      <label class="field" id="nameWrap">Your first name<input id="aName" autocomplete="given-name" maxlength="30"></label>
+      <label class="field">Email<input id="aEmail" type="email" autocomplete="email"></label>
+      <label class="field">Password<input id="aPass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></label>
+      <label class="check" id="privWrap"><input type="checkbox" id="aPriv"><span>I've read and accept the <a href="privacy/" target="_blank">privacy page</a>. My photos are private: only I can see them, unless I choose to share them with Jaouhara.</span></label>
+      <button class="btn" id="aBtn" type="submit">Create my account</button>
+      <p class="err" id="aErr"></p>
+      <p class="sub" style="text-align:center"><a href="#" id="aForgot" hidden>Forgot your password?</a></p>
+    </form>
+  </section>
+
+<div id="app" hidden>
   <section class="hello">
     <div class="hello-top"><img src="../images/avatar.jpg" alt="Jaouhara"><div class="kicker">Jaouhara, your Face Bestie 💗</div></div>
     <h1>Hi, <span class="pink" id="hiName">Jaouhara</span>, it's me, Jaouhara.</h1>
@@ -256,6 +295,19 @@
     <h3 class="grp">Full body <span>· head to feet</span></h3>
     <p class="grp-tip">Fitted clothes, bare feet, feet hip-width apart, arms relaxed by your sides. Phone at waist height, about 2 to 3 metres away, so your whole body fits from head to feet.</p>
     <div class="slots" id="bodySlots"></div>
+  </section>
+
+  <section class="card share" id="share">
+    <div class="kicker">Share with me</div>
+    <h2 style="margin-top:6px">Want me to look at your <span class="pink">photos</span>?</h2>
+    <p class="sub">Your photos are private. Nobody sees them, not even me, unless you turn this on. You can change your mind anytime.</p>
+    <label class="sw"><input type="checkbox" id="shReview"><span><b>Send my check-ins to Jaouhara for review</b><small>I'll look at your photos and your balance lines myself.</small></span></label>
+    <label class="sw"><input type="checkbox" id="shSocial"><span><b>I consent that Jaouhara shares my before and after on social media</b><small>Optional. Instagram, TikTok, YouTube and her website. Turn it off anytime: she won't post new ones, and you can ask her to remove a post.</small></span></label>
+    <div class="face-choice" id="faceChoice">
+      <label><input type="radio" name="face" value="hide" checked> Hide my eyes</label>
+      <label><input type="radio" name="face" value="show"> Show my face</label>
+    </div>
+    <p class="saved" id="shSaved"></p>
   </section>
 
   <section class="grid" id="facemap" style="scroll-margin-top:84px">
@@ -350,17 +402,19 @@
     </div>
 
     <div class="privacy">
-      <span>🔒 Your photos are saved only on this phone, in this browser. Nothing is uploaded. Use the same phone and browser for every check-in.</span>
-      <button class="linkbtn" id="wipe">Delete all my photos</button>
+      <span>🔒 Your photos are saved in your private account. Only you can see them, and Jaouhara only if you share them. <a href="privacy/" style="color:var(--rose)">Privacy</a></span>
+      <span><button class="linkbtn" id="wipe">Delete all my photos</button> · <button class="linkbtn" id="logout">Log out</button></span>
     </div>
   </section>
 
-  <p class="demo-note">Demo version · Jaouhara, your Face Bestie</p>
+</div>
+  <p class="demo-note">Jaouhara, your Face Bestie · <a href="privacy/" style="color:inherit">Privacy</a></p>
 
   <p class="disclaimer">The Face Sculpting Method is for educational purposes only and is not medical advice. It does not replace the advice, diagnosis or treatment of your physician. Please stay under the care of your physician, and check with them before starting any new exercise if you have a medical condition.</p>
 </main>
 
 <footer>© 2026 The Face Sculpting Method</footer>
+<div class="toast" id="toast" hidden></div>
 
 <!-- camera with Day 1 guide -->
 <div class="modal" id="camModal" hidden>
@@ -430,8 +484,40 @@ function level(k,d){ const a=Math.abs(d); const [t1,t2] = k==="lower"?[3,6]:[1.5
 const sideWord = d => d>0 ? "left" : "right";
 
 /* =========================================================
-   2. STORAGE ON THE PHONE (IndexedDB) — nothing is uploaded
+   2. STORAGE: private account (Supabase) + old phone storage (IndexedDB, to move photos over)
    ========================================================= */
+const sb = window.supabase.createClient("https://uhpdxvxludmrdoavbihx.supabase.co", "sb_publishable_XGjDNQ25cNhV02Pf-FenSQ_PIeNyAve");
+let user = null, profile = null;
+const toast = (t, ms = 2600) => { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, ms); };
+
+async function cloudAll(){
+  const { data, error } = await sb.from("checkins").select("date,photos,metrics").eq("user_id", user.id).order("date");
+  if(error) throw error;
+  const paths = data.flatMap(r => Object.values(r.photos || {}));
+  const map = {};
+  for(let i = 0; i < paths.length; i += 100){
+    const { data:sg } = await sb.storage.from("photos").createSignedUrls(paths.slice(i, i+100), 60*60*12);
+    (sg || []).forEach(x => { if(x.signedUrl) map[x.path] = x.signedUrl; });
+  }
+  return data.map(r => ({ date:r.date, metrics:r.metrics, paths:{ ...(r.photos||{}) },
+    photos:Object.fromEntries(Object.entries(r.photos||{}).map(([k,p]) => [k, map[p]]).filter(([,u]) => u)) }));
+}
+async function cloudSave(c, slot, blob){
+  const path = `${user.id}/${c.date}/${slot}-${Date.now()}.jpg`;
+  const up = await sb.storage.from("photos").upload(path, blob, { contentType:"image/jpeg", cacheControl:"3600" });
+  if(up.error) throw up.error;
+  const old = c.paths && c.paths[slot];
+  c.paths = { ...(c.paths||{}), [slot]:path };
+  const { error } = await sb.from("checkins").upsert({ user_id:user.id, date:c.date, photos:c.paths, metrics:c.metrics, updated_at:new Date().toISOString() });
+  if(error) throw error;
+  if(old && old !== path) sb.storage.from("photos").remove([old]);
+}
+async function cloudClear(){
+  const paths = checkins.flatMap(c => Object.values(c.paths || {}));
+  for(let i = 0; i < paths.length; i += 100) await sb.storage.from("photos").remove(paths.slice(i, i+100));
+  const { error } = await sb.from("checkins").delete().eq("user_id", user.id);
+  if(error) throw error;
+}
 let memory = null;               // fallback if the browser blocks storage
 const dbp = new Promise(res => {
   try{
@@ -441,15 +527,15 @@ const dbp = new Promise(res => {
     r.onerror = () => { memory = []; res(null); };
   }catch(e){ memory = []; res(null); }
 });
-async function dbAll(){
+async function localAll(){
   const db = await dbp; if(!db) return memory;
   return new Promise(res => { const q = db.transaction("checkins").objectStore("checkins").getAll(); q.onsuccess = () => res(q.result||[]); q.onerror = () => res([]); });
 }
-async function dbPut(obj){
+async function localPut(obj){
   const db = await dbp; if(!db){ memory = memory.filter(c=>c.date!==obj.date).concat(obj); return; }
   return new Promise(res => { const tx = db.transaction("checkins","readwrite"); tx.objectStore("checkins").put(obj); tx.oncomplete = res; tx.onerror = res; });
 }
-async function dbClear(){
+async function localClear(){
   const db = await dbp; if(!db){ memory = []; return; }
   return new Promise(res => { const tx = db.transaction("checkins","readwrite"); tx.objectStore("checkins").clear(); tx.oncomplete = res; tx.onerror = res; });
 }
@@ -498,7 +584,7 @@ const slotInfo = id => ALL.find(s=>s.id===id);
 
 const urls = new Map();
 const urlOf = p => { if(!p) return ""; if(typeof p === "string") return p; if(!urls.has(p)) urls.set(p, URL.createObjectURL(p)); return urls.get(p); };
-const loadImg = src => new Promise((res,rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const loadImg = src => new Promise((res,rej) => { const i = new Image(); if(/^https?:/.test(src)) i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
 async function shrink(file){        // keep photos light on the phone
   const img = await loadImg(URL.createObjectURL(file));
@@ -512,13 +598,21 @@ async function addPhoto(slot, file, date = today()){
   const blob = await shrink(file);
   let c = checkins.find(x => x.date === date);
   if(!c){ c = { date, photos:{}, metrics:null }; checkins.push(c); checkins.sort((a,b)=>a.date<b.date?-1:1); }
+  const prev = c.photos[slot];
   c.photos[slot] = blob;
   if(slot === "face-front"){
     await ready;
     try{ c.metrics = metricsOf(analyse(await loadImg(urlOf(blob)))); }catch(e){ c.metrics = null; }
   }
-  await dbPut(c);
   refresh();
+  toast("Saving your photo…", 20000);
+  try{ await cloudSave(c, slot, blob); toast("Saved ✓"); }
+  catch(e){
+    console.error(e);
+    if(prev) c.photos[slot] = prev; else delete c.photos[slot];
+    if(!Object.keys(c.photos).length) checkins = checkins.filter(x => x !== c);
+    refresh(); toast("Your photo couldn't be saved. Check your internet and try again.", 5000);
+  }
 }
 
 function renderSlots(){
@@ -823,24 +917,136 @@ function renderTimeline(list){
 $("exBtn").onclick = () => { exKey = "elham"; angle = "face-front"; renderProgress(); };
 $("exBack").onclick = () => { exKey = null; angle = "face-front"; renderProgress(); };
 $("wipe").onclick = async () => {
-  if(!confirm("Delete all your check-in photos from this phone? This can't be undone.")) return;
-  await dbClear(); ls.set("fsm-done", []); checkins = []; refresh();
+  if(!confirm("Delete all your check-in photos from your account? This can't be undone.")) return;
+  try{ await cloudClear(); await localClear(); ls.set("fsm-done", []); checkins = []; refresh(); toast("All your photos are deleted."); }
+  catch(e){ console.error(e); toast("Something went wrong. Check your internet and try again.", 5000); }
 };
 
 /* =========================================================
    9. START
    ========================================================= */
-const qName = new URLSearchParams(location.search).get("name");
-if(qName) $("hiName").textContent = qName.trim().slice(0,30);
 $("showLines").addEventListener("change", draw);
 window.addEventListener("resize", draw);
 
 function refresh(){ renderStats(); renderSlots(); renderFaceMap(); renderProgress(); }
 ready.catch(e => { console.error(e); $("msg").textContent = "The face map couldn't load. Check your internet and refresh."; });
-dbAll().then(all => { checkins = (all||[]).sort((a,b)=>a.date<b.date?-1:1); refresh(); });
+/* ---------- account: sign up, log in, sharing choices ---------- */
+let mode = "signup";
+function setMode(m){
+  mode = m;
+  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $("nameWrap").hidden = $("privWrap").hidden = m !== "signup";
+  $("aForgot").hidden = m !== "login";
+  $("aBtn").textContent = m === "signup" ? "Create my account" : "Log in";
+  $("aPass").autocomplete = m === "signup" ? "new-password" : "current-password";
+  $("aErr").textContent = "";
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+const niceErr = e => {
+  const m = (e && e.message || "").toLowerCase();
+  if(m.includes("invalid login")) return "Wrong email or password. Try again, or tap Forgot your password.";
+  if(m.includes("already registered") || m.includes("already been registered")) return "You already have an account with this email. Tap Log in.";
+  if(m.includes("password")) return "Your password needs at least 8 characters.";
+  if(m.includes("email")) return "Please check your email address.";
+  return "Something went wrong. Check your internet and try again.";
+};
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim(), password = $("aPass").value, name = $("aName").value.trim();
+  if(mode === "signup"){
+    if(!name) return $("aErr").textContent = "Please write your first name.";
+    if(password.length < 8) return $("aErr").textContent = "Your password needs at least 8 characters.";
+    if(!$("aPriv").checked) return $("aErr").textContent = "Please accept the privacy page to continue.";
+  }
+  $("aBtn").disabled = true; $("aErr").textContent = "";
+  const r = mode === "signup"
+    ? await sb.auth.signUp({ email, password, options:{ data:{ name, privacy:"yes" }, emailRedirectTo: location.origin + "/bestie/" } })
+    : await sb.auth.signInWithPassword({ email, password });
+  $("aBtn").disabled = false;
+  if(r.error) return $("aErr").textContent = niceErr(r.error);
+  if(mode === "signup" && !r.data.session) $("aErr").textContent = "Almost there: check your email and tap the link to confirm your account.";
+};
+$("aForgot").onclick = async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim();
+  if(!email) return $("aErr").textContent = "Write your email above, then tap Forgot your password again.";
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/bestie/" });
+  $("aErr").textContent = error ? niceErr(error) : "Check your email: I sent you a link to choose a new password.";
+};
+$("logout").onclick = async () => { await sb.auth.signOut(); };
 
-// for testing only
-window.buddyTest = { addPhoto, dbAll };
+async function loadProfile(){
+  const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  profile = data || { name:(user.user_metadata||{}).name || "", share_review:false, consent_social:false, social_face:"hide" };
+  $("hiName").textContent = (profile.name || "beautiful").slice(0,30);
+  $("shReview").checked = !!profile.share_review;
+  $("shSocial").checked = !!profile.consent_social;
+  document.querySelector(`input[name=face][value=${profile.social_face === "show" ? "show" : "hide"}]`).checked = true;
+  $("faceChoice").hidden = !profile.consent_social;
+}
+async function saveSharing(changed){
+  if(changed === "social" && $("shSocial").checked) $("shReview").checked = true;   // she needs to see the photos to post them
+  if(changed === "review" && !$("shReview").checked) $("shSocial").checked = false;
+  $("faceChoice").hidden = !$("shSocial").checked;
+  const v = { share_review:$("shReview").checked, consent_social:$("shSocial").checked, social_face:document.querySelector("input[name=face]:checked").value };
+  $("shSaved").textContent = "Saving…";
+  const { error } = await sb.from("profiles").update(v).eq("id", user.id);
+  $("shSaved").textContent = error ? "Not saved. Check your internet and try again." : !v.share_review ? "Saved. Your photos are private: only you can see them."
+    : v.consent_social ? `Saved. Thank you! I can see your check-ins, and I may share your before and after${v.social_face === "hide" ? " with your eyes hidden" : ""}. xx Jaouhara`
+    : "Saved. I'll look at your check-ins myself. xx Jaouhara";
+}
+$("shReview").onchange = () => saveSharing("review");
+$("shSocial").onchange = () => saveSharing("social");
+document.querySelectorAll("input[name=face]").forEach(r => r.onchange = () => saveSharing("face"));
+
+// photos saved on this phone with the free version: move them into the account once
+async function moveLocal(){
+  const key = "fsm-moved-" + user.id;
+  if(ls.get(key, false)) return;
+  const local = (await localAll()) || [];
+  const todo = [];
+  for(const lc of local) for(const [slot, blob] of Object.entries(lc.photos || {})){
+    const cc = checkins.find(x => x.date === lc.date);
+    if(blob instanceof Blob && !(cc && cc.photos[slot])) todo.push([lc, slot, blob]);
+  }
+  if(todo.length){
+    toast(`Moving ${todo.length} photo${todo.length===1?"":"s"} from this phone to your account…`, 60000);
+    try{
+      for(const [lc, slot, blob] of todo){
+        let c = checkins.find(x => x.date === lc.date);
+        if(!c){ c = { date:lc.date, photos:{}, paths:{}, metrics:null }; checkins.push(c); checkins.sort((a,b)=>a.date<b.date?-1:1); }
+        if(slot === "face-front" && lc.metrics) c.metrics = lc.metrics;
+        c.photos[slot] = blob;
+        await cloudSave(c, slot, blob);
+      }
+      toast("Your photos from this phone are now in your account ✓");
+    }catch(e){ console.error(e); toast("Some photos couldn't be moved. They're still on this phone; we'll try again next time.", 5000); return; }
+  }
+  ls.set(key, true);
+}
+
+let shown;
+async function show(session){
+  const u = session && session.user;
+  if((u && u.id) === shown) return;
+  shown = u ? u.id : null; user = u || null;
+  $("authCard").hidden = !!u; $("app").hidden = !u; document.querySelector(".nav").hidden = !u;
+  if(!u){ checkins = []; setMode(mode); return; }
+  try{
+    await loadProfile();
+    checkins = await cloudAll();
+  }catch(e){ console.error(e); checkins = []; toast("Your photos couldn't load. Check your internet and refresh.", 6000); }
+  refresh();
+  await moveLocal(); refresh();
+}
+sb.auth.onAuthStateChange((ev, session) => {
+  if(ev === "PASSWORD_RECOVERY"){
+    const np = prompt("Choose a new password (at least 8 characters):");
+    if(np && np.length >= 8) sb.auth.updateUser({ password:np }).then(r => toast(r.error ? "Your password couldn't be changed. Try again." : "Your new password is saved ✓"));
+  }
+  setTimeout(() => show(session), 0);
+});
+sb.auth.getSession().then(({ data }) => show(data.session));
 </script>
 </body>
 </html>
