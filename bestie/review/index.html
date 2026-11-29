@@ -69,6 +69,11 @@
   .sent .seen{color:#3E7A4F;font-weight:700}
   .sent.her{background:var(--blush-soft);border-color:var(--blush)}
   .sent.her.unread{border-color:var(--rose)}
+  .goals-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--warm-white);border:1px solid var(--line);font-size:14px}
+  .goals-box b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500;margin-top:8px}
+  .goals-box b:first-child{margin-top:0}
+  .goals-box .g{display:inline-block;margin:6px 6px 0 0;padding:5px 10px;border-radius:999px;background:var(--blush-soft);color:var(--rose);font-weight:700;font-size:13px}
+  .goals-box .pg{display:inline-block;margin:6px 6px 0 0;padding:5px 10px;border-radius:999px;background:var(--white);border:1.5px solid var(--rose);color:var(--rose);font-weight:700;font-size:13px}
   .hide-eyes{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px}
   .hide-eyes input{accent-color:var(--rose);width:18px;height:18px}
   .sent p{margin:6px 0 0;overflow-wrap:anywhere}
@@ -145,6 +150,7 @@
       <p class="sub" id="dSub"></p>
       <div class="badges" id="dBadges"></div>
       <p class="sub"><button class="linkbtn" id="dPause"></button></p>
+      <div class="goals-box" id="dGoals"></div>
       <div class="tabs" id="dAngles"></div>
       <div class="pick"><label>Before<select id="dA"></select></label><label>After<select id="dB"></select></label></div>
       <div class="pair"><figure><img id="imA" alt=""><figcaption id="capA">Before</figcaption></figure><figure><img id="imB" alt=""><figcaption id="capB">After</figcaption></figure></div>
@@ -186,6 +192,7 @@
 </main>
 <footer>© 2026 The Face Sculpting Method</footer>
 
+<script src="../plan.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const sb = window.supabase.createClient("https://uhpdxvxludmrdoavbihx.supabase.co", "sb_publishable_XGjDNQ25cNhV02Pf-FenSQ_PIeNyAve");
@@ -225,7 +232,7 @@ sb.auth.getSession().then(({ data }) => show(data.session));
 
 /* ---------- data ---------- */
 async function load(){
-  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,paused,paused_at,created_at,updated_at").order("created_at", { ascending:false });
+  const { data:ps } = await sb.from("profiles").select("id,name,email,share_review,consent_social,social_face,paused,paused_at,created_at,updated_at,goals").order("created_at", { ascending:false });
   all = ps || [];
   members = all.slice();
   const ids = members.map(m => m.id);
@@ -289,6 +296,9 @@ async function openMember(id){
   const cs = consent[id];
   $("dSub").textContent = `${list.length} check-in${list.length===1?"":"s"}${list.length ? `, from ${fmt(list[0].date)} to ${fmt(list.at(-1).date)}` : ""}${cs ? ` · choices saved ${fmt(cs.at.slice(0,10))}` : ""}`;
   $("dBadges").innerHTML = badges(cur);
+  { const g = Array.isArray(cur.goals) ? cur.goals : [], lab = {}; FB_PLAN.GROUPS.forEach(x => x.items.forEach(([k,t]) => lab[k] = t));
+    $("dGoals").innerHTML = g.length ? `<b>She wants to improve</b>${g.map(k => `<span class="g">${esc(lab[k] || k)}</span>`).join("")}<b>Her programs</b>${FB_PLAN.build(g, false).map(p => `<span class="pg">${esc(p.name)}${p.soon ? " · soon" : ""}</span>`).join("")}`
+      : `<b>She wants to improve</b><span style="color:var(--grey)">She hasn't chosen yet.</span>`; }
   angle = SLOTS.find(([s]) => list.some(c => url(c, s)))?.[0] || "face-front";
   renderAngle(); renderNums(); renderTl();
   $("fbName").textContent = cur.name || "her"; $("fbText").value = ""; $("fbErr").textContent = ""; clearRec();

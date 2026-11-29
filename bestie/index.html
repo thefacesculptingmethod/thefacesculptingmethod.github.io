@@ -216,6 +216,13 @@
   .face-choice input{accent-color:var(--rose)}
   .saved{font-size:13px;color:var(--rose);min-height:1em;margin:10px 0 0}
   .msgs{border-color:var(--blush)}
+  .goal-grp{margin-top:14px}
+  .goal-grp b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);font-weight:500}
+  .goal-grp div{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+  .goal{font-size:14px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+  .goal.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
+  .goal.on::before{content:"✓ "}
+  .step .for{display:block;font-size:13px;color:var(--rose);margin-top:4px}
   .mtext{display:block;width:100%;margin-top:12px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white);resize:vertical;min-height:96px}
   .mtext:focus{outline:none;border-color:var(--blush)}
   .msg-item.me{background:var(--white);margin-left:28px}
@@ -349,21 +356,18 @@
       <p class="sub">0° means perfectly level. Small differences are normal: every face has a stronger side.</p>
       <div class="rows" id="rows"><div class="empty">Add your front face photo above to see your balance lines.</div></div>
 
-      <h3 style="margin-top:22px;font-size:18px">What bothers you most?</h3>
-      <div class="concerns">
-        <button class="on">Jowls &amp; lower face</button>
-        <button disabled>Nasolabial folds · soon</button>
-        <button disabled>Hooded eyes · soon</button>
-        <button disabled>Neck &amp; posture · soon</button>
-      </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="kicker">Your plan this week</div>
-    <h2 style="margin-top:6px">Lift the cheeks, <span class="pink">lift</span> the jawline.</h2>
-    <p class="sub">When the cheeks lift, the lower face lifts too. So we don't only work on the jowls: we work on what holds them.</p>
-    <div id="plan" style="margin-top:8px"></div>
+  <section class="card" id="myplan">
+    <div class="kicker">Your plan</div>
+    <h2 style="margin-top:6px">What would you like to <span class="pink">improve</span>?</h2>
+    <p class="sub">Choose as many as you want. Everything is connected, so I'll tell you which programs to follow.</p>
+    <div id="goals"></div>
+    <p class="saved" id="goalSaved"></p>
+    <h3 style="margin-top:22px;font-size:20px">Your programs 💗</h3>
+    <div id="plan" style="margin-top:4px"></div>
+    <a class="btn" href="https://community.thefacesculptingmethod.com" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none">Open my programs in the community</a>
     <div class="motivation">
       <div class="kicker">A note from Jaouhara</div>
       <p id="motivation">Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change.</p>
@@ -455,6 +459,7 @@
   </div>
 </div>
 
+<script src="plan.js"></script>
 <script type="module">
 import { FilesetResolver, FaceLandmarker, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
@@ -761,23 +766,37 @@ function renderRows(m){
   }).join("");
 }
 
-// Jaouhara's rule for JOWLS (test rule; program videos to be linked)
+// Jaouhara's rules (plan.js): what she wants to improve + her photo → which programs
+let goals = [], planM = null;
+function renderGoals(){
+  $("goals").innerHTML = FB_PLAN.GROUPS.map(g => `<div class="goal-grp"><b>${g.title}</b><div>${g.items.map(([k,t]) => `<button class="goal${goals.includes(k) ? " on" : ""}" data-g="${k}" type="button">${t}</button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+    const k = b.dataset.g; goals = goals.includes(k) ? goals.filter(x => x !== k) : [...goals, k];
+    b.classList.toggle("on", goals.includes(k)); renderPlan(planM); saveGoals();
+  });
+}
+let goalT;
+function saveGoals(){
+  clearTimeout(goalT); $("goalSaved").textContent = "";
+  goalT = setTimeout(async () => {
+    if(!user) return;
+    const { error } = await sb.from("profiles").update({ goals }).eq("id", user.id);
+    $("goalSaved").textContent = error ? "Not saved. Check your internet and try again." : "Saved ✓";
+  }, 700);
+}
 function renderPlan(m){
+  planM = m;
+  const tilt = !!(m && ((m.head !== undefined && Math.abs(m.head) >= 3) || (m.shoulders !== undefined && Math.abs(m.shoulders) >= 3)));
   const heavy = m && Math.abs(m.lower)>=3 ? (m.lower>0?"left":"right") : null;
   const jawSide = m && Math.abs(m.jaw)>=1.5 ? sideWord(m.jaw) : null;
   const extra = heavy || jawSide;
-  const shoulder = m && m.shoulders!==undefined && Math.abs(m.shoulders)>=1.5 ? sideWord(m.shoulders) : null;
-  const steps = [
-    { t:"Cheek lift", m:"Zygomatic muscles · 3 minutes", p:"Lifted cheeks carry the lower face up with them. This is where the jawline starts.", v:"Program video: Cheek lift" },
-    { t:"Masseter release", m:"Jaw muscle · 3 minutes", p:"A tight masseter pulls the lower face down and widens the jaw. Release it so the lift can hold.", v:"Program video: Masseter release", side: extra ? `Your ${extra} side needs a little more: do 2 extra rounds there.` : null },
-    { t:"Jawline & neck drainage", m:"Lymphatic flow · 2 minutes", p:"Clear the puffiness under the jaw so the new contour shows.", v:"Program video: Jawline drainage" },
-    { t:"Posture check", m:"Neck & shoulders · 2 minutes", p: shoulder ? `Your ${shoulder} shoulder sits lower. Your face sits on your neck and shoulders, so we balance them too.` : "Your face sits on your neck and shoulders. A long neck keeps the jawline sharp.", v:"Program video: Neck & posture" },
-  ];
-  $("plan").innerHTML = steps.map((s,i)=>`
+  const steps = FB_PLAN.build(goals, tilt);
+  $("plan").innerHTML = steps.map((s,i) => `
     <div class="step"><div class="num">${i+1}</div><div>
-      <h3>${s.t}</h3><p><b style="color:var(--ink);font-weight:500">${s.m}.</b> ${s.p}</p>
-      <span class="vid">${s.v}</span>${s.side?`<br><span class="side">${s.side}</span>`:""}
-    </div></div>`).join("");
+      <h3>${esc(s.name)}</h3>${s.soon ? `<span class="for" style="margin-top:0">${esc(s.soon)}</span>` : ""}<p>${esc(s.why)}</p>${s.inside ? `<p style="font-size:13.5px"><b style="color:var(--ink);font-weight:500">Inside:</b> ${esc(s.inside)}</p>` : ""}
+      ${s.for.length ? `<span class="for">For: ${esc(s.for.join(", "))}</span>` : ""}
+      ${extra && (s.key === "lower" || s.key === "jaw") ? `<span class="side">Your ${extra} side needs a little more: do 2 extra rounds there.</span>` : ""}
+    </div></div>`).join("") + (steps.length === 1 ? `<p class="sub">Choose what you'd like to improve above, and I'll add your programs here.</p>` : "");
   if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change."; return; }
   const fk = ["brows","eyes","cheeks","lips","jaw"];
   const worst = fk.reduce((a,k)=>Math.abs(m[k])>Math.abs(m[a])?k:a, fk[0]), wv = Math.abs(m[worst]), label = MET[worst].toLowerCase();
@@ -1030,6 +1049,7 @@ async function loadProfile(){
   const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
   profile = data || { name:(user.user_metadata||{}).name || "", share_review:false, consent_social:false, social_face:"hide" };
   $("hiName").textContent = (profile.name || "beautiful").slice(0,30);
+  goals = Array.isArray(profile.goals) ? profile.goals : []; renderGoals(); renderPlan(planM);
 }
 // photos saved on this phone with the free version: move them into the account once
 async function moveLocal(){
