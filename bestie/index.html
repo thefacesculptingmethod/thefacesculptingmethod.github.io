@@ -223,6 +223,8 @@
   .goal.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
   .goal.on::before{content:"✓ "}
   .step .for{display:block;font-size:13px;color:var(--rose);margin-top:4px}
+  .step p.why{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--warm-white);color:var(--ink);font-size:14px}
+  .step p.why b{color:var(--rose);font-weight:700}
   .mtext{display:block;width:100%;margin-top:12px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white);resize:vertical;min-height:96px}
   .mtext:focus{outline:none;border-color:var(--blush)}
   .msg-item.me{background:var(--white);margin-left:28px}
@@ -793,9 +795,10 @@ function renderPlan(m){
   const steps = FB_PLAN.build(goals, tilt);
   $("plan").innerHTML = steps.map((s,i) => `
     <div class="step"><div class="num">${i+1}</div><div>
-      <h3>${esc(s.name)}</h3>${s.soon ? `<span class="for" style="margin-top:0">${esc(s.soon)}</span>` : ""}<p>${esc(s.why)}</p>${s.inside ? `<p style="font-size:13.5px"><b style="color:var(--ink);font-weight:500">Inside:</b> ${esc(s.inside)}</p>` : ""}
-      ${s.for.length ? `<span class="for">For: ${esc(s.for.join(", "))}</span>` : ""}
-      ${extra && (s.key === "lower" || s.key === "jaw") ? `<span class="side">Your ${extra} side needs a little more: do 2 extra rounds there.</span>` : ""}
+      <h3>${esc(s.name)}</h3>${s.soon ? `<span class="for" style="margin-top:0">${esc(s.soon)}</span>` : ""}
+      <p style="font-size:13.5px">${esc(s.inside)}</p>
+      ${s.reasons.map(r => `<p class="why"><b>For your ${esc(r.for.charAt(0).toLowerCase() + r.for.slice(1))}:</b> ${esc(r.why)}</p>`).join("")}
+      ${extra && (s.key === "lower") ? `<span class="side">Your ${extra} side needs a little more: do 2 extra rounds there.</span>` : ""}
     </div></div>`).join("") + (steps.length === 1 ? `<p class="sub">Choose what you'd like to improve above, and I'll add your programs here.</p>` : "");
   if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change."; return; }
   const fk = ["brows","eyes","cheeks","lips","jaw"];

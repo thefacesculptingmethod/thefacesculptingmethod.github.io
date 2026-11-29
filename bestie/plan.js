@@ -1,104 +1,146 @@
 /* =====================================================================
-   Jaouhara, your Face Bestie: WHAT TO IMPROVE → WHICH PROGRAMS
-   Jaouhara's rules. To rename a program or add a new one, change PROGRAMS.
+   Jaouhara, your Face Bestie: WHAT SHE WANTS TO IMPROVE → WHICH PROGRAMS, AND WHY
+   Jaouhara's rules, in her voice. Program list: brand-kit/face-bestie/programs.md
+   To rename a program: change PROGRAMS. To change a reason: change the text in GROUPS.
    ===================================================================== */
+(function () {
+const PROGRAMS = {
+  daily:    "Your Daily Practice · Today's Practice",
+  full:     "The 28 Days Full Face Lift Challenge",
+  lower:    "The Lower Face Lift Challenge",
+  neck:     "The No-Surgery Neck Lift Challenge",
+  eyes:     "The Eye Rejuvenation Challenge",
+  posture:  "Full Body Posture Fix Challenge",
+  forehead: "No Botox Forehead Lift Challenge",
+  midface:  "The Midface & Smile Lines Lift Challenge",
+  bust:     "The Bombshell Bust Challenge",
+  hands:    "The Velvet Hands Challenge",
+};
+const SOON = { bust: "Coming January 2027", hands: "Coming January 2027" };
+const INSIDE = {
+  daily:    "7 sessions a week that work your posture, your neck and your face, so you don't have to overthink it. Do it every day.",
+  full:     "Full face, neck and posture: scalp, temples, forehead, eyes, midface, lower face and neck, with facial osteotherapy, intraoral work, posture, breathing, one lymphatic drainage and one blood flow session.",
+  lower:    "Mouth corners, chin and jawline, with tongue placement, tongue exercises and intraoral techniques.",
+  neck:     "Front, sides and back of the neck, collarbones, neck hump and jawline, with chest opening and rounded-shoulder work.",
+  eyes:     "Upper eyelids, brows and outer corners of the eyes, with temple, scalp and forehead practices.",
+  posture:  "From your feet to your head: hips, pelvis, rib cage, chest, shoulders, upper back, neck and head position, with breathing.",
+  forehead: "Forehead lines and 11 lines, with cranial osteotherapy, scalp practices and letting go of frowning habits.",
+  midface:  "Cheeks, cheekbones, smile lines and the area around the lips, with maxilla work and intraoral techniques.",
+  bust:     "A fuller, more lifted bust and a smoother décolleté.",
+  hands:    "Soft, supple, smoother-looking hands.",
+};
+
+// shared reasons (Jaouhara's "everything is connected" explanations)
+const W = {
+  platysma: "Everything is connected: the platysma, a thin muscle, goes from your chest and neck up to your jawline and lower face. When it's tight, it pulls your lower face down.",
+  headForward: "When your head goes forward, the front of your neck shortens and pulls your lower face down. Your face sits on your posture.",
+  masseter: "When you smile or clench your teeth, the masseter (your jaw muscle) shortens and gets tense. It's connected to the eye muscle and to the temples, so it pulls them down.",
+  foreheadEyes: "Sometimes the eyes look droopy because the forehead muscles are tense and press down on them.",
+  heavyEyesForehead: "When your eyes feel heavy, your forehead lifts them all day without you noticing. That's how forehead lines form.",
+  drainage: "Your face drains down through your neck. When your neck and collarbones are tight, puffiness and shadows stay.",
+  tilt: "When your head tilts, one side of your face works harder than the other.",
+  tongue: "Your tongue position supports your upper jaw, cheeks and chin. Tongue placement is part of this challenge.",
+  oneSide: "Chewing on one side makes one jaw muscle stronger and tighter than the other.",
+  underEye: "Your under-eye sits on your cheekbone and upper jaw: when the midface lifts, the under-eye smooths and fills.",
+  liftCheeks: "We lift your cheeks and work the maxilla, the bone your cheeks sit on.",
+};
+
+// key: [label, [[program, why], ...]]
+const GROUPS = [
+  { title: "Forehead & brows", items: {
+    "forehead-lines": ["Forehead lines", [["forehead", "Your forehead lines come from a forehead muscle that works too much. We release it, and the scalp it's attached to."], ["eyes", W.heavyEyesForehead]]],
+    "frown-lines":    ["11 lines (between the brows)", [["forehead", "The 11 lines come from small muscles between your brows that frown without you knowing. We release them and let go of the habit."], ["eyes", "Squinting tightens the same muscles, so we relax the eye area too."]]],
+    "low-brows":      ["Droopy or heavy brows", [["forehead", "Heavy brows often come from tension in the forehead and scalp that pulls them down."], ["eyes", "Your brows and upper eyelids move together: when one lifts, the other lifts."]]],
+    "uneven-brows":   ["Uneven brows", [["forehead", "One side of your forehead works harder than the other. We balance both sides."], ["posture", W.tilt]]],
+    "tense-forehead": ["Tense forehead or headaches", [["forehead", "Cranial osteotherapy and scalp practices release the tension that holds your forehead."], ["posture", "Forehead tension is often connected to the back of your neck and the way you hold your head."]]],
+    "brow-raising":   ["Eyebrow raising habit", [["forehead", "We become aware of the habit so your forehead can rest."], ["eyes", W.heavyEyesForehead]]],
+    "temples":        ["Hollow or tense temples", [["eyes", "Temple practices are part of the eye program, because your temples hold the outer corners of your eyes."], ["midface", W.masseter]]],
+  }},
+  { title: "Eyes", items: {
+    "hooded":         ["Hooded eyelids", [["eyes", "We work your upper eyelids and brows directly."], ["forehead", W.foreheadEyes]]],
+    "heavy-eyes":     ["Droopy or tired eyes", [["eyes", "We lift your upper eyelids and the outer corners of your eyes."], ["forehead", W.foreheadEyes]]],
+    "bags":           ["Under-eye bags or puffy eyes", [["eyes", "We drain and tone the area around your eyes."], ["neck", W.drainage], ["full", "It includes a lymphatic drainage session, so the puffiness can leave."]]],
+    "dark-circles":   ["Dark circles", [["eyes", "We bring blood flow back around your eyes."], ["neck", W.drainage]]],
+    "crows-feet":     ["Crow's feet", [["eyes", "Crow's feet mean the eye muscle is tense. We release it."], ["midface", W.masseter + " That's why crow's feet show when you smile."], ["forehead", W.foreheadEyes]]],
+    "under-eye-lines":["Lines under the eyes", [["eyes", "We release the muscle around your eyes and smooth the area."], ["midface", W.underEye]]],
+    "hollow-eyes":    ["Hollow under the eyes", [["eyes", "We bring blood flow and tone back under your eyes."], ["midface", W.underEye]]],
+    "outer-corners":  ["Droopy outer corners", [["eyes", "We work the outer corners of your eyes and your temples."], ["midface", W.masseter], ["forehead", W.foreheadEyes]]],
+    "uneven-eyes":    ["Uneven eyes", [["eyes", "We balance both eyes."], ["posture", W.tilt]]],
+    "squinting":      ["Squinting habit", [["eyes", "We relax the eye muscle that squints."], ["forehead", "Squinting and frowning go together, so we release your forehead too."]]],
+  }},
+  { title: "Cheeks & midface", items: {
+    "flat-cheeks":    ["Flat cheeks", [["midface", W.liftCheeks]]],
+    "sagging-cheeks": ["Sagging cheeks", [["midface", W.liftCheeks], ["neck", W.platysma]]],
+    "hollow-cheeks":  ["Hollow cheeks", [["midface", "We bring tone and volume back to your midface."], ["full", "It includes a blood flow session to wake up your skin and muscles."]]],
+    "naso":           ["Nasolabial folds (smile lines)", [["midface", "Your folds deepen when your cheeks drop and the area around your upper jaw is tight. We lift and release, also from the inside."], ["lower", W.tongue]]],
+    "uneven-cheeks":  ["Uneven cheeks", [["midface", "We balance both sides of your midface."], ["lower", W.oneSide]]],
+  }},
+  { title: "Mouth & lips", items: {
+    "mouth-corners":  ["Down-turned mouth corners", [["lower", "We release the small muscles that pull your mouth corners down."], ["neck", W.platysma]]],
+    "marionette":     ["Marionette lines", [["lower", "We work your mouth corners, chin and jawline, also from the inside."], ["neck", W.platysma], ["posture", W.headForward]]],
+    "lip-lines":      ["Lines around the lips", [["midface", "We work the area around your lips and release it from the inside."]]],
+    "thin-lips":      ["Thinner lips", [["midface", "We bring blood flow and tone back to the area around your lips."]]],
+    "uneven-smile":   ["Uneven smile", [["midface", "We balance both sides of your smile."], ["lower", "One tighter jaw muscle can pull your smile to one side."]]],
+  }},
+  { title: "Jaw, chin & lower face", items: {
+    "jowls":          ["Jowls", [["lower", "We lift your jawline and the area around your mouth."], ["neck", W.platysma], ["posture", W.headForward]]],
+    "lower-sagging":  ["Sagging lower face", [["lower", "We lift your jawline and the area around your mouth."], ["neck", W.platysma], ["posture", W.headForward]]],
+    "jawline":        ["Undefined jawline", [["lower", "We define your jawline, with tongue placement and intraoral work."], ["neck", W.platysma]]],
+    "double-chin":    ["Double chin", [["lower", W.tongue], ["neck", "We work the front of your neck and the area under your chin."], ["posture", "A double chin shows more when your head goes forward."]]],
+    "clenching":      ["Jaw clenching or teeth grinding", [["lower", "We release your jaw, also from the inside of the mouth."], ["midface", W.masseter], ["neck", "Your jaw and your neck share muscles: freeing the neck frees the jaw."]]],
+    "wide-jaw":       ["Wide or square jaw", [["lower", "A wide jaw often comes from a tense masseter. We release it."], ["midface", W.masseter]]],
+    "weak-chin":      ["Weak chin", [["lower", W.tongue], ["posture", "Your chin follows your head: when your head goes forward, your chin goes back."]]],
+  }},
+  { title: "Neck", items: {
+    "neck-lines":     ["Neck lines (tech neck)", [["neck", "We work the front and sides of your neck."], ["posture", "Neck lines deepen when your head goes forward over your phone."]]],
+    "neck-skin":      ["Sagging neck skin", [["neck", "We tone the front of your neck, down to the collarbones."], ["posture", W.headForward]]],
+    "neck-bands":     ["Neck bands", [["neck", "Neck bands are a tense platysma. We release it."], ["lower", W.platysma]]],
+    "neck-tension":   ["Neck tension or stiffness", [["neck", "We stretch and release the front, sides and back of your neck."], ["posture", "Your neck carries your head all day: when your posture changes, your neck can let go."]]],
+    "neck-hump":      ["Neck hump", [["posture", "The neck hump comes from your head going forward and your upper back rounding. We fix it from your feet up."], ["neck", "We work the back of your neck and the neck hump area."]]],
+  }},
+  { title: "Shoulders & upper posture", items: {
+    "forward-head":   ["Head forward", [["posture", "We bring your head back above your shoulders, from your feet up."], ["neck", W.headForward]]],
+    "rounded-shoulders": ["Rounded shoulders", [["posture", "We open your chest and bring your shoulders back."], ["neck", "Rounded shoulders pull your neck forward: we open your chest and free your neck."]]],
+    "uneven-shoulders": ["Uneven shoulders", [["posture", "Uneven shoulders often start lower, in your pelvis and feet. We work from your feet up."]]],
+    "shoulder-tension": ["Shoulder tension", [["posture", "We release your shoulders and shoulder blades."], ["neck", "Your shoulders and your neck are connected: tense shoulders keep your neck tight."]]],
+    "tight-chest":    ["Tight or closed chest", [["posture", "We open your chest and rib cage."], ["neck", "A closed chest pulls on the front of your neck and your jawline."]]],
+    "upper-back":     ["Upper back tension", [["posture", "We release your upper back and shoulder blades."]]],
+    "breathing":      ["Shallow breathing", [["posture", "Diaphragmatic breathing is part of this challenge: breathing well changes your posture."], ["full", "It includes diaphragmatic breathing too."]]],
+  }},
+  { title: "Chest & décolleté", items: {
+    "chest-wrinkles": ["Chest wrinkles (décolleté)", [["bust", "Your décolleté has its own program."], ["neck", "The neck program works down to your collarbones and upper chest."]]],
+    "bust-lift":      ["Bust lift", [["bust", "Your bust has its own program."], ["posture", "An open chest and shoulders back lift your bust too."]]],
+  }},
+  { title: "Hands", items: {
+    "hands-older":    ["Older-looking hands", [["hands", "Your hands have their own program."]]],
+    "hands-dry":      ["Dry or rough hands", [["hands", "Your hands have their own program."]]],
+  }},
+  { title: "Whole face", items: {
+    "overall-sagging":["Overall sagging", [["full", "We work your whole face, from your scalp to your neck."], ["neck", W.platysma], ["posture", "Your face sits on your neck and your posture."]]],
+    "puffy":          ["Puffy face in the morning", [["full", "It includes a lymphatic drainage session, so the puffiness can leave."], ["neck", W.drainage]]],
+    "dull":           ["Dull or tired-looking face", [["full", "It includes a blood flow session to wake up your face."]]],
+    "face-tension":   ["Face tension or stress", [["full", "Facial osteotherapy and breathing release the tension in your whole face."], ["posture", "Breathing well and an open chest calm the tension in your face."]]],
+    "asymmetry":      ["Face asymmetry (one side lower)", [["full", "We work both sides of your whole face."], ["posture", W.tilt], ["lower", W.oneSide]]],
+  }},
+];
+
+const PHOTO = [["posture", "Your photo shows your head or shoulders tilting. " + W.tilt], ["neck", "Your neck holds your head: when it's balanced, your face is too."]];
+
 window.FB_PLAN = {
-
-  // program names exactly as in the community (key: name)
-  PROGRAMS: {
-    daily:    "Your daily practice (7 sessions a week)",
-    full:     "The 28 Days Full Face Lift Challenge",
-    lower:    "The Lower Face Lift Challenge",
-    neck:     "The No-Surgery Neck Lift Challenge",
-    eyes:     "The Eye Rejuvenation Challenge",
-    posture:  "Full Body Posture Fix Challenge",
-    forehead: "No Botox Forehead Lift Challenge",
-    midface:  "The Midface & Smile Lines Lift Challenge",
-    bust:     "The Bombshell Bust Challenge",
-    hands:    "The Velvet Hands Challenge",
-  },
-
-  // what's inside each program (shown under the name)
-  INSIDE: {
-    full:     "Full face, neck and posture: scalp, temples, forehead, eyes, midface, lower face and neck, with facial osteotherapy, intraoral work, posture and breathing.",
-    lower:    "Mouth corners, chin and jawline, with tongue placement, tongue exercises and intraoral techniques.",
-    neck:     "Front, sides and back of the neck, collarbones, neck hump and jawline, with chest opening and rounded-shoulder work.",
-    eyes:     "Upper eyelids, brows and outer corners of the eyes, with temple, scalp and forehead practices.",
-    posture:  "From your feet to your head: hips, pelvis, rib cage, chest, shoulders, upper back, neck and head position, with breathing.",
-    forehead: "Forehead lines and 11 lines, with cranial osteotherapy, scalp practices and letting go of frowning habits.",
-    midface:  "Cheeks, cheekbones, smile lines and the area around the lips, with maxilla work and intraoral techniques.",
-    bust:     "A fuller, more lifted bust and a smoother décolleté.",
-    hands:    "Soft, supple, smoother-looking hands.",
-  },
-
-  // programs not open yet: shown with this note
-  SOON: { bust: "Coming January 2027", hands: "Coming January 2027" },
-
-  // what members can choose (as many as they want)
-  GROUPS: [
-    { title: "Forehead & brows", items: [
-      ["forehead-lines", "Forehead lines"], ["frown-lines", "11 lines (frown lines)"], ["low-brows", "Droopy or low brows"], ["uneven-brows", "Uneven brows"] ] },
-    { title: "Eyes", items: [
-      ["hooded", "Hooded eyelids"], ["bags", "Under-eye bags or puffiness"], ["dark-circles", "Dark circles"], ["crows-feet", "Crow's feet"], ["hollow-eyes", "Hollow under the eyes"], ["uneven-eyes", "Uneven eyes"] ] },
-    { title: "Cheeks & mid face", items: [
-      ["flat-cheeks", "Flat or sagging cheeks"], ["naso", "Nasolabial folds"], ["puffy", "Puffy face in the morning"], ["uneven-cheeks", "Uneven cheeks"] ] },
-    { title: "Mouth & lower face", items: [
-      ["jowls", "Jowls"], ["marionette", "Marionette lines"], ["mouth-corners", "Down-turned mouth corners"], ["lip-lines", "Lines around the lips"], ["lower-sagging", "Sagging lower face"] ] },
-    { title: "Jaw & chin", items: [
-      ["jawline", "Undefined jawline"], ["double-chin", "Double chin"], ["clenching", "Jaw clenching or tension"], ["asymmetry", "Face asymmetry (one side lower)"] ] },
-    { title: "Neck", items: [
-      ["neck-lines", "Neck lines (tech neck)"], ["neck-skin", "Sagging neck skin"], ["neck-tension", "Neck tension or stiffness"] ] },
-    { title: "Shoulders & upper posture", items: [
-      ["forward-head", "Head forward"], ["neck-hump", "Neck hump"], ["rounded-shoulders", "Rounded shoulders"], ["uneven-shoulders", "Uneven shoulders"], ["shoulder-tension", "Shoulder tension"], ["tight-chest", "Tight or closed chest"] ] },
-    { title: "Chest & décolleté", items: [
-      ["chest-wrinkles", "Chest wrinkles (décolleté)"], ["bust-lift", "A fuller, more lifted bust"] ] },
-    { title: "Hands", items: [
-      ["hands", "Hands that look older or dry"] ] },
-    { title: "Whole face", items: [
-      ["overall-sagging", "Overall sagging"], ["face-tension", "Face tension or stress"], ["expression-habits", "Frowning or squinting habits"] ] },
-  ],
-
-  // the daily practice is for everyone
-  DAILY_WHY: "Every day, 10 minutes. The 7 weekly sessions work your posture, neck and face, so you don't have to overthink it.",
-
-  // Jaouhara's rules: if she chose one of these → these programs, and why (in Jaouhara's voice)
-  RULES: [
-    { when: ["jowls", "marionette", "mouth-corners", "lower-sagging"], programs: ["lower", "neck", "posture"],
-      why: "The pull on your lower face often comes from your neck, chest and shoulders, so we work all of them." },
-    { when: ["hooded", "bags", "dark-circles", "crows-feet", "hollow-eyes", "uneven-eyes", "low-brows"], programs: ["eyes", "forehead"],
-      why: "Your eyes and your forehead work together: when the forehead releases, the eye area opens and lifts." },
-    { when: ["neck-lines", "neck-skin", "neck-tension", "forward-head", "neck-hump", "rounded-shoulders", "uneven-shoulders", "shoulder-tension", "tight-chest"], programs: ["posture", "neck"],
-      why: "Everything is connected: your neck and shoulders depend on your posture and your chest." },
-    // the rules below are suggestions, to confirm with Jaouhara
-    { when: ["forehead-lines", "frown-lines", "uneven-brows", "expression-habits"], programs: ["forehead"],
-      why: "We release the forehead so it stops pulling and creasing." },
-    { when: ["naso", "flat-cheeks", "uneven-cheeks", "lip-lines"], programs: ["midface"],
-      why: "When the cheeks and the upper jaw lift, the smile lines and the lines around the lips soften." },
-    { when: ["double-chin", "jawline", "clenching"], programs: ["lower", "neck"],
-      why: "A defined jawline and chin start with a relaxed jaw and a free neck." },
-    { when: ["overall-sagging", "puffy", "face-tension", "asymmetry"], programs: ["full", "neck", "posture"],
-      why: "We work the whole face and free what holds it: your neck and posture." },
-    { when: ["chest-wrinkles", "bust-lift"], programs: ["bust"],
-      why: "Your bust and décolleté have their own program." },
-    { when: ["hands"], programs: ["hands"],
-      why: "Soft, smoother-looking hands have their own program." },
-  ],
-
-  // from her photos: a clear head or shoulder tilt adds the posture programs
-  PHOTO_RULE: { programs: ["posture", "neck"],
-    why: "Your photo shows your head or shoulders tilting, and your face sits on them." },
-
-  // build the plan: [{ key, name, why, for:[labels] }]
+  PROGRAMS, SOON, INSIDE,
+  GROUPS: GROUPS.map(g => ({ title: g.title, items: Object.entries(g.items).map(([k, v]) => [k, v[0]]) })),
+  label(k) { for (const g of GROUPS) if (g.items[k]) return g.items[k][0]; return k; },
+  // → [{ key, name, soon, inside, reasons:[{ for, why }] }], daily practice first
   build(goals, photoTilt) {
-    const label = {}; this.GROUPS.forEach(g => g.items.forEach(([k, t]) => label[k] = t));
-    const out = [{ key: "daily", name: this.PROGRAMS.daily, why: this.DAILY_WHY, for: [] }], seen = { daily: out[0] };
-    const add = (keys, why, forLabels) => keys.forEach(k => {
-      if (!this.PROGRAMS[k]) return;
-      if (seen[k]) { forLabels.forEach(f => seen[k].for.includes(f) || seen[k].for.push(f)); return; }
-      seen[k] = { key: k, name: this.PROGRAMS[k], soon: this.SOON[k] || "", inside: this.INSIDE[k] || "", why, for: forLabels.slice() }; out.push(seen[k]);
-    });
-    this.RULES.forEach(r => { const hit = r.when.filter(w => (goals || []).includes(w)); if (hit.length) add(r.programs, r.why, hit.map(h => label[h])); });
-    if (photoTilt) add(this.PHOTO_RULE.programs, this.PHOTO_RULE.why, ["your photo"]);
+    const out = [{ key: "daily", name: PROGRAMS.daily, soon: "", inside: INSIDE.daily, reasons: [] }], seen = { daily: out[0] };
+    const add = (prog, forLabel, why) => {
+      if (!PROGRAMS[prog]) return;
+      if (!seen[prog]) { seen[prog] = { key: prog, name: PROGRAMS[prog], soon: SOON[prog] || "", inside: INSIDE[prog] || "", reasons: [] }; out.push(seen[prog]); }
+      seen[prog].reasons.push({ for: forLabel, why });
+    };
+    (goals || []).forEach(k => { for (const g of GROUPS) if (g.items[k]) g.items[k][1].forEach(([p, why]) => add(p, g.items[k][0], why)); });
+    if (photoTilt) PHOTO.forEach(([p, why]) => add(p, "head or shoulder tilt (on your photo)", why));
     return out;
   },
 };
+})();
