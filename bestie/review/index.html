@@ -297,7 +297,7 @@ async function openMember(id){
   $("dSub").textContent = `${list.length} check-in${list.length===1?"":"s"}${list.length ? `, from ${fmt(list[0].date)} to ${fmt(list.at(-1).date)}` : ""}${cs ? ` · choices saved ${fmt(cs.at.slice(0,10))}` : ""}`;
   $("dBadges").innerHTML = badges(cur);
   { const g = Array.isArray(cur.goals) ? cur.goals : [], lab = {}; FB_PLAN.GROUPS.forEach(x => x.items.forEach(([k,t]) => lab[k] = t)); /* labels */
-    $("dGoals").innerHTML = g.length ? `<b>She wants to improve</b>${g.map(k => `<span class="g">${esc(lab[k] || k)}</span>`).join("")}<b>Her programs</b>${FB_PLAN.build(g, false).map(p => `<span class="pg">${esc(p.name)}${p.soon ? " · soon" : ""}</span>`).join("")}`
+    $("dGoals").innerHTML = g.length ? `<b>She wants to improve</b>${g.map(k => `<span class="g">${esc(lab[k] || k)}</span>`).join("")}<b>Her programs (after the 4 for everyone)</b>${FB_PLAN.build(g, false).filter(p => !p.found).map(p => `<span class="pg">${esc(p.name)}${p.soon ? " · soon" : ""}</span>`).join("")}`
       : `<b>She wants to improve</b><span style="color:var(--grey)">She hasn't chosen yet.</span>`; }
   angle = SLOTS.find(([s]) => list.some(c => url(c, s)))?.[0] || "face-front";
   renderAngle(); renderNums(); renderTl();

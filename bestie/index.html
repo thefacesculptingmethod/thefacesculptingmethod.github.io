@@ -223,6 +223,8 @@
   .goal.on{border-color:var(--rose);background:var(--blush-soft);color:var(--rose);font-weight:700}
   .goal.on::before{content:"✓ "}
   .step .for{display:block;font-size:13px;color:var(--rose);margin-top:4px}
+  .found-intro{margin-top:8px;padding:14px 16px;border-radius:14px;background:var(--blush-soft);font-size:14.5px;color:var(--ink)}
+  .found-intro b{display:block;font-family:var(--serif);font-size:18px;color:var(--rose);margin-bottom:4px}
   .step p.why{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--warm-white);color:var(--ink);font-size:14px}
   .step p.why b{color:var(--rose);font-weight:700}
   .mtext{display:block;width:100%;margin-top:12px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--warm-white);resize:vertical;min-height:96px}
@@ -793,13 +795,18 @@ function renderPlan(m){
   const jawSide = m && Math.abs(m.jaw)>=1.5 ? sideWord(m.jaw) : null;
   const extra = heavy || jawSide;
   const steps = FB_PLAN.build(goals, tilt);
-  $("plan").innerHTML = steps.map((s,i) => `
+  const card = (s,i) => `
     <div class="step"><div class="num">${i+1}</div><div>
       <h3>${esc(s.name)}</h3>${s.soon ? `<span class="for" style="margin-top:0">${esc(s.soon)}</span>` : ""}
       <p style="font-size:13.5px">${esc(s.inside)}</p>
       ${s.reasons.map(r => `<p class="why"><b>For your ${esc(r.for.charAt(0).toLowerCase() + r.for.slice(1))}:</b> ${esc(r.why)}</p>`).join("")}
       ${extra && (s.key === "lower") ? `<span class="side">Your ${extra} side needs a little more: do 2 extra rounds there.</span>` : ""}
-    </div></div>`).join("") + (steps.length === 1 ? `<p class="sub">Choose what you'd like to improve above, and I'll add your programs here.</p>` : "");
+    </div></div>`;
+  const found = steps.filter(s => s.found), spec = steps.filter(s => !s.found);
+  $("plan").innerHTML = `<div class="found-intro"><b>For everyone, first 💗</b>${esc(FB_PLAN.FOUNDATION_INTRO)}</div>`
+    + found.map(card).join("")
+    + (spec.length ? `<div class="found-intro" style="margin-top:18px"><b>Then, for what you want to improve</b>Add these once your face and posture are balanced.</div>` + spec.map((s,i) => card(s, i + found.length)).join("")
+                   : `<p class="sub">Choose what you'd like to improve above, and I'll add your programs here.</p>`);
   if(!m){ $("motivation").textContent = "Your Day 1 photo is the most important one. In a few weeks, you'll be so glad you took it. I can't wait to see your change."; return; }
   const fk = ["brows","eyes","cheeks","lips","jaw"];
   const worst = fk.reduce((a,k)=>Math.abs(m[k])>Math.abs(m[a])?k:a, fk[0]), wv = Math.abs(m[worst]), label = MET[worst].toLowerCase();
