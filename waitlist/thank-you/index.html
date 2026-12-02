@@ -172,7 +172,7 @@
         <div class="ph" data-until="2026-12-31T20:59:59Z"><span class="ph-tag">Everyone</span><span class="ph-when">December 24 – 31</span><h3>Public launch</h3><p>Doors open to everyone, at a higher price.</p></div>
         <div class="ph"><span class="ph-tag">Doors close</span><span class="ph-when">January 1</span><h3>Enrollment closes</h3><p>Doors close to new members.</p></div>
       </div>
-      <script>/* mark the current phase */(function(){var t=Date.now(),done=false;document.querySelectorAll('.phases .ph').forEach(function(c){var u=c.getAttribute('data-until');c.classList.remove('now','past');if(done)return;if(!u||t<=Date.parse(u)){c.classList.add('now');done=true}else c.classList.add('past')})})();</script>
+      <script>/* mark the current phase */(function(){var t=Date.now();document.querySelectorAll('.phases').forEach(function(g){var done=false;g.querySelectorAll('.ph').forEach(function(c){var u=c.getAttribute('data-until');c.classList.remove('now','past');if(done)return;if(!u||t<=Date.parse(u)){c.classList.add('now');done=true}else c.classList.add('past')})})})();</script>
       <p class="quote">Your face remembers what you give it every day.</p>
     </div>
   </section>
