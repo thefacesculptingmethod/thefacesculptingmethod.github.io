@@ -151,10 +151,14 @@
     .pink{white-space:normal}
   }
   @keyframes fsmspin{to{transform:rotate(360deg)}}
-  /* Circle form: reserve space so every browser draws it (it starts at 0 height) */
-  [data-circle-form-uid]{position:relative;min-height:240px}
-  [data-circle-form-uid]::before{content:"Loading the form…";position:absolute;inset:0;display:grid;place-items:center;color:#B8475F;font-size:15px}
-  [data-circle-form-uid] iframe{position:relative;min-height:240px;background:transparent}
+  /* Kit form (styled like the page; Kit receives the emails) */
+  .kit-form{display:grid;gap:6px;margin-top:8px}
+  .kit-form label{font-size:14px;font-weight:600;color:var(--ink);margin-top:6px}
+  .kit-form input{font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;box-sizing:border-box}
+  .kit-form input:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 3px rgba(232,163,175,.3)}
+  .kit-form .btn{justify-content:center;border:0;cursor:pointer;margin-top:12px;width:100%}
+  .kit-form .btn[disabled]{opacity:.7;cursor:wait}
+  .kit-form .kit-msg{margin:6px 0 0;font-size:14px;color:var(--rose)}
 </style>
 </head>
 <body>
@@ -184,11 +188,31 @@
 
       <div class="form-card" id="join">
         <p class="motivation">A year from now, you'll be glad you started today.</p>
-        <!-- Circle form embed -->
-        <div data-is-popup="false" data-circle-form-uid="6f818b7d" data-should-show-title="false" data-should-show-subtitle="false" data-should-show-field-labels="true"></div>
-        <script>if(!window.circleFormsScriptLoaded){window.circleFormsScriptLoaded=true;const script=document.createElement('script');script.src='https://community.thefacesculptingmethod.com/external/form-embeds.js';script.defer=true;document.head.appendChild(script)}</script>
-        <noscript><a class="btn" href="https://community.thefacesculptingmethod.com/forms/6f818b7d">Join the waitlist ›</a></noscript>
-        <p class="form-alt" style="margin:10px 0 0;font-size:13px"><a href="https://community.thefacesculptingmethod.com/forms/6f818b7d" target="_blank" rel="noopener" style="color:#B8475F">Trouble with the form? Open it on its own page ›</a></p>
+        <form class="kit-form" action="https://app.kit.com/forms/10270992/subscriptions" method="post" data-redirect="/waitlist/thank-you/">
+          <label for="kf-name">First name</label>
+          <input id="kf-name" name="fields[first_name]" type="text" autocomplete="given-name" placeholder="Your first name" required>
+          <label for="kf-email">Email</label>
+          <input id="kf-email" name="email_address" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="btn" type="submit">Join the waitlist ›</button>
+          <p class="kit-msg" role="alert" hidden></p>
+        </form>
+        <script>
+        document.querySelectorAll('.kit-form').forEach(function(f){
+          f.addEventListener('submit',function(e){
+            e.preventDefault();
+            var b=f.querySelector('button'),m=f.querySelector('.kit-msg'),t=b.innerHTML;
+            b.disabled=true;b.textContent='Sending…';m.hidden=true;
+            fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+              .then(function(r){return r.json()})
+              .then(function(d){
+                if(d.status==='success'){location.href=f.dataset.redirect;return}
+                m.textContent=(d.errors&&d.errors.messages&&d.errors.messages.join(' '))||'Something went wrong, please try again.';
+                m.hidden=false;b.disabled=false;b.innerHTML=t;
+              })
+              .catch(function(){f.submit()});
+          });
+        });
+        </script>
         <p class="small-print">Free to join. No payment now. You'll be first to know when doors open.</p>
       </div>
     </div>
