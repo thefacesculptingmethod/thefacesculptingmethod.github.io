@@ -85,6 +85,18 @@
     .next-card img{aspect-ratio:16/9}
   }
   .hero p b{color:var(--ink)}
+  /* Launch in 4 phases (cards switch by date; times = 23:59 Istanbul) */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:34px auto 0;text-align:left}
+  .ph{position:relative;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--blush);border-radius:16px;padding:22px 20px}
+  .ph .ph-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--blush-page);color:var(--rose)}
+  .ph .ph-when{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--grey)}
+  .ph h3{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;color:var(--ink)}
+  .ph p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--grey)}
+  .ph.now{background:#FBEFF1;border-color:var(--blush);border-top-color:var(--rose);box-shadow:0 18px 40px -28px rgba(184,71,95,.55)}
+  .ph.now::after{content:"Now";position:absolute;top:-12px;right:16px;background:var(--rose);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px}
+  .ph.past{opacity:.55}
+  @media (max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.phases{grid-template-columns:1fr}}
   .tl{max-width:760px;margin:30px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
   .tl div{background:var(--white);border-radius:14px;padding:20px;border-top:4px solid var(--blush)}
   .tl b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--rose)}
@@ -110,7 +122,7 @@
         <span class="kicker">You're on the list 🎉</span>
         <h1 style="margin-top:12px">Welcome to the <span class="pink">waitlist</span></h1>
         <div class="rule"></div>
-        <p><b>On December 9, you'll receive an email with your private Founding Members link.</b> Waitlist only, 100 spots, until December 20.</p>
+        <p><b>On December 18, you'll receive an email with your private Founding Members link.</b> Waitlist only, 100 spots, until December 23.</p>
         <p class="surprise">🎁 <b>Surprise! A gift for joining the waitlist.</b> While you wait, here's <b>The 10-Minute Morning Lift</b>: my nine-move morning routine, one minute each. Start tomorrow morning.</p>
         <!-- PDF lives in Google Drive: replace the file there to update it, no site upload needed -->
         <a class="btn big" href="https://drive.google.com/uc?export=download&amp;id=1ZYgXkZkupU_EQ3kguA9j_dC92pJkSY6H">
@@ -153,12 +165,14 @@
   <section class="next">
     <div class="wrap">
       <span class="kicker">What happens next</span>
-      <h2 style="margin-top:12px">Your Founding Members <span class="pink">timeline</span></h2>
-      <div class="tl">
-        <div><b>Today</b><span>Open your surprise gift and start your mornings with the Morning Lift.</span></div>
-        <div><b>December 9</b><span>Your private Founding Members link arrives by email.</span></div>
-        <div><b>Until December 20</b><span>Claim your spot. Only 100 founding spots, then the price goes up for good.</span></div>
+      <h2 style="margin-top:12px">The launch in <span class="pink">4 phases</span></h2>
+      <div class="phases">
+        <div class="ph now" data-until="2026-12-17T20:59:59Z"><span class="ph-tag">Free</span><span class="ph-when">Until December 17</span><h3>Waitlist</h3><p>You're in! Open your surprise gift and start your mornings with the Morning Lift.</p></div>
+        <div class="ph" data-until="2026-12-23T20:59:59Z"><span class="ph-tag">Waitlist only</span><span class="ph-when">December 18 – 23</span><h3>Waitlist launch</h3><p>Doors open for the waitlist only, at the Founding Members price. Your private link arrives by email.</p></div>
+        <div class="ph" data-until="2026-12-31T20:59:59Z"><span class="ph-tag">Everyone</span><span class="ph-when">December 24 – 31</span><h3>Public launch</h3><p>Doors open to everyone, at a higher price.</p></div>
+        <div class="ph"><span class="ph-tag">Doors close</span><span class="ph-when">January 1</span><h3>Enrollment closes</h3><p>Doors close to new members.</p></div>
       </div>
+      <script>/* mark the current phase */(function(){var t=Date.now(),done=false;document.querySelectorAll('.phases .ph').forEach(function(c){var u=c.getAttribute('data-until');c.classList.remove('now','past');if(done)return;if(!u||t<=Date.parse(u)){c.classList.add('now');done=true}else c.classList.add('past')})})();</script>
       <p class="quote">Your face remembers what you give it every day.</p>
     </div>
   </section>

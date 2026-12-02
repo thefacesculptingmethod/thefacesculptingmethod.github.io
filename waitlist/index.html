@@ -151,6 +151,18 @@
     .pink{white-space:normal}
   }
   @keyframes fsmspin{to{transform:rotate(360deg)}}
+  /* Launch in 4 phases (cards switch by date; times = 23:59 Istanbul) */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:34px auto 0;text-align:left}
+  .ph{position:relative;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--blush);border-radius:16px;padding:22px 20px}
+  .ph .ph-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--blush-page);color:var(--rose)}
+  .ph .ph-when{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--grey)}
+  .ph h3{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;color:var(--ink)}
+  .ph p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--grey)}
+  .ph.now{background:#FBEFF1;border-color:var(--blush);border-top-color:var(--rose);box-shadow:0 18px 40px -28px rgba(184,71,95,.55)}
+  .ph.now::after{content:"Now";position:absolute;top:-12px;right:16px;background:var(--rose);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px}
+  .ph.past{opacity:.55}
+  @media (max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.phases{grid-template-columns:1fr}}
   /* Kit form (styled like the page; Kit receives the emails) */
   .kit-form{display:grid;gap:6px;margin-top:8px}
   .kit-form label{font-size:14px;font-weight:600;color:var(--ink);margin-top:6px}
@@ -163,7 +175,7 @@
 </head>
 <body>
 
-<div class="bar"><strong>Doors open in early December.</strong> The Founding Members price is only for people on the waitlist.</div>
+<div class="bar"><strong>Doors open December 18, for the waitlist first.</strong> The Founding Members price is only for people on the waitlist.</div>
 
 <header>
   <div class="wrap">
@@ -269,6 +281,22 @@
   </div>
 </section>
 
+<!-- LAUNCH IN 4 PHASES -->
+<section class="center" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">The launch</span>
+    <h2 style="margin-top:14px">How doors <span class="pink">open</span></h2>
+    <div class="rule"></div>
+    <div class="phases">
+        <div class="ph now" data-until="2026-12-17T20:59:59Z"><span class="ph-tag">Free</span><span class="ph-when">Until December 17</span><h3>Waitlist</h3><p>Join for free. Your Founding Members price is saved for you.</p></div>
+        <div class="ph" data-until="2026-12-23T20:59:59Z"><span class="ph-tag">Waitlist only</span><span class="ph-when">December 18 – 23</span><h3>Waitlist launch</h3><p>Doors open for the waitlist only, at the Founding Members price. Your private link arrives by email.</p></div>
+        <div class="ph" data-until="2026-12-31T20:59:59Z"><span class="ph-tag">Everyone</span><span class="ph-when">December 24 – 31</span><h3>Public launch</h3><p>Doors open to everyone, at a higher price.</p></div>
+        <div class="ph"><span class="ph-tag">Doors close</span><span class="ph-when">January 1</span><h3>Enrollment closes</h3><p>Doors close to new members.</p></div>
+      </div>
+      <script>/* mark the current phase */(function(){var t=Date.now(),done=false;document.querySelectorAll('.phases .ph').forEach(function(c){var u=c.getAttribute('data-until');c.classList.remove('now','past');if(done)return;if(!u||t<=Date.parse(u)){c.classList.add('now');done=true}else c.classList.add('past')})})();</script>
+  </div>
+</section>
+
 <!-- WHY JOIN THE WAITLIST -->
 <section class="center">
   <div class="wrap">
@@ -277,7 +305,7 @@
     <div class="rule"></div>
     <div class="perks">
       <div class="perk featured"><span class="kicker">Waitlist only</span><h3>The Founding Members price</h3><p>A special price you'll only see if you're on the list. Once doors open to everyone, it's gone.</p></div>
-      <div class="perk"><span class="kicker">Early December</span><h3>First in when doors open</h3><p>You'll get the invitation before anyone else, straight to your inbox.</p></div>
+      <div class="perk"><span class="kicker">December 18</span><h3>First in when doors open</h3><p>You'll get the invitation before anyone else, straight to your inbox.</p></div>
       <div class="perk"><span class="kicker">Founding group</span><h3>Start together</h3><p>Begin with the very first members of the community and grow with it from day one.</p></div>
     </div>
   </div>
@@ -292,7 +320,7 @@
   <div class="wrap">
     <div class="faq">
       <details><summary>Does joining the waitlist cost anything?</summary><p>No. Joining is free and there's nothing to pay now. It simply saves your access to the Founding Members price when doors open.</p></details>
-      <details><summary>When does the membership open?</summary><p>Doors open in early December. Everyone on the waitlist hears about it first.</p></details>
+      <details><summary>When does the membership open?</summary><p>Doors open on December 18 for the waitlist only, at the Founding Members price. From December 24 everyone can join, at a higher price. Enrollment closes on January 1.</p></details>
       <details><summary>How much time do I need each day?</summary><p>5 to 10 minutes. The practices are built to fit a busy agenda.</p></details>
       <details><summary>What do I need?</summary><p>Your hands and a mirror. No tools, no devices.</p></details>
       <details><summary>Is it right for my age?</summary><p>Yes. The method works wherever you are in your journey and whatever your age.</p></details>
@@ -308,7 +336,7 @@
     <h2 style="margin-top:14px">Want results that <span class="pink swoosh">last?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 198 10" stroke="#E8A3AF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h2>
     <p class="quote">Your face remembers what you give it every morning.</p>
     <a class="btn" href="#join">Join the waitlist ›</a>
-    <p class="note">Doors open in early December. The Founding Members price is only for people on the waitlist.</p>
+    <p class="note">Doors open December 18. The Founding Members price is only for people on the waitlist.</p>
   </div>
 </section>
 </main>
