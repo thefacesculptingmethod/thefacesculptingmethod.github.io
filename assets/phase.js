@@ -8,20 +8,20 @@ window.FSM = {
   /* Moment each phase ENDS (Istanbul 23:59 = 20:59 UTC) */
   ends: {
     list:     "2026-11-29T20:59:59Z", // Build the list (LIFT)     Nov 16 → Nov 29
-    waitlist: "2026-12-08T20:59:59Z", // Waitlist (WAITLIST)       Nov 30 → Dec 8
-    founding: "2026-12-20T20:59:59Z", // Founding Members (GLOW)   Dec 9  → Dec 20
-    launch:   "2027-01-31T20:59:59Z"  // Launch price              Dec 21 → Jan 31
-                                      // Regular price             from Feb 1
+    waitlist: "2026-12-17T20:59:59Z", // Waitlist                  Nov 30 → Dec 17
+    founding: "2026-12-31T20:59:59Z", // Pre-launch (Founding)     Dec 18 → Dec 31
+    launch:   "2027-01-31T20:59:59Z"  // Launch (everyone)         Jan 1  → Jan 31
+                                      // Monthly membership        from Feb 1
   },
 
   /* ▼ Paste each checkout link between the quotes when you have it */
   checkout: {
-    founding_monthly: "", // $9 / month   (waitlist only)
-    founding_yearly:  "", // $79 / year   (waitlist only)
-    launch_monthly:   "", // $19 / month
-    launch_yearly:    "", // $99 / year
-    regular_monthly:  "", // $37 / month, 7-day free trial
-    regular_yearly:   ""  // $296 / year, 7-day free trial
+    founding_monthly: "", // Founding, monthly (waitlist only)
+    founding_yearly:  "", // Founding, yearly  (waitlist only)
+    launch_monthly:   "", // Launch, monthly
+    launch_yearly:    "", // Launch, yearly
+    regular_monthly:  "", // Monthly membership, 7-day free trial
+    regular_yearly:   ""  // Yearly, 7-day free trial
   }
 };
 

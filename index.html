@@ -9,9 +9,9 @@
 <meta property="og:description" content="Look rested, lifted and like yourself again. 5 to 10 minutes a day, just your hands.">
 <meta property="og:image" content="images/membership.jpg">
 <script>
-  /* Before December 24 (public launch) the main address shows the waitlist */
+  /* Until December 31 (waitlist + pre-launch) the main address shows the waitlist; the launch page shows from January 1 */
   (function(){var q=new URLSearchParams(location.search).get('phase'),t=Date.now();
-   var early=q?['list','waitlist','founding'].indexOf(q)>=0:t<=Date.parse("2026-12-23T20:59:59Z");
+   var early=q?['list','waitlist','founding'].indexOf(q)>=0:t<=Date.parse("2026-12-31T20:59:59Z");
    if(early) location.replace('/waitlist/'+location.search);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
 </head>
 <body>
 
-<div class="bar" data-phases="launch"><b>Launch price:</b> $19/month or $99/year. Ends January 31.</div>
+<div class="bar" data-phases="launch"><b>The launch is open</b> until January 31.</div>
 <div class="bar" data-phases="regular"><b>Try it free for 7 days.</b> Cancel anytime before your trial ends.</div>
 
 <header>
@@ -42,14 +42,14 @@
       <p class="lead">The complete membership for face rejuvenation and beauty, for real results, because everything is connected. 5 to 10 minutes a day, with just your hands. No Botox, no needles, no surgery.</p>
 
       <div class="offer" data-phases="launch">
-        <div class="price">$99 a year <s>$296</s></div>
-        <p>That's $8.25 a month. Or $19 a month: less than a Starbucks coffee a week. All you need is your hands.</p>
+        <div class="price">The launch price</div>
+        <p>Open to everyone for one month. All you need is your hands.</p>
         <div class="ends">Launch price ends January 31 at 3:59 PM New York time</div>
         <div class="countdown" data-countdown="launch"></div>
       </div>
       <div class="offer" data-phases="regular">
         <div class="price">Try it free for 7 days</div>
-        <p>Then $37 a month, or $296 a year (4 months free). Cancel anytime during your trial.</p>
+        <p>Cancel anytime during your trial.</p>
       </div>
 
       <div class="ctas">
@@ -205,15 +205,15 @@
     <div data-phases="launch">
     <span class="kicker">The price only goes up</span>
     <div class="price-steps">
-      <div class="pstep" data-step="founding"><span class="when">Dec 9 – 20</span><span class="what">Waitlist founders</span><span class="amt lock">🔒</span><span class="yr">Waitlist only</span></div>
-      <div class="pstep" data-step="launch"><span class="when">Dec 21 – Jan 31</span><span class="what">Launch</span><span class="amt">$19<small>/mo</small></span><span class="yr">or $99/year</span></div>
-      <div class="pstep" data-step="regular"><span class="when">From Feb 1</span><span class="what">Regular</span><span class="amt">$37<small>/mo</small></span><span class="yr">or $296/year</span></div>
+      <div class="pstep" data-step="founding"><span class="when">Dec 18 – 31</span><span class="what">Founding Members</span><span class="amt lock">🔒</span><span class="yr">Waitlist only</span></div>
+      <div class="pstep" data-step="launch"><span class="when">Jan 1 – 31</span><span class="what">Launch</span><span class="yr">Everyone</span></div>
+      <div class="pstep" data-step="regular"><span class="when">From Feb 1</span><span class="what">Monthly</span><span class="yr">Monthly membership</span></div>
     </div>
     <div style="height:56px"></div>
     </div>
     <span class="kicker">Choose your plan</span>
 
-    <!-- LAUNCH: Dec 21 → Jan 31 -->
+    <!-- LAUNCH: Jan 1 → Jan 31 -->
     <div data-phases="launch">
       <h2 style="margin-top:14px">Launch <span class="pink">price</span></h2>
       <div class="rule"></div>
@@ -222,23 +222,19 @@
       <div class="plans">
         <div class="plan">
           <span class="name">Monthly</span>
-          <div class="amount">$19<small> / month</small></div>
-          <div class="was"><s>$37</s> after January 31</div>
           <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>Cancel anytime in 1 click</li></ul>
           <a class="btn block" data-checkout="launch_monthly" href="#">Join monthly ›</a>
           <div class="fine">Billed monthly. All sales are final. Cancel anytime in 1 click from your dashboard.</div>
         </div>
         <div class="plan best">
-          <span class="badge">Best value · save $129</span>
+          <span class="badge">Best value</span>
           <span class="name">Yearly</span>
-          <div class="amount">$99<small> / year</small></div>
-          <div class="was">Just $8.25 a month · <s>$296</s> after January 31</div>
-          <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>12 months for less than the price of 6</li></ul>
+          <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>One payment for the whole year</li></ul>
           <a class="btn block" data-checkout="launch_yearly" href="#">Join yearly ›</a>
           <div class="fine">Billed once a year. All sales are final. Turn off renewal anytime and keep access until your year ends.</div>
         </div>
       </div>
-      <p class="after">On February 1 the price goes up to $37 a month and $296 a year.</p>
+      <p class="after">From February 1 it becomes a monthly membership.</p>
     </div>
 
     <!-- REGULAR: from Feb 1 -->
@@ -249,18 +245,15 @@
       <div class="plans">
         <div class="plan">
           <span class="name">Monthly</span>
-          <div class="amount">$37<small> / month</small></div>
           <div class="was">After your 7-day free trial</div>
           <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>Cancel anytime in 1 click</li></ul>
           <a class="btn block" data-checkout="regular_monthly" href="#">Start free trial ›</a>
           <div class="fine">Free for 7 days, then billed monthly. All sales are final after your trial. Cancel anytime in 1 click from your dashboard.</div>
         </div>
         <div class="plan best">
-          <span class="badge">Best value · 4 months free</span>
+          <span class="badge">Best value</span>
           <span class="name">Yearly</span>
-          <div class="amount">$296<small> / year</small></div>
-          <div class="was">Just $24.67 a month · <s>$444</s></div>
-          <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>12 months for the price of 8</li></ul>
+          <ul><li>28-Day Face Lift program + daily exercises</li><li>All focused-area challenges + posture</li><li>Monthly live call, community, beauty &amp; skincare education</li><li>Bonus: face taping + gua sha courses</li><li>One payment for the whole year</li></ul>
           <a class="btn block" data-checkout="regular_yearly" href="#">Start free trial ›</a>
           <div class="fine">Free for 7 days, then billed once a year. All sales are final after your trial. Turn off renewal anytime.</div>
         </div>
@@ -307,7 +300,7 @@
     <div data-phases="launch">
       <div class="countdown dark-cd" data-countdown="launch"></div>
       <a class="btn" href="#pricing">Join at the launch price ›</a>
-      <p class="note">$99 a year or $19 a month, less than a Starbucks coffee a week. Until January 31.</p>
+      <p class="note">The launch is open until January 31.</p>
     </div>
     <div data-phases="regular">
       <a class="btn" href="#pricing">Start my 7-day free trial ›</a>
