@@ -8,8 +8,8 @@ window.FSM = {
   /* Moment each phase ENDS (Istanbul 23:59 = 20:59 UTC) */
   ends: {
     list:     "2026-11-29T20:59:59Z", // Build the list (LIFT)     Nov 16 → Nov 29
-    waitlist: "2026-12-31T20:59:59Z", // Waitlist                  Nov 30 → Dec 31
-    founding: "2027-01-14T20:59:59Z", // Pre-launch (Founding)     Jan 1  → Jan 14
+    waitlist: "2027-01-07T20:59:59Z", // Waitlist                  Nov 30 → Jan 7
+    founding: "2027-01-14T20:59:59Z", // Pre-launch (Founding)     Jan 8  → Jan 14
     launch:   "2027-01-31T20:59:59Z"  // Launch (everyone)         Jan 15 → Jan 31
                                       // Monthly membership        from Feb 1
   },
