@@ -198,7 +198,10 @@ const $ = id => document.getElementById(id);
 const sb = window.supabase.createClient("https://uhpdxvxludmrdoavbihx.supabase.co", "sb_publishable_XGjDNQ25cNhV02Pf-FenSQ_PIeNyAve");
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const SLOTS = [["face-front","Face front"],["face-left","Face left"],["face-right","Face right"],["face-back","Neck"],["body-front","Body front"],["body-left","Body left"],["body-right","Body right"],["body-back","Body back"]];
-const MET = { brows:"Brow line", eyes:"Eye line", cheeks:"Cheek line", lips:"Lip line", jaw:"Jaw line", head:"Head tilt", shoulders:"Shoulder line", lower:"Lower face, left vs right" };
+const MET = { brows:"Brow line", eyes:"Eye line", cheeks:"Cheek line", lips:"Lip line", jaw:"Jaw line", head:"Head tilt", shoulders:"Shoulder line", lower:"Lower face, left vs right",
+  cheekVol:"Cheek fullness, left vs right", jowlVol:"Jowl area, left vs right", frown:"Frown at rest", mouthPull:"Mouth corners at rest",
+  fwdHead:"Head forward", roundSh:"Shoulders forward", bodySh:"Shoulder line (body)", hips:"Hip line", knees:"Knee line", shift:"Weight to one side" };
+const UNIT = k => ["lower","cheekVol","jowlVol","shift"].includes(k) ? "%" : ["frown","mouthPull"].includes(k) ? "/100" : "°";
 const dt = d => new Date(d + "T12:00:00");
 const fmt = d => dt(d).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
 const dayOf = (list, d) => Math.round((dt(d) - dt(list[0].date)) / 86400000) + 1;
@@ -325,10 +328,10 @@ function renderPair(){
 }
 function renderNums(){
   const withM = cur.list.filter(c => c.metrics);
-  if(withM.length < 2){ $("dNums").innerHTML = `<div class="empty" style="margin:0">Numbers show from her second front face photo.</div>`; return; }
+  if(withM.length < 2){ $("dNums").innerHTML = `<div class="empty" style="margin:0">Numbers show from her second check-in with photos.</div>`; return; }
   const f = withM[0].metrics, l = withM.at(-1).metrics;
   $("dNums").innerHTML = Object.keys(MET).filter(k => f[k] != null && l[k] != null).map(k => {
-    const a = Math.abs(f[k]), b = Math.abs(l[k]), u = k === "lower" ? "%" : "°", d = b - a;
+    const a = Math.abs(f[k]), b = Math.abs(l[k]), u = UNIT(k), d = b - a;
     return `<div class="nrow">${MET[k]} <span>${a.toFixed(1)}${u} → <b class="${d <= -0.3 ? "up" : ""}">${b.toFixed(1)}${u}</b>${d <= -0.3 ? ` · ${Math.abs(d).toFixed(1)}${u} more balanced` : ""}</span></div>`;
   }).join("");
 }
