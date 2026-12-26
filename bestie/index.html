@@ -1053,6 +1053,7 @@ function setMode(m){
 document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
 const niceErr = e => {
   const m = (e && e.message || "").toLowerCase();
+  if(m.includes("fetch") || m.includes("network") || m.includes("load failed")) return "I can't reach your Face Bestie right now. Please try again in a few minutes. If it keeps happening, message me in the community.";
   if(m.includes("invalid login")) return "Wrong email or password. Try again, or tap Forgot your password.";
   if(m.includes("already registered") || m.includes("already been registered")) return "You already have an account with this email. Tap Log in.";
   if(m.includes("password")) return "Your password needs at least 8 characters.";
